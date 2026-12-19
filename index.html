@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세이빗 10초 계산기 — 2026 연말정산 환급 · 겨울 전기세 누진제</title>
+<meta name="description" content="2026 연말정산 예상 환급액과 놓치고 있는 추가 공제, 겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간 돌파 여부를 숫자 몇 개로 10초 만에 계산해 보세요. 세이빗(Savit) 무료 계산기.">
+<meta name="theme-color" content="#059669">
+<meta property="og:title" content="세이빗 10초 계산기 — 2026 연말정산 환급 · 겨울 전기세 누진제">
+<meta property="og:description" content="숫자 몇 개만 넣으면 10초 만에 — 2026 연말정산 예상 환급액과 놓친 추가 공제, 겨울 매트 추가 전기세와 400kWh 누진 구간 경고.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="세이빗 Savit">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  :root{
+    --emerald:#059669; --emerald-d:#047857; --emerald-50:#ECFDF5; --emerald-100:#D1FAE5; --emerald-200:#A7F3D0;
+    --cream:#F8F4E8; --paper:#FFFFFF; --ink:#1C2A24; --muted:#66736D; --line:#E9E2D2; --soft:#FFFDF8;
+    --amber:#F59E0B; --amber-bg:#FEF3C7; --amber-bd:#FDE68A; --amber-ink:#92400E; --red:#DC2626; --red-d:#B91C1C; --red-bg:#FEE2E2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+  .app{max-width:480px;margin:0 auto;padding:0 14px 106px;position:relative}
+
+  /* ---------- sticky header ---------- */
+  .sticky-top{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--cream) 90%,rgba(248,244,232,0));margin:0 -14px;padding:8px 14px 6px}
+  .top{display:flex;align-items:center;gap:9px}
+  .logo{width:36px;height:36px;border-radius:11px;display:block;box-shadow:0 2px 6px rgba(70,60,30,.12);background:#F8F4E8}
+  .brand h1{margin:0;font-size:17px;font-weight:900;letter-spacing:-.3px;line-height:1.15}
+  .brand p{margin:1px 0 0;font-size:11px;color:var(--muted);font-weight:700}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#EFE8D8;padding:4px;border-radius:14px;margin-top:7px}
+  .tab{border:0;background:transparent;padding:8px 4px;font-size:13.5px;font-weight:800;color:#5B665F;border-radius:11px;cursor:pointer;white-space:nowrap;transition:all .15s}
+  .tab.active{background:var(--emerald);color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.35)}
+
+  /* ---------- cards & quick inputs ---------- */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 9px;box-shadow:0 2px 10px rgba(46,58,49,.05)}
+  .q-head{display:flex;align-items:center;gap:7px;margin-bottom:6px;min-height:24px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--emerald);color:#fff;font-size:11.5px;font-weight:900;flex:0 0 auto}
+  .q-title{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.25px;line-height:1.25}
+  .q-title small{font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+  .q-sp{flex:1}
+  .q-sub{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .mini-btn{border:1px solid #BFE3D1;background:var(--emerald-50);color:var(--emerald-d);font-weight:800;font-size:11.5px;padding:5px 9px;border-radius:999px;cursor:pointer;line-height:1.15;white-space:nowrap}
+  .mini-btn.ghost{background:#fff;border-color:#E3DCCB;color:#6B7770}
+  .mini-btn:active{transform:scale(.97)}
+
+  .inp-wrap{position:relative}
+  .inp-wrap input,.inp-wrap select{width:100%;font-size:16px;font-weight:800;padding:10px 44px 10px 11px;border:1.5px solid #E3DCCB;border-radius:12px;background:var(--soft);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;line-height:1.25}
+  .inp-wrap input::placeholder{color:#B3BAB4;font-weight:500}
+  .inp-wrap input:focus,.inp-wrap select:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(5,150,105,.14);background:#fff}
+  .inp-wrap .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11.5px;color:#7A857E;font-weight:800;pointer-events:none}
+  .inp-wrap.big input{font-size:22px;padding:9px 58px 9px 13px;letter-spacing:-.4px;border-radius:13px}
+  .inp-wrap.big .unit{right:13px;font-size:13px}
+  .inp-wrap.sm input{font-size:15px;padding:9px 34px 9px 10px;border-radius:10px}
+  .inp-wrap.sm .unit{right:8px;font-size:10.5px}
+  .inp-wrap select{padding-right:28px;font-size:14px;font-weight:700;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2366736D' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+  .hint{margin:5px 0 0;font-size:11.5px;color:#7A857E;line-height:1.45}
+  .hint b{color:#4A5852}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chips button{border:1.5px solid #DDE6DF;background:#fff;color:#3D4A44;font-size:12px;font-weight:800;padding:7px 9px;border-radius:10px;cursor:pointer;line-height:1.15;transition:all .12s}
+  .chips button.on{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 2px 6px rgba(5,150,105,.25)}
+  .chips button:active{transform:scale(.97)}
+  #gross-chips{display:grid;grid-template-columns:repeat(4,1fr)}
+  #gross-chips button{padding:8px 2px;text-align:center;font-size:12.5px}
+  #usage-chips button{font-size:11.5px;padding:7px 8px}
+
+  .withheld-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .withheld-status{font-size:11.5px;font-weight:700;color:#5E6B64}
+  .withheld-status b{color:var(--emerald-d);font-weight:800}
+  .linkbtn{border:0;background:none;padding:2px 0;color:var(--emerald-d);font-weight:800;font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .withheld-wrap{margin-top:6px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini-field{min-width:0}
+  .mini-field label,.f-label{display:block;font-size:11.5px;font-weight:800;color:#3D4A44;margin-bottom:4px;line-height:1.3}
+  .f-label{margin-top:10px}
+
+  /* ---------- card threshold gauge ---------- */
+  .gauge{margin-top:10px;background:#F7F4EA;border-radius:14px;padding:10px 11px 9px}
+  .g-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .g-msg{font-size:12.5px;font-weight:900;line-height:1.35;color:#25332C;overflow-wrap:anywhere;word-break:keep-all}
+  .g-msg.ok{color:var(--emerald-d)}
+  .g-msg.warn{color:#92400E}
+  .g-pct{font-size:11px;font-weight:900;color:var(--emerald-d);white-space:nowrap;background:#fff;border-radius:999px;padding:3px 8px;border:1px solid #E3DCCB;flex:0 0 auto}
+  .g-track{position:relative;height:12px;border-radius:999px;background:#E7E0D0;margin-top:8px;overflow:hidden}
+  .g-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#FBBF24,#F59E0B);transition:width .35s ease}
+  .g-fill.ok{background:linear-gradient(90deg,#34D399,#059669)}
+  .g-mark{position:absolute;right:0;top:0;bottom:0;width:2px;background:#1C2A24;opacity:.3}
+  .g-axis{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:#7A857E;font-weight:700;margin-top:4px}
+  .g-sub{font-size:11.5px;color:#5E6B64;font-weight:700;margin-top:4px;line-height:1.45}
+
+  /* ---------- deduction rows ---------- */
+  .ded-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .ded-name{flex:0 0 68px;font-size:12.5px;font-weight:800;color:#25332C;line-height:1.2;white-space:nowrap}
+  .ded-name small{font-size:10px;font-weight:700;color:#7A857E}
+  .ded-mid{flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+  .ded-note{font-size:10.5px;color:#7A857E;font-weight:700;line-height:1.25}
+  .ded-row .inp-wrap{flex:0 0 106px}
+  .seg{display:inline-flex;background:#F1ECDF;border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;padding:6px 10px;font-size:12px;font-weight:800;color:#5B665F;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:var(--emerald);color:#fff}
+  .seg.sm{padding:2px;border-radius:7px}
+  .seg.sm button{padding:4px 6px;font-size:10.5px;border-radius:6px;line-height:1.1}
+
+  details.more{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+  details.more > summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--emerald-d);list-style:none;display:flex;align-items:center;gap:6px}
+  details.more > summary::-webkit-details-marker{display:none}
+  details.more > summary::before{content:"＋";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:var(--emerald-100);font-size:13px;font-weight:900;flex:0 0 auto}
+  details.more[open] > summary::before{content:"−"}
+  details.more > summary small{font-weight:600;color:#8B9690;font-size:10.5px;margin-left:auto;text-align:right}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .more-full{grid-column:1 / -1}
+  .more-hints{margin:10px 0 0;font-size:11px;color:#7A857E;line-height:1.55;background:#F7F4EA;border-radius:10px;padding:8px 10px}
+
+  /* ---------- elec inputs ---------- */
+  .conv{margin:4px 0 0;font-size:12px;color:#4A5852;font-weight:700}
+  .conv b{color:var(--emerald-d)}
+  .mat-custom{margin-top:8px}
+  .hours-row{display:flex;align-items:center;gap:10px}
+  .hours-row input[type=range]{flex:1;accent-color:var(--emerald);height:28px;min-width:0}
+  .hours-row .numwrap{position:relative;width:86px;flex:0 0 auto}
+  .hours-row .numwrap input{padding:8px 28px 8px 9px;font-size:15px}
+  .hours-row .numwrap .unit{font-size:11px;right:8px}
+  .days-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .days-row label{font-size:12.5px;font-weight:800;color:#3D4A44}
+  .days-row .inp-wrap{flex:0 0 96px}
+
+  /* ---------- progressive tariff gauge ---------- */
+  .pg{margin-top:11px;background:#F7F4EA;border-radius:14px;padding:16px 11px 9px}
+  .pg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .pg-msg{font-size:12.5px;font-weight:900;line-height:1.35;color:#25332C;overflow-wrap:anywhere;word-break:keep-all}
+  .pg-msg.ok{color:var(--emerald-d)}
+  .pg-msg.warn{color:#92400E}
+  .pg-msg.bad{color:#991B1B}
+  .pg-badge{font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap;background:#fff;color:#66736D;border:1px solid #E3DCCB;flex:0 0 auto}
+  .pg-badge.ok{background:var(--emerald-100);color:var(--emerald-d);border-color:#A7F3D0}
+  .pg-badge.warn{background:var(--amber-bg);color:var(--amber-ink);border-color:var(--amber-bd)}
+  .pg-badge.bad{background:var(--red-bg);color:#991B1B;border-color:#FECACA}
+  .pg-track{position:relative;height:26px;border-radius:9px;background:#E7E0D0;margin-top:14px;overflow:visible}
+  .pg-clip{position:absolute;inset:0;border-radius:9px;overflow:hidden}
+  .pg-zone{position:absolute;top:0;bottom:0}
+  .pg-zone.z1{left:0;background:#E3F5EB}
+  .pg-zone.z2{background:#FBEFCF}
+  .pg-zone.z3{background:#FBDBDB}
+  .pg-fill{position:absolute;left:0;top:0;bottom:0;transition:all .35s ease}
+  .pg-fill.before{background:linear-gradient(90deg,#34D399,#059669);opacity:.55}
+  .pg-fill.extra{background:repeating-linear-gradient(45deg,#F59E0B 0,#F59E0B 5px,#FBBF24 5px,#FBBF24 10px);opacity:.95}
+  .pg-fill.extra.over{background:repeating-linear-gradient(45deg,#DC2626 0,#DC2626 5px,#F87171 5px,#F87171 10px)}
+  .pg-line{position:absolute;top:-2px;bottom:-2px;width:2px;background:#1C2A24;opacity:.5;transform:translateX(-1px)}
+  .pg-line span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-size:9.5px;font-weight:900;color:#3D4A44;white-space:nowrap}
+  .pg-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--emerald);transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .35s ease;z-index:3}
+  .pg-dot.warn{border-color:var(--amber)}
+  .pg-dot.over{border-color:var(--red)}
+  .pg-axis{position:relative;height:14px;margin-top:3px;font-size:9.5px;color:#7A857E;font-weight:800}
+  .pg-axis span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}
+  .pg-axis .ax0{left:0;transform:none}
+  .pg-axis .axmax{right:0;left:auto;transform:none}
+  .pg-foot{font-size:11px;color:#5E6B64;font-weight:700;margin-top:3px;line-height:1.4}
+
+  /* ---------- result: prescription card ---------- */
+  #tax-result, #elec-result{scroll-margin-top:112px}
+  .result-placeholder{padding:20px 8px;text-align:center;font-size:13px;color:#7A857E;line-height:1.6}
+  .result-placeholder .ph-ico{font-size:26px;line-height:1;margin-bottom:6px;opacity:.85}
+  .rx{border-radius:16px;padding:12px 13px;margin-bottom:11px;background:linear-gradient(180deg,#F0FBF6,#fff);border:1.5px solid #BFE3D1}
+  .rx.bad{border-color:#FECACA;background:linear-gradient(180deg,#FEF2F2,#fff)}
+  .rx.mid{border-color:var(--amber-bd);background:linear-gradient(180deg,#FFFBEB,#fff)}
+  .rx-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .rx-title{font-size:12.5px;font-weight:900;color:var(--emerald-d);letter-spacing:-.2px;display:flex;align-items:center;gap:5px}
+  .rx.bad .rx-title{color:#991B1B}
+  .rx.mid .rx-title{color:var(--amber-ink)}
+  .rx-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;background:var(--emerald);color:#fff;font-size:11px;font-weight:900}
+  .rx.bad .rx-mark{background:var(--red)}
+  .rx.mid .rx-mark{background:var(--amber)}
+  .signal{margin-left:auto;font-size:11px;font-weight:900;border-radius:999px;padding:4px 8px;white-space:nowrap;background:var(--emerald-100);color:var(--emerald-d)}
+  .signal.mid{background:var(--amber-bg);color:var(--amber-ink)}
+  .signal.bad{background:var(--red-bg);color:#991B1B}
+  .rx-row{margin-top:7px}
+  .rx-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:800;color:#3D4A44;word-break:keep-all}
+  .rx-line b{font-size:14px;font-weight:900;color:var(--emerald-d);white-space:nowrap}
+  .rx-line b.miss{color:#B45309}
+  .rx-bar{position:relative;height:10px;border-radius:999px;background:#E7E0D0;margin-top:5px;overflow:hidden}
+  .rx-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#34D399,#059669);transition:width .4s ease}
+  .rx-bar.miss .rx-fill{background:linear-gradient(90deg,#FBBF24,#F59E0B)}
+  .rx-bar.danger .rx-fill{background:linear-gradient(90deg,#F87171,#DC2626)}
+  .rx-scale{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#7A857E;font-weight:700;margin-top:3px}
+
+  .hero{border-radius:16px;padding:16px 15px;color:#fff;background:linear-gradient(135deg,#059669 0%,#047857 100%);position:relative;overflow:hidden}
+  .hero.bad{background:linear-gradient(135deg,#DC2626 0%,#B91C1C 100%)}
+  .hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.09)}
+  .hero .h-label{font-size:12.5px;font-weight:800;opacity:.92}
+  .hero .h-amt{font-size:33px;font-weight:900;letter-spacing:-1px;margin:2px 0 4px;line-height:1.15;word-break:keep-all}
+  .hero .h-sub{font-size:12px;opacity:.93;line-height:1.55}
+  .hero .h-chip{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800}
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .mini{background:#F7F4EA;border-radius:12px;padding:10px 12px}
+  .mini span{display:block;font-size:11px;color:#6B7770;font-weight:700}
+  .mini b{display:block;font-size:15px;font-weight:900;margin-top:1px;letter-spacing:-.2px}
+  .mini b.good{color:var(--emerald-d)}
+
+  details.calc-details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  details.calc-details > summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#5B665F;list-style:none}
+  details.calc-details > summary::-webkit-details-marker{display:none}
+  details.calc-details > summary::after{content:" ▾";font-size:11px}
+  details.calc-details[open] > summary::after{content:" ▴"}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  .tbl th,.tbl td{padding:6px 4px;border-bottom:1px solid #EFE9DA;text-align:right;vertical-align:top}
+  .tbl th:first-child,.tbl td:first-child{text-align:left;color:#4A5852}
+  .tbl thead th{font-size:11.5px;color:#7A857E;font-weight:800}
+  .tbl tr.tot td{font-weight:900;border-bottom:0;padding-top:8px}
+  .tbl td.neg{color:#B45309}
+  .tbl-wrap{overflow-x:auto}
+
+  .extra-head{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:16px;font-weight:900;letter-spacing:-.2px}
+  .extra-total{margin-top:8px;background:var(--emerald-50);border:1px solid #BFE3D1;border-radius:14px;padding:12px 14px}
+  .extra-total span{display:block;font-size:11.5px;font-weight:700;color:#3F6B5A}
+  .extra-total strong{display:block;font-size:23px;font-weight:900;color:var(--emerald-d);letter-spacing:-.5px;line-height:1.25}
+  .extra-total small{display:block;font-size:11px;color:#57756A;margin-top:3px;line-height:1.5}
+  .extra-list{margin-top:6px}
+  .extra-item{display:flex;gap:9px;padding:12px 0;border-top:1px dashed var(--line)}
+  .extra-item:first-child{border-top:0}
+  .extra-ico{font-size:19px;line-height:1.25;flex:0 0 auto}
+  .extra-body{flex:1;min-width:0}
+  .extra-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .extra-title{font-size:13.5px;font-weight:900}
+  .extra-title .tag{display:inline-block;font-size:10px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+  .extra-amt{font-size:15px;font-weight:900;color:var(--emerald-d);white-space:nowrap}
+  .extra-amt.info{color:#66736D;font-size:12.5px}
+  .extra-desc{font-size:12px;color:#5E6B64;line-height:1.55;margin-top:2px;overflow-wrap:anywhere}
+  .extra-note{margin:8px 0 0;font-size:11.5px;color:#7A857E;line-height:1.5}
+  .all-done{padding:12px 0 4px;font-size:13px;color:#3F6B5A;font-weight:700}
+
+  .cta-card{border:1.5px solid var(--emerald-200);background:linear-gradient(180deg,#F4FCF8,#fff)}
+  .cta-card h3{margin:0 0 4px;font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+  .cta-card p{margin:0 0 12px;font-size:12.5px;color:#4A5852;line-height:1.55}
+  .cta-price{display:inline-block;background:#111827;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;margin-left:4px}
+  .cta-sub{display:flex;gap:8px;align-items:center;font-size:11.5px;color:#7A857E;margin-top:8px;line-height:1.45}
+  .lead{margin:0 0 10px;font-size:13px;color:#4A5852;line-height:1.6}
+  .lead b{color:var(--emerald-d)}
+
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;font-size:15px;font-weight:900;padding:15px 12px;cursor:pointer;font-family:inherit;line-height:1.3}
+  .btn:active{transform:scale(.99)}
+  .btn-outline{background:#fff;color:var(--emerald-d);border:1.5px solid var(--emerald-200);box-shadow:none;font-size:14px;padding:12px}
+  .btn-kmong{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.30);padding:16px 12px;font-size:15px}
+  .btn-kmong small{display:block;font-size:11.5px;font-weight:700;opacity:.9;margin-top:3px}
+
+  .warn{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber-ink);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;margin-top:10px}
+  .warn strong{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+  .warn.red{background:#FEE2E2;border-color:#FECACA;color:#991B1B}
+  .okbox{background:var(--emerald-50);border:1px solid #BFE3D1;color:#065F46;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.6;margin-top:10px}
+  .okbox strong{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+
+  .link-card{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
+  .link-card .lc-ico{font-size:22px;flex:0 0 auto}
+  .link-card b{display:block;font-size:13.5px;font-weight:900;color:var(--emerald-d);line-height:1.35}
+  .link-card span{display:block;font-size:11.5px;color:#7A857E;margin-top:1px}
+  .link-card .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
+
+  .shop-title{display:flex;align-items:center;gap:7px;margin:16px 0 2px;font-size:15px;font-weight:900}
+  .shop-sub{margin:0 0 8px;font-size:11.5px;color:#7A857E}
+  .shop-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;background:var(--soft)}
+  .shop-card .s-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--emerald-d);background:var(--emerald-100);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+  .shop-card h4{margin:0;font-size:13.5px;font-weight:900;line-height:1.35}
+  .shop-card p{margin:2px 0 0;font-size:11.5px;color:#6B7770;line-height:1.45}
+  .shop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+  .shop-foot strong{font-size:14.5px;font-weight:900}
+  .shop-foot a{display:inline-block;text-align:center;text-decoration:none;background:var(--emerald);color:#fff;font-size:12.5px;font-weight:800;padding:9px 12px;border-radius:10px;white-space:nowrap}
+  .biz-note{margin:10px 0 0;font-size:11px;color:#7A857E;line-height:1.5;background:#F7F4EA;border-radius:10px;padding:9px 10px}
+
+  .disclaimer{margin-top:10px;font-size:11.5px;color:#7A857E;line-height:1.6;background:#F3EEE1;border-radius:12px;padding:11px 12px}
+  .disclaimer b{color:#4A5852}
+
+  .foot{margin-top:14px;text-align:center;font-size:11.5px;color:#8B9690;line-height:1.7}
+  .foot a{color:#5B665F;font-weight:700;text-decoration:none}
+  .foot-links{margin:4px 0}
+  .foot-links span{margin:0 5px;color:#C3C8BF}
+  .foot-note{margin:6px 0 0;font-size:11px;color:#9AA49E}
+
+  /* ---------- floating live result bar ---------- */
+  .livebar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;z-index:40;display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:11px 15px;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(135deg,#059669,#047857);box-shadow:0 8px 22px rgba(5,150,105,.35);transition:background .2s ease, box-shadow .2s ease}
+  .livebar:active{transform:translateX(-50%) scale(.985)}
+  .livebar.idle{background:linear-gradient(135deg,#243B33,#374151);box-shadow:0 8px 22px rgba(28,42,36,.25)}
+  .livebar.warn{background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:0 8px 22px rgba(217,119,6,.3)}
+  .livebar.danger{background:linear-gradient(135deg,#DC2626,#B91C1C);box-shadow:0 8px 22px rgba(185,28,28,.3)}
+  .lb-text{flex:1;min-width:0;display:block}
+  .lb-label{display:block;font-size:11px;font-weight:800;opacity:.9;line-height:1.2}
+  .lb-amt{display:block;font-size:19px;font-weight:900;letter-spacing:-.4px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .livebar.idle .lb-amt{font-size:14.5px;letter-spacing:-.2px}
+  .lb-cta{flex:0 0 auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+
+  @media (max-width:350px){
+    .wide-only{display:none}
+    .q-title{font-size:14.5px}
+    .app{padding-left:11px;padding-right:11px}
+    .sticky-top{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
+    .card{padding:12px 11px}
+    .ded-name{flex-basis:58px;font-size:12px}
+    .ded-row{gap:4px}
+    .ded-row .inp-wrap{flex-basis:92px}
+    .seg.sm button{padding:4px 4px;font-size:10px}
+    .lb-cta{font-size:11px;padding:5px 8px}
+    .rx-line b{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="sticky-top">
+    <header class="top">
+      <img class="logo" src="data:image/png;base64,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" alt="세이빗 S 로고" width="42" height="42">
+      <div class="brand">
+        <h1>세이빗 10초 계산기</h1>
+        <p>숫자 몇 개만 넣으면 끝 · 연말정산 환급 &amp; 겨울 전기세</p>
+      </div>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="계산기 선택">
+      <button type="button" class="tab active" id="tab-tax" role="tab" aria-selected="true" aria-controls="panel-tax" data-tab="tax">💸 연말정산 환급</button>
+      <button type="button" class="tab" id="tab-elec" role="tab" aria-selected="false" aria-controls="panel-elec" data-tab="elec">⚡ 겨울 전기세</button>
+    </nav>
+  </div>
+
+  <main>
+  <!-- ================= TAB 1 : 연말정산 ================= -->
+  <section id="panel-tax" role="tabpanel" aria-labelledby="tab-tax">
+
+    <div class="card" id="tax-card-1">
+      <div class="q-head">
+        <span class="step">1</span>
+        <h2 class="q-title">내 연봉(총급여)</h2>
+        <span class="q-sp"></span>
+        <button type="button" class="mini-btn" id="tax-example">✨ 예시<span class="wide-only"> 4,800만</span></button>
+        <button type="button" class="mini-btn ghost" id="tax-clear">지우기</button>
+      </div>
+      <div class="inp-wrap big"><input id="gross" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 4800" aria-label="내 연봉 총급여 (만 원)"><span class="unit">만 원</span></div>
+      <div class="chips" id="gross-chips" role="group" aria-label="연봉 원터치 선택">
+        <button type="button" data-gross="3500">3,500만</button>
+        <button type="button" data-gross="4800">4,800만</button>
+        <button type="button" data-gross="6000">6,000만</button>
+        <button type="button" data-gross="8000">8,000만</button>
+      </div>
+      <div class="withheld-row">
+        <span class="withheld-status" id="withheld-status">미리 뗀 세금: <b>연봉으로 자동 추정 중</b></span>
+        <button type="button" class="linkbtn" id="withheld-toggle" aria-expanded="false" aria-controls="withheld-wrap">내 원천징수 금액 직접 넣기</button>
+      </div>
+      <div class="withheld-wrap" id="withheld-wrap" hidden>
+        <div class="inp-wrap sm"><input id="withheld" type="text" inputmode="decimal" autocomplete="off" placeholder="급여명세서의 소득세+지방소득세 합계 (예: 280)"><span class="unit">만 원</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="tax-card-2">
+      <div class="q-head">
+        <span class="step">2</span>
+        <h2 class="q-title">올해 쓴 카드값</h2>
+        <span class="q-sp"></span>
+        <span class="q-sub">연간 · 만 원</span>
+      </div>
+      <div class="two-col">
+        <div class="mini-field">
+          <label for="creditcard">신용카드</label>
+          <div class="inp-wrap sm"><input id="creditcard" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1500"><span class="unit">만원</span></div>
+        </div>
+        <div class="mini-field">
+          <label for="checkcard">체크 · 현금영수증</label>
+          <div class="inp-wrap sm"><input id="checkcard" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 400"><span class="unit">만원</span></div>
+        </div>
+      </div>
+      <div class="gauge" id="card-gauge" aria-live="polite">
+        <div class="g-head">
+          <span class="g-msg" id="card-gauge-msg">연봉을 넣으면 25% 문턱을 바로 계산해 드려요</span>
+          <span class="g-pct" id="card-gauge-pct">—</span>
+        </div>
+        <div class="g-track"><div class="g-fill" id="card-gauge-fill"></div><div class="g-mark"></div></div>
+        <div class="g-axis"><span>0</span><span id="card-gauge-limit">25% 문턱 —</span></div>
+        <div class="g-sub" id="card-gauge-sub">신용카드·체크카드·현금영수증 합계가 기준이에요.</div>
+      </div>
+    </div>
+
+    <div class="card" id="tax-card-3">
+      <div class="q-head">
+        <span class="step">3</span>
+        <h2 class="q-title">챙기고 있는 공제 <small>선택 · 아는 것만</small></h2>
+      </div>
+      <div class="ded-row">
+        <label class="ded-name" for="housing">주택청약</label>
+        <div class="ded-mid">
+          <div class="seg sm" data-seg="nohouse" data-value="예" role="group" aria-label="주택청약 무주택 세대주 여부">
+            <button type="button" class="on" data-val="예">무주택</button><button type="button" data-val="아니오">아니오</button>
+          </div>
+        </div>
+        <div class="inp-wrap sm"><input id="housing" type="text" inputmode="decimal" autocomplete="off" placeholder="300"><span class="unit">만원</span></div>
+      </div>
+      <div class="ded-row">
+        <label class="ded-name" for="pension">연금저축</label>
+        <div class="ded-mid"><span class="ded-note">연 600만까지 세액공제</span></div>
+        <div class="inp-wrap sm"><input id="pension" type="text" inputmode="decimal" autocomplete="off" placeholder="300"><span class="unit">만원</span></div>
+      </div>
+      <div class="ded-row">
+        <label class="ded-name" for="irp">IRP · DC</label>
+        <div class="ded-mid"><span class="ded-note">연금저축과 합산 900만</span></div>
+        <div class="inp-wrap sm"><input id="irp" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+      </div>
+      <div class="ded-row">
+        <label class="ded-name" for="rent">월세 <small>/월</small></label>
+        <div class="ded-mid">
+          <div class="seg sm" data-seg="rentnohouse" data-value="예" role="group" aria-label="월세 무주택 세대주 여부">
+            <button type="button" class="on" data-val="예">무주택</button><button type="button" data-val="아니오">아니오</button>
+          </div>
+        </div>
+        <div class="inp-wrap sm"><input id="rent" type="text" inputmode="decimal" autocomplete="off" placeholder="60"><span class="unit">만원</span></div>
+      </div>
+
+      <details class="more" id="tax-more">
+        <summary>더 정확하게 계산하기 <small>자녀 · 전통시장 · 12월 카드 · 고향사랑 등</small></summary>
+        <div class="more-grid">
+          <div class="mini-field">
+            <label for="children">자녀 수</label>
+            <div class="inp-wrap sm"><input id="children" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">명</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="childtax">9세 이상 자녀 수</label>
+            <div class="inp-wrap sm"><input id="childtax" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">명</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="market">전통시장 사용액</label>
+            <div class="inp-wrap sm"><input id="market" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="transit">대중교통 사용액</label>
+            <div class="inp-wrap sm"><input id="transit" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="culture">문화 · 체육 시설이용료</label>
+            <div class="inp-wrap sm"><input id="culture" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="deccard">12월 남은 카드 예정액</label>
+            <div class="inp-wrap sm"><input id="deccard" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 200"><span class="unit">만원</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="hometown">고향사랑기부금</label>
+            <div class="inp-wrap sm"><input id="hometown" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+          </div>
+          <div class="mini-field">
+            <label for="birth">2026년 출산 · 입양 자녀 순서</label>
+            <div class="inp-wrap sm">
+              <select id="birth">
+                <option value="0">없음</option>
+                <option value="1">첫째 (30만 원)</option>
+                <option value="2">둘째 (50만 원)</option>
+                <option value="3">셋째 이상 (70만 원)</option>
+              </select>
+            </div>
+          </div>
+          <div class="mini-field more-full">
+            <label>혼인신고 여부 (2024~2026 · 생애 1회)</label>
+            <div class="seg sm" data-seg="married" data-value="no" role="group" aria-label="혼인신고 여부">
+              <button type="button" data-val="yes">예 (50만 원)</button><button type="button" class="on" data-val="no">아니오</button>
+            </div>
+          </div>
+          <div class="mini-field more-full">
+            <label for="sme">중소기업 취업자 소득세 감면</label>
+            <div class="inp-wrap sm">
+              <select id="sme">
+                <option value="없음">없음</option>
+                <option value="청년">청년 (90% · 연 200만 한도)</option>
+                <option value="일반">일반 (70% · 연 200만 한도)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="more-hints">· 자녀 수는 카드 기본한도(1명 350만 / 2명 이상 400만)와 인적공제(1명당 150만 원)에 반영돼요.<br>· 9세 이상 자녀 1명 25만 / 2명 55만 / 3명 이상 95만 원 세액공제 · 문화·체육은 총급여 7천만 원 이하만 · 고향사랑기부금은 10만 원까지 100% 세액공제 · 12월 남은 카드 예정액은 체크카드 전환 절약액 계산에 쓰여요.</p>
+      </details>
+    </div>
+
+    <div class="card" id="tax-result" aria-live="polite">
+      <div class="result-placeholder"><div class="ph-ico">🧾</div>연봉을 입력하면 <b>예상 환급액</b>과<br>놓치고 있는 추가 공제가 여기에 표시돼요.</div>
+    </div>
+
+    <div class="disclaimer">
+      <b>⚠️ 간이 추정 계산기이며 실제 결정세액은 국세청 홈택스 기준으로 달라질 수 있음.</b><br>
+      부양가족·의료비·교육비·국민연금·기부금 등 다른 공제 항목과 회사의 정산 방식에 따라 실제 환급액은 달라집니다. 최종 세액은 회사 연말정산 결과를 따르며, 이 계산기는 세무 조언이 아닙니다. 계산 기준: 2026년 귀속 소득세법 공개 자료(근로소득공제·누진세율·신용카드 등 소득공제·연금계좌·월세·고향사랑·혼인·자녀·출산 세액공제).
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 : 겨울 전기세 ================= -->
+  <section id="panel-elec" role="tabpanel" aria-labelledby="tab-elec" hidden>
+
+    <div class="card">
+      <div class="q-head">
+        <span class="step">1</span>
+        <h2 class="q-title">평소 월 전기사용량</h2>
+        <span class="q-sp"></span>
+        <button type="button" class="mini-btn" id="elec-example">✨ 예시 300kWh</button>
+      </div>
+      <div class="seg" data-seg-mode="elec" role="group" aria-label="전기사용량 입력 방식" style="margin-bottom:8px">
+        <button type="button" class="on" data-val="kwh">사용량(kWh)</button><button type="button" data-val="won">전기요금(원)</button>
+      </div>
+      <div id="usage-kwh-wrap">
+        <div class="inp-wrap"><input id="usage-kwh" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 300" aria-label="평소 월 전기사용량 (kWh)"><span class="unit">kWh</span></div>
+        <div class="chips" id="usage-chips" role="group" aria-label="가구별 원터치 사용량">
+          <button type="button" data-kwh="200">1인 가구 200kWh</button>
+          <button type="button" data-kwh="300">2~3인 300kWh</button>
+          <button type="button" data-kwh="380">4인 380kWh</button>
+        </div>
+      </div>
+      <div id="usage-won-wrap" hidden>
+        <div class="inp-wrap"><input id="usage-won" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 57760" aria-label="평소 월 전기요금 (원)"><span class="unit">원</span></div>
+        <p class="conv">≈ <b id="usage-won-kwh">—</b> kWh (2026년 4분기 저압 요금 기준 환산)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-head">
+        <span class="step">2</span>
+        <h2 class="q-title">매트 종류 · 사용 시간</h2>
+      </div>
+      <div class="chips" id="mat-chips" role="group" aria-label="매트 종류" style="margin-top:0">
+        <button type="button" class="on" data-mat="water300">온수매트 300W</button>
+        <button type="button" data-mat="carbon250">탄소매트 250W</button>
+        <button type="button" data-mat="custom">직접 입력</button>
+      </div>
+      <div class="inp-wrap sm mat-custom" id="mat-custom-wrap" hidden><input id="mat-w" type="text" inputmode="decimal" autocomplete="off" placeholder="제품 라벨의 소비전력 (예: 350)"><span class="unit">W</span></div>
+
+      <label for="hours-num" class="f-label">하루 사용시간</label>
+      <div class="hours-row">
+        <input id="hours-range" type="range" min="1" max="24" step="1" value="8" aria-label="하루 사용시간 슬라이더">
+        <div class="numwrap inp-wrap"><input id="hours-num" type="text" inputmode="decimal" autocomplete="off" value="8"><span class="unit">시간</span></div>
+      </div>
+
+      <div class="days-row">
+        <label for="days">한 달 사용 일수</label>
+        <div class="inp-wrap sm"><input id="days" type="text" inputmode="numeric" autocomplete="off" value="30"><span class="unit">일</span></div>
+      </div>
+
+      <div class="pg" id="elec-gauge" aria-live="polite">
+        <div class="pg-head">
+          <span class="pg-msg" id="elec-gauge-msg">사용량을 고르면 200·400kWh 경계에 내 위치가 표시돼요</span>
+          <span class="pg-badge" id="elec-gauge-badge">대기</span>
+        </div>
+        <div class="pg-track">
+          <div class="pg-clip">
+            <div class="pg-zone z1" id="pg-z1"></div>
+            <div class="pg-zone z2" id="pg-z2"></div>
+            <div class="pg-zone z3" id="pg-z3"></div>
+            <div class="pg-fill before" id="pg-before"></div>
+            <div class="pg-fill extra" id="pg-extra"></div>
+          </div>
+          <div class="pg-line" id="pg-line200"><span>200</span></div>
+          <div class="pg-line" id="pg-line400"><span>400</span></div>
+          <div class="pg-dot" id="pg-dot" hidden></div>
+        </div>
+        <div class="pg-axis"><span class="ax0">0</span><span id="pg-ax200">200</span><span id="pg-ax400">400</span><span class="axmax" id="pg-axmax">500kWh</span></div>
+        <div class="pg-foot" id="elec-gauge-foot">평소 사용량을 고르면 매트 사용 후 위치가 바뀌어요.</div>
+      </div>
+    </div>
+
+    <div class="card" id="elec-result" aria-live="polite">
+      <div class="result-placeholder"><div class="ph-ico">⚡</div>평소 월 전기사용량을 입력하면<br><b>한 달 추가 전기세</b>와 누진 구간 경고가 여기에 표시돼요.</div>
+    </div>
+
+    <div class="card">
+      <a class="link-card" href="https://savit.tistory.com/4" target="_blank" rel="noopener">
+        <span class="lc-ico">📖</span>
+        <span><b>온수매트 vs 탄소매트 한 달 전기세 — 전체 비교표·계산 기준 보기</b><span>세이빗 블로그 글 · 2026 겨울 누진제</span></span>
+        <span class="lc-arrow">›</span>
+      </a>
+
+      <div class="shop-title">🧣 절전 추천템 3종</div>
+      <p class="shop-sub">세이빗 블로그에서 비교한 겨울 매트 (가격은 2026년 12월 확인 기준)</p>
+
+      <div class="shop-card">
+        <span class="s-tag">탄소매트</span>
+        <h4>바머 패드교체형 탄소매트 SS (소프트 크림소르베)</h4>
+        <p>패드 교체형 · 워셔블 · IoT 조절기 · 110×200cm</p>
+        <div class="shop-foot">
+          <strong>207,200원</strong>
+          <a href="https://link.coupang.com/a/jz5xHVPWRo" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+
+      <div class="shop-card">
+        <span class="s-tag">온수매트</span>
+        <h4>포레몽 프리미엄 온수매트 싱글 S</h4>
+        <p>251W · 자연순환(모터 없음) · 침대·바닥 겸용 · 110×190cm</p>
+        <div class="shop-foot">
+          <strong>269,100원</strong>
+          <a href="https://link.coupang.com/a/jz5IOQwq5c" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+
+      <div class="shop-card">
+        <span class="s-tag">온수매트</span>
+        <h4>경동나비엔 New Simple 쿠션형 온수매트 퀸</h4>
+        <p>300W(일반) / 350W(빠른 난방) · 1℃ 단위 조절 · 좌우 분리난방</p>
+        <div class="shop-foot">
+          <strong>247,200원</strong>
+          <a href="https://link.coupang.com/a/jz5KHffXxI" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+
+      <p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <div class="disclaimer">
+      <b>⚠️ 표시 소비전력(최대 출력) 기준 상한값이에요.</b> 온도조절기가 설정 온도에 닿으면 히터가 쉬어 실제 사용량은 이보다 적어요. 2026년 4분기 한전 주택용 전력(저압) 요금표(200·400kWh 누진, 동계 1,000kWh 초과 슈퍼유저 736.2원/kWh)와 기후환경요금 9.0원·연료비조정요금 5.0원/kWh, 부가세 10%, 전력산업기반기금 2.7%를 반영했어요. 아파트 고압 계약·복지할인·TV수신료·검침일은 반영하지 않아 실제 고지서와 다를 수 있어요.
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Savit (세이빗) · <a href="https://savit.tistory.com" target="_blank" rel="noopener">savit.tistory.com</a> · <a href="https://www.instagram.com/savit.kr/" target="_blank" rel="noopener">@savit.kr</a></p>
+    <p class="foot-links"><a href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">링크 허브</a><span>·</span><a href="https://savit.tistory.com/4" target="_blank" rel="noopener">겨울 전기세 글</a><span>·</span><a href="https://kmong.com/@%EC%84%B8%EC%9D%B4%EB%B9%97" target="_blank" rel="noopener">크몽 @세이빗</a></p>
+    <p class="foot-note">입력한 값은 서버로 전송·저장되지 않아요. 브라우저에서만 계산해요.</p>
+  </footer>
+</div>
+
+<button type="button" class="livebar idle" id="tax-livebar" aria-label="예상 환급 자세히 보기">
+  <span class="lb-text"><span class="lb-label" id="tax-lb-label">세이빗 10초 계산기</span><strong class="lb-amt" id="tax-lb-amt">연봉을 넣으면 바로 계산</strong></span>
+  <span class="lb-cta" id="tax-lb-cta">예시로 체험 →</span>
+</button>
+<button type="button" class="livebar idle" id="elec-livebar" hidden aria-label="추가 전기세 보기">
+  <span class="lb-text"><span class="lb-label" id="elec-lb-label">추가 전기세</span><strong class="lb-amt" id="elec-lb-amt">사용량을 고르면 바로 계산</strong></span>
+  <span class="lb-cta" id="elec-lb-cta">예시로 체험 →</span>
+</button>
+
+<noscript><p style="max-width:480px;margin:0 auto;padding:16px;text-align:center">이 계산기는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return fmt(n) + '원'; }
+  function signedWon(n){ return (n < 0 ? '−' : '+') + fmt(Math.abs(n)) + '원'; }
+  function numStr(n){
+    var r = Math.round(n * 10) / 10;
+    return r.toLocaleString('ko-KR');
+  }
+  function compactWon(n){
+    n = Math.abs(Math.round(n));
+    if (n >= 10000) {
+      var m = n / 10000;
+      var r = m >= 100 ? Math.round(m) : Math.round(m * 10) / 10;
+      return r.toLocaleString('ko-KR') + '만 원';
+    }
+    return fmt(n) + '원';
+  }
+  function signedCompact(n){ return (n < 0 ? '−' : '+') + compactWon(n); }
+  function parseNum(str){
+    if (str == null) return null;
+    var s = String(str).replace(/,/g, '').trim();
+    if (s === '') return null;
+    var v = Number(s);
+    if (!isFinite(v) || v < 0) return null;
+    return v;
+  }
+  function man(id){ var v = parseNum($(id).value); return v == null ? 0 : v; }
+  function manWon(id){ return Math.round(man(id) * 10000); }
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  function showTab(name){
+    tabs.forEach(function(t){
+      var on = t.dataset.tab === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panel-tax').hidden = (name !== 'tax');
+    $('panel-elec').hidden = (name !== 'elec');
+    $('tax-livebar').hidden = (name !== 'tax');
+    $('elec-livebar').hidden = (name !== 'elec');
+    try { history.replaceState(null, '', '#' + name); } catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showTab(t.dataset.tab); window.scrollTo({top:0, behavior:'smooth'}); }); });
+  if (location.hash === '#elec') showTab('elec');
+
+  /* ---------- segmented toggles ---------- */
+  document.querySelectorAll('.seg[data-seg]').forEach(function(seg){
+    seg.addEventListener('click', function(ev){
+      var b = ev.target.closest('button');
+      if (!b) return;
+      seg.dataset.value = b.dataset.val;
+      seg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      recalcTax();
+    });
+  });
+
+  /* =========================================================
+     TAB 1 : 2026 연말정산 — xlsx(세이빗 2026 연말정산 자동 계산기) 수식 이식
+     ========================================================= */
+  function bracketTax(tp){
+    if (tp <= 14000000) return tp * 0.06;
+    if (tp <= 50000000) return tp * 0.15 - 1260000;
+    if (tp <= 88000000) return tp * 0.24 - 5760000;
+    if (tp <= 150000000) return tp * 0.35 - 15440000;
+    if (tp <= 300000000) return tp * 0.38 - 19940000;
+    if (tp <= 500000000) return tp * 0.4 - 25940000;
+    if (tp <= 1000000000) return tp * 0.42 - 35940000;
+    return tp * 0.45 - 65940000;
+  }
+  function marginalRate(tp){
+    if (tp <= 14000000) return 0.066;
+    if (tp <= 50000000) return 0.165;
+    if (tp <= 88000000) return 0.264;
+    if (tp <= 150000000) return 0.385;
+    if (tp <= 300000000) return 0.418;
+    if (tp <= 500000000) return 0.44;
+    if (tp <= 1000000000) return 0.462;
+    return 0.495;
+  }
+  function laborDeduction(g){
+    if (g <= 5000000) return g * 0.7;
+    if (g <= 15000000) return 3500000 + (g - 5000000) * 0.4;
+    if (g <= 45000000) return 7500000 + (g - 15000000) * 0.15;
+    if (g <= 100000000) return 12000000 + (g - 45000000) * 0.05;
+    return Math.min(20000000, 14750000 + (g - 100000000) * 0.02);
+  }
+  function laborCreditLimit(g){
+    return g <= 33000000 ? 740000 : (g <= 70000000 ? 660000 : 500000);
+  }
+  /* 미리 뗀 세금 간이 추정: 4대보험료(국민 4.5%·건강 4.0%·고용 0.9%) + 근로소득공제 + 본인 기본공제만 반영 */
+  function estimateWithheld(g){
+    if (g <= 0) return 0;
+    var ins = Math.min(g, 76000000) * 0.045 + g * 0.04 + g * 0.009;
+    var base = Math.max(0, g - laborDeduction(g) - 1500000 - ins);
+    var tax = bracketTax(base);
+    var credit = Math.min(tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3, laborCreditLimit(g));
+    return Math.max(0, Math.round((tax - credit) * 1.1));
+  }
+
+  function readTax(){
+    var grossMan = parseNum($('gross').value);
+    var withheldMan = parseNum($('withheld').value);
+    return {
+      gross: grossMan == null ? 0 : Math.round(grossMan * 10000),
+      withheld: withheldMan == null ? null : Math.round(withheldMan * 10000),
+      credit: manWon('creditcard'),
+      check: manWon('checkcard'),
+      market: manWon('market'),
+      transit: manWon('transit'),
+      culture: manWon('culture'),
+      housing: manWon('housing'),
+      decCard: manWon('deccard'),
+      pension: manWon('pension'),
+      irp: manWon('irp'),
+      rentMonthly: manWon('rent'),
+      hometown: manWon('hometown'),
+      noHouse: document.querySelector('.seg[data-seg="nohouse"]').dataset.value,
+      rentNoHouse: document.querySelector('.seg[data-seg="rentnohouse"]').dataset.value,
+      married: document.querySelector('.seg[data-seg="married"]').dataset.value === 'yes',
+      children: Math.max(0, Math.floor(parseNum($('children').value) || 0)),
+      childTax: Math.max(0, Math.floor(parseNum($('childtax').value) || 0)),
+      birth: Number($('birth').value || 0),
+      sme: $('sme').value || '없음'
+    };
+  }
+
+  function calcTax(v){
+    var R = Math.round;
+    var gross = v.gross;
+    /* ---- 1_내정보·카드·청약계산 ---- */
+    var C20 = R(gross * 0.25);
+    var C21 = v.credit + v.check + v.market + v.transit + v.culture;
+    var C23 = Math.max(0, C20 - v.credit);
+    var C24 = v.check + (gross > 70000000 ? v.culture : 0);
+    var C25 = Math.max(0, C23 - C24);
+    var C26 = gross <= 70000000 ? Math.max(0, C25 - v.culture) : C25;
+    var C27 = R(Math.max(0, v.credit - C20) * 0.15);
+    var C28 = R(Math.max(0, C24 - C23) * 0.3);
+    var C29 = gross <= 70000000 ? R(Math.max(0, v.culture - C25) * 0.3) : 0;
+    var C30 = R(Math.max(0, v.market - C26) * 0.4);
+    var C31 = R(Math.max(0, v.transit - Math.max(0, C26 - v.market)) * 0.4);
+    var C32 = C27 + C28 + C29 + C30 + C31;
+    var C33 = C29 + C30 + C31;
+    var C34 = gross <= 70000000
+      ? (v.children >= 2 ? 4000000 : (v.children === 1 ? 3500000 : 3000000))
+      : (v.children >= 2 ? 3000000 : (v.children === 1 ? 2750000 : 2500000));
+    var C35 = gross <= 70000000 ? 3000000 : 2000000;
+    var C36 = Math.min(C34, C32);
+    var C37 = Math.min(C35, Math.min(C33, Math.max(0, C32 - C34)));
+    var C38 = C36 + C37;
+    var C40 = Math.max(0, C34 + C35 - C38);
+    var housingEligible = gross <= 70000000 && v.noHouse === '예';
+    var C45 = housingEligible ? Math.min(v.housing, 3000000) : 0;
+    var C46 = R(C45 * 0.4);
+    var C50 = Math.max(0, C20 - C21);
+    var C51 = R(Math.min(Math.max(0, v.decCard - C50) * 0.3, C40));
+    var C52 = R(Math.min(Math.max(0, v.decCard - C50) * 0.15, C40));
+    var C53 = C51 - C52;
+    var C54 = R(C53 * (gross <= 55000000 ? 0.165 : 0.132));
+    var C55 = C40 <= 0 ? '이미 공제 한도를 다 채웠어요 — 더 써도 공제는 늘지 않아요.'
+      : (C50 > 0
+        ? (v.decCard <= C50 ? '아직 25% 문턱 미달 — 문턱을 넘기 전에는 어떤 카드든 공제 0원이에요!'
+                            : '먼저 25% 문턱까지 채우고, 넘는 금액은 체크카드·현금영수증으로 쓰세요!')
+        : '이미 25% 문턱을 넘었어요 — 12월 남은 지출은 체크카드·현금영수증으로!');
+
+    /* ---- 2_연금·월세·세액공제 ---- */
+    var rate = gross <= 55000000 ? 0.165 : 0.132;
+    var C10 = Math.min(v.pension, 6000000);
+    var C11 = Math.min(v.irp, Math.max(0, 9000000 - C10));
+    var C12 = C10 + C11;
+    var C13 = R(C12 * rate);
+    var C16 = Math.max(0, 9000000 - C12);
+    var C17 = Math.max(0, 6000000 - v.pension);
+    var C18 = Math.max(0, C16 - C17);
+    var C19 = R(C16 * rate);
+    var C23r = v.rentMonthly * 12;
+    var C25r = gross <= 55000000 ? 0.17 : (gross <= 80000000 ? 0.15 : 0);
+    var rentEligible = gross <= 80000000 && v.rentNoHouse === '예';
+    var C27r = rentEligible ? Math.min(C23r, 10000000) : 0;
+    var C28r = R(C27r * C25r);
+    var C33r = R(Math.min(v.hometown, 100000));
+    var C34r = R(Math.max(0, Math.min(v.hometown, 200000) - 100000) * 0.44);
+    var C35r = R(Math.max(0, Math.min(v.hometown, 20000000) - 200000) * 0.165);
+    var C36r = C33r + C34r + C35r;
+    var C37r = R(Math.min(v.hometown, 20000000) * 0.3);
+    var C44r = v.married ? 500000 : 0;
+    var C45r = v.childTax >= 3 ? 950000 : (v.childTax === 2 ? 550000 : (v.childTax === 1 ? 250000 : 0));
+    var C46r = v.birth >= 3 ? 700000 : (v.birth === 2 ? 500000 : (v.birth === 1 ? 300000 : 0));
+    var C47 = C44r + C45r + C46r;
+
+    var C56 = laborDeduction(gross);
+    var C57 = gross - C56;
+    var C58 = 1500000 + v.children * 1500000;
+    var C59 = C38;
+    var C60 = C46;
+    var C61 = C58 + C59 + C60;
+    var C62 = Math.max(0, C57 - C61);
+    var C63 = R(bracketTax(C62));
+    var C64 = R(Math.min(C63 <= 1300000 ? C63 * 0.55 : 715000 + (C63 - 1300000) * 0.3, laborCreditLimit(gross)));
+    var C66 = C13 + C28r + C36r + C47;
+    var C65 = v.sme === '없음' ? 0 : R(Math.min(2000000, C63 * (v.sme === '청년' ? 0.9 : 0.7)));
+    var C67 = Math.max(0, R((C63 - C64 - C65) * 1.1 - C66));
+
+    var withheldUsed, estimated = false;
+    if (v.withheld == null) { withheldUsed = estimateWithheld(gross); estimated = true; }
+    else withheldUsed = v.withheld;
+
+    var C69 = withheldUsed - C67;
+    var C71 = marginalRate(C62);
+    var C72 = R((C59 + C60) * C71);
+    var C73 = C66 + C65;
+    var C74 = C72 + C73;
+
+    /* ---- 놓치고 있는 추가 공제 ---- */
+    var extras = [];
+    if (C16 > 0) {
+      extras.push({ ico:'🏦', title:'연금저축·IRP 추가 납입', tag:'12/31 마감', amount:C19,
+        desc:'남은 한도 ' + won(C16) + ' — 연금저축 ' + won(C17) + ' → IRP ' + won(C18) + ' 순서로 12월 31일 전에 넣으면 세액공제 ' + won(C19) + '을 더 돌려받아요.' });
+    }
+    if (C40 > 0 && v.decCard > 0) {
+      extras.push({ ico:'💳', title:'12월 체크카드·현금영수증 전환', tag:'12/31 마감', amount:C54,
+        desc:'12월 남은 카드 지출 ' + won(v.decCard) + ' → 체크카드 전환 시 소득공제 +' + won(C53) + ' (남은 카드 공제 여력 ' + won(C40) + '). ' + C55 });
+    }
+    var housingSaving = 0;
+    if (housingEligible && v.housing < 3000000) {
+      var hRemain = 3000000 - v.housing;
+      var hDed = R(hRemain * 0.4);
+      housingSaving = R(hDed * C71);
+      extras.push({ ico:'🏠', title:'주택청약 추가 납입', tag:'12/31 입금분까지', amount:housingSaving,
+        desc:'연 300만 원 한도까지 ' + won(hRemain) + ' 남았어요 → 40% 소득공제 ' + won(hDed) + ' (적용 한계세율 ' + (C71*100).toFixed(1) + '%).' });
+    }
+    var rentInfo = null;
+    if (rentEligible && C23r < 10000000) {
+      var rRemain = 10000000 - C23r;
+      rentInfo = { remain:rRemain, saving:R(rRemain * C25r) };
+    }
+    var extraTotal = C19 + (C40 > 0 ? C54 : 0) + housingSaving;
+
+    return {
+      gross:gross, withheldUsed:withheldUsed, estimated:estimated,
+      C12:C12, C20:C20, C34:C34, C38:C38, C40:C40, C46:C46, C53:C53, C54:C54, C55:C55,
+      C13:C13, C16:C16, C17:C17, C18:C18, C19:C19, C28:C28r, C36:C36r, C47:C47,
+      C56:C56, C57:C57, C58:C58, C59:C59, C60:C60, C61:C61, C62:C62, C63:C63, C64:C64, C65:C65, C66:C66, C67:C67, C69:C69,
+      C71:C71, C72:C72, C73:C73, C74:C74,
+      extras:extras, extraTotal:extraTotal, rentInfo:rentInfo,
+      rentEligible:rentEligible, housingEligible:housingEligible,
+      pensionDed:C13, rentDed:C28r, hometownDed:C36r, familyDed:C47
+    };
+  }
+
+  function taxSignal(r){
+    var potential = r.C74 + r.extraTotal;
+    var missPct = potential > 0 ? Math.min(100, Math.round(r.extraTotal / potential * 100)) : 0;
+    var score = 100 - missPct;
+    var cls, txt;
+    if (r.extraTotal <= 0) { cls = 'good'; txt = '🟢 알차게 챙겼어요'; }
+    else if (missPct <= 15) { cls = 'good'; txt = '🟢 거의 다 챙겼어요'; }
+    else if (missPct <= 40) { cls = 'mid'; txt = '🟡 조금만 더 챙겨요'; }
+    else { cls = 'bad'; txt = '🔴 놓친 돈이 커요'; }
+    return { score:score, missPct:missPct, cls:cls, txt:txt };
+  }
+
+  function renderCardGauge(v, r){
+    var g = $('card-gauge');
+    var msgEl = $('card-gauge-msg'), pctEl = $('card-gauge-pct'), fill = $('card-gauge-fill');
+    var limEl = $('card-gauge-limit'), subEl = $('card-gauge-sub');
+    if (!v.gross || v.gross <= 0) {
+      g.classList.remove('ok', 'warn');
+      msgEl.className = 'g-msg';
+      msgEl.textContent = '연봉을 넣으면 25% 문턱을 바로 계산해 드려요';
+      pctEl.textContent = '—';
+      fill.className = 'g-fill';
+      fill.style.width = '0%';
+      limEl.textContent = '25% 문턱 —';
+      subEl.textContent = '신용카드·체크카드·현금영수증 합계가 기준이에요.';
+      return;
+    }
+    var th = Math.round(v.gross * 0.25);
+    var spent = v.credit + v.check + v.market + v.transit + v.culture;
+    var pct = th > 0 ? (spent / th * 100) : 0;
+    var over = spent - th;
+    fill.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+    limEl.textContent = '25% 문턱 ' + compactWon(th);
+    if (over >= 0) {
+      g.classList.add('ok'); g.classList.remove('warn');
+      msgEl.className = 'g-msg ok';
+      msgEl.textContent = '연봉 25% 문턱 ' + compactWon(th) + ' 넘었어요! 지금부터 공제 쌓이는 중\u2060🟢';
+      pctEl.textContent = '문턱 초과 +' + compactWon(over);
+      fill.className = 'g-fill ok';
+      subEl.textContent = '지금까지 ' + compactWon(spent) + ' 사용' + (r ? ' · 카드 소득공제 ' + won(r.C38) + ' 적용' : '');
+    } else {
+      g.classList.add('warn'); g.classList.remove('ok');
+      msgEl.className = 'g-msg warn';
+      msgEl.textContent = '아직 ' + compactWon(th - spent) + ' 더 써야 공제 시작\u2060🟡';
+      pctEl.textContent = Math.round(Math.max(0, pct)) + '%';
+      fill.className = 'g-fill';
+      subEl.textContent = '지금까지 ' + compactWon(spent) + ' 사용 · 문턱을 넘어야 초과분부터 공제가 쌓여요.';
+    }
+  }
+
+  function renderTax(){
+    var box = $('tax-result');
+    var v = readTax();
+    if (!v.gross || v.gross <= 0) {
+      box.innerHTML = '<div class="result-placeholder"><div class="ph-ico">🧾</div>연봉을 입력하면 <b>예상 환급액</b>과<br>놓치고 있는 추가 공제가 여기에 표시돼요.</div>';
+      document.querySelectorAll('#tax-result ~ .dyn-card').forEach(function(el){ el.remove(); });
+      renderCardGauge(v, null);
+      setTaxLiveIdle();
+      return;
+    }
+    var r = calcTax(v);
+    renderCardGauge(v, r);
+    var refund = r.C69;
+    var good = refund >= 0;
+    var sig = taxSignal(r);
+    var html = '';
+
+    /* 세이빗 10초 처방전 */
+    html += '<div class="rx' + (sig.cls === 'mid' ? ' mid' : (sig.cls === 'bad' ? ' bad' : '')) + '">';
+    html += '<div class="rx-head"><span class="rx-title"><span class="rx-mark">S</span> 세이빗 10초 처방전</span><span class="signal ' + sig.cls + '">' + sig.txt + '</span></div>';
+    html += '<div class="rx-row"><div class="rx-line"><span>내 공제 점수</span><b>' + sig.score + '점</b></div><div class="rx-bar"><div class="rx-fill" style="width:' + sig.score + '%"></div></div><div class="rx-scale"><span>0점</span><span>100점</span></div></div>';
+    html += '<div class="rx-row"><div class="rx-line"><span>놓친 돈 게이지</span><b class="miss">최대 +' + won(r.extraTotal) + '</b></div><div class="rx-bar miss"><div class="rx-fill" style="width:' + sig.missPct + '%"></div></div><div class="rx-scale"><span>0%</span><span>100% 놓치면 아까워요</span></div></div>';
+    html += '</div>';
+
+    /* hero */
+    html += '<div class="hero' + (good ? '' : ' bad') + '">';
+    html += '<div class="h-label">' + (good ? '예상 환급액' : '예상 추가납부액') + '</div>';
+    html += '<div class="h-amt">' + signedWon(refund) + '</div>';
+    html += '<div class="h-sub">미리 뗀 세금 ' + won(r.withheldUsed) + ' − 예상 결정세액 ' + won(r.C67) + ' (지방세 포함)</div>';
+    html += '<span class="h-chip">공제로 아낀 세금(총 절세 효과) ' + won(r.C74) + '</span>';
+    html += '</div>';
+
+    if (r.estimated) {
+      html += '<div class="warn"><strong>미리 뗀 세금을 총급여 기준으로 추정했어요 (' + won(r.withheldUsed) + ')</strong>급여명세서·원천징수영수증의 실제 기납부세액(소득세+지방소득세)을 넣으면 환급액이 더 정확해져요.</div>';
+    }
+
+    /* mini stats */
+    html += '<div class="mini-stats">';
+    html += '<div class="mini"><span>총 절세 효과 (추정)</span><b class="good">' + won(r.C74) + '</b></div>';
+    html += '<div class="mini"><span>내 한계세율 (지방세 포함)</span><b>' + (r.C71 * 100).toFixed(1) + '%</b></div>';
+    html += '<div class="mini"><span>카드·청약 소득공제 절세</span><b>' + won(r.C72) + '</b></div>';
+    html += '<div class="mini"><span>세액공제·감면 환급</span><b>' + won(r.C73) + '</b></div>';
+    html += '</div>';
+
+    /* breakdown */
+    html += '<details class="calc-details"><summary>계산 과정 보기 (세금 계산 순서)</summary><div class="tbl-wrap"><table class="tbl"><tbody>';
+    html += '<tr><td>총급여</td><td>' + won(r.gross) + '</td></tr>';
+    html += '<tr><td>근로소득공제</td><td class="neg">−' + won(r.C56) + '</td></tr>';
+    html += '<tr><td>근로소득금액</td><td>' + won(r.C57) + '</td></tr>';
+    html += '<tr><td>인적공제 (본인 + 자녀 ' + v.children + '명)</td><td class="neg">−' + won(r.C58) + '</td></tr>';
+    html += '<tr><td>카드 소득공제</td><td class="neg">−' + won(r.C59) + '</td></tr>';
+    html += '<tr><td>주택청약 소득공제</td><td class="neg">−' + won(r.C60) + '</td></tr>';
+    html += '<tr class="tot"><td>과세표준 (추정)</td><td>' + won(r.C62) + '</td></tr>';
+    html += '<tr><td>산출세액</td><td>' + won(r.C63) + '</td></tr>';
+    html += '<tr><td>근로소득세액공제</td><td class="neg">−' + won(r.C64) + '</td></tr>';
+    if (r.C65 > 0) html += '<tr><td>중소기업 감면 (추정)</td><td class="neg">−' + won(r.C65) + '</td></tr>';
+    html += '<tr><td>세액공제 합계 (연금 ' + fmt(r.pensionDed) + ' · 월세 ' + fmt(r.rentDed) + ' · 고향 ' + fmt(r.hometownDed) + ' · 가족 ' + fmt(r.familyDed) + ')</td><td class="neg">−' + won(r.C66) + '</td></tr>';
+    html += '<tr class="tot"><td>예상 결정세액 (지방세 포함)</td><td>' + won(r.C67) + '</td></tr>';
+    html += '<tr><td>미리 뗀 세금' + (r.estimated ? ' (추정)' : '') + '</td><td>' + won(r.withheldUsed) + '</td></tr>';
+    html += '<tr class="tot"><td>' + (good ? '예상 환급액' : '예상 추가납부액') + '</td><td>' + signedWon(refund) + '</td></tr>';
+    html += '</tbody></table></div>';
+    html += '<p class="hint">내 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 — 소득공제 100만 원은 세율만큼(약 ' + fmt(Math.round(r.C71 * 1000000 / 10000)) + '만 원), 세액공제 100만 원은 그대로 세금이 줄어요. 카드 소득공제 기본한도 ' + fmt(r.C34) + '원 중 ' + fmt(r.C38) + '원을 채웠어요.</p>';
+    html += '</details>';
+
+    box.innerHTML = html;
+
+    /* extra 공제 card — separate card after hero card */
+    var ex = '';
+    ex += '<div class="extra-head">🫳 놓치고 있는 추가 공제 가능액</div>';
+    if (r.extraTotal > 0) {
+      ex += '<div class="extra-total"><span>지금 챙기면 더 돌려받을 수 있어요</span><strong>최대 +' + won(r.extraTotal) + '</strong><small>12월 31일 전에 실행할 수 있는 것들만 모았어요. (적용 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 추정)</small></div>';
+    } else if (r.rentInfo) {
+      ex += '<div class="extra-total"><span>지금 바로 챙길 수 있는 추가 공제는 없어요</span><strong>이미 알차게 챙기셨네요 ✓</strong></div>';
+    } else {
+      ex += '<div class="extra-total"><span>지금 바로 챙길 수 있는 추가 공제는 없어요</span><strong>이미 알차게 챙기셨네요 ✓</strong></div>';
+    }
+    ex += '<div class="extra-list">';
+    r.extras.forEach(function(it){
+      ex += '<div class="extra-item"><div class="extra-ico">' + it.ico + '</div><div class="extra-body">';
+      ex += '<div class="extra-top"><span class="extra-title">' + it.title + '<span class="tag">' + it.tag + '</span></span><span class="extra-amt">+' + won(it.amount) + '</span></div>';
+      ex += '<div class="extra-desc">' + it.desc + '</div>';
+      ex += '</div></div>';
+    });
+    if (r.rentInfo) {
+      ex += '<div class="extra-item"><div class="extra-ico">🏡</div><div class="extra-body">';
+      ex += '<div class="extra-top"><span class="extra-title">월세 세액공제 한도 여유</span><span class="extra-amt info">최대 +' + won(r.rentInfo.saving) + '</span></div>';
+      ex += '<div class="extra-desc">연 1,000만 원 한도까지 ' + won(r.rentInfo.remain) + ' 여유가 있어요. 월세가 오르거나 더 낼 계획이면 세액공제가 이만큼 늘어나요. (월세를 일부러 더 내는 건 추천하지 않아요!)</div>';
+      ex += '</div></div>';
+    }
+    if (v.decCard === 0 && r.C40 > 0) {
+      ex += '<p class="extra-note">💡 ‘더 정확하게 계산하기’에 <b>12월 남은 카드 사용 예정액</b>을 넣으면 체크카드로 바꿨을 때 더 돌려받는 금액을 계산해 드려요.</p>';
+    }
+    if (r.C40 <= 0) {
+      ex += '<p class="extra-note">카드 소득공제는 기본한도와 추가한도까지 모두 채웠어요 — 12월엔 어떤 카드로 써도 카드 공제는 늘지 않아요.</p>';
+    }
+    if (r.C16 <= 0) {
+      ex += '<p class="extra-note">연금저축·IRP는 900만 원 한도를 꽉 채웠어요 ✓</p>';
+    }
+    ex += '</div>';
+    ex += '<p class="extra-note">※ 놓친 추가 공제 금액은 지금 입력한 값 기준 간이 추정이에요. 실제 환급액은 의료비·교육비·보험료 등 다른 공제와 회사 정산에 따라 달라질 수 있어요.</p>';
+
+    /* CTA card */
+    var cta = '';
+    cta += '<div class="extra-head" style="margin-top:2px">📦 더 꼼꼼하게 챙기고 싶다면</div>';
+    cta += '<p class="lead" style="margin:6px 0 12px">이 계산기와 같은 2026년 기준으로 만든 <b>올인원 패키지</b> — PDF 체크리스트 10쪽 + 엑셀 자동 계산기 3시트<span class="cta-price">10,000원</span></p>';
+    cta += '<a class="btn btn-kmong" href="https://kmong.com/@%EC%84%B8%EC%9D%B4%EB%B9%97" target="_blank" rel="noopener">크몽 @세이빗에서 2026 연말정산 체크리스트+엑셀 패키지 보기<small>kmong.com/@세이빗 · 올인원 패키지 (PDF + 엑셀) 10,000원</small></a>';
+    cta += '<div class="cta-sub">※ 크몽 서비스 최종 승인을 기다리고 있어요. 승인되면 이 버튼으로 바로 구매할 수 있어요.</div>';
+    cta += '<a class="btn btn-outline" style="margin-top:10px" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 링크 허브 — 인기 글·추천템 모아보기</a>';
+
+    var exCard = document.createElement('div');
+    exCard.className = 'card';
+    exCard.innerHTML = ex;
+
+    var ctaCard = document.createElement('div');
+    ctaCard.className = 'card cta-card';
+    ctaCard.innerHTML = cta;
+
+    document.querySelectorAll('#tax-result ~ .dyn-card').forEach(function(el){ el.remove(); });
+    exCard.classList.add('dyn-card');
+    ctaCard.classList.add('dyn-card');
+    $('tax-result').insertAdjacentElement('afterend', exCard);
+    exCard.insertAdjacentElement('afterend', ctaCard);
+
+    setTaxLive(r);
+  }
+
+  function setTaxLive(r){
+    var bar = $('tax-livebar');
+    var refund = r.C69;
+    var good = refund >= 0;
+    $('tax-lb-label').textContent = good ? '예상 환급' : '예상 추가납부';
+    $('tax-lb-amt').textContent = signedCompact(refund);
+    $('tax-lb-cta').textContent = '자세히 보기 ↓';
+    bar.className = 'livebar ' + (good ? 'good' : 'danger');
+    bar.setAttribute('aria-label', (good ? '예상 환급 ' : '예상 추가납부 ') + signedCompact(refund) + ' 자세히 보기');
+  }
+  function setTaxLiveIdle(){
+    var bar = $('tax-livebar');
+    $('tax-lb-label').textContent = '세이빗 10초 계산기';
+    $('tax-lb-amt').textContent = '연봉을 넣으면 바로 계산';
+    $('tax-lb-cta').textContent = '예시로 체험 →';
+    bar.className = 'livebar idle';
+  }
+
+  function recalcTax(){ renderTax(); }
+
+  /* ---------- tax chips / withheld toggle ---------- */
+  function syncGrossChips(){
+    var g = parseNum($('gross').value);
+    document.querySelectorAll('#gross-chips button').forEach(function(b){
+      b.classList.toggle('on', g != null && parseNum(b.dataset.gross) === g);
+    });
+  }
+  document.querySelectorAll('#gross-chips button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $('gross').value = b.dataset.gross;
+      syncGrossChips();
+      recalcTax();
+    });
+  });
+  $('gross').addEventListener('input', function(){ syncGrossChips(); recalcTax(); });
+
+  function setWithheldOpen(open){
+    $('withheld-wrap').hidden = !open;
+    $('withheld-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('withheld-toggle').textContent = open ? '자동 추정으로 되돌리기' : '내 원천징수 금액 직접 넣기';
+  }
+  function updateWithheldStatus(){
+    var w = parseNum($('withheld').value);
+    if (w == null) $('withheld-status').innerHTML = '미리 뗀 세금: <b>연봉으로 자동 추정 중</b>';
+    else $('withheld-status').innerHTML = '미리 뗀 세금: <b>직접 입력 ' + numStr(w) + '만 원</b>';
+  }
+  $('withheld-toggle').addEventListener('click', function(){
+    var willOpen = $('withheld-wrap').hidden;
+    setWithheldOpen(willOpen);
+    if (willOpen) { $('withheld').focus(); }
+    else { $('withheld').value = ''; }
+    updateWithheldStatus();
+    recalcTax();
+  });
+  $('withheld').addEventListener('input', function(){ updateWithheldStatus(); recalcTax(); });
+
+  ['creditcard','checkcard','housing','pension','irp','rent','children','market','transit','culture','deccard','hometown','childtax'].forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', recalcTax);
+  });
+  $('birth').addEventListener('change', recalcTax);
+  $('sme').addEventListener('change', recalcTax);
+
+  function setVal(id, val){ var el = $(id); if (el) el.value = val; }
+  function setSeg(name, val){
+    var seg = document.querySelector('.seg[data-seg="' + name + '"]');
+    if (!seg) return;
+    seg.dataset.value = val;
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.val === val); });
+  }
+  function doTaxExample(){
+    setVal('gross', '4800'); setVal('withheld', '280');
+    setVal('creditcard', '1500'); setVal('checkcard', '400');
+    setVal('housing', '300'); setVal('pension', '300'); setVal('irp', '0'); setVal('rent', '60');
+    setVal('children', '1'); setVal('market', '30'); setVal('transit', '50'); setVal('culture', '40');
+    setVal('deccard', '200'); setVal('hometown', '10'); setVal('childtax', '1');
+    $('birth').value = '0'; $('sme').value = '없음';
+    setSeg('nohouse', '예'); setSeg('rentnohouse', '예'); setSeg('married', 'no');
+    setWithheldOpen(true);
+    updateWithheldStatus();
+    syncGrossChips();
+    recalcTax();
+    $('tax-result').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  $('tax-example').addEventListener('click', doTaxExample);
+  $('tax-clear').addEventListener('click', function(){
+    ['gross','withheld','creditcard','checkcard','housing','pension','irp','rent','children','market','transit','culture','deccard','hometown','childtax'].forEach(function(id){ setVal(id, ''); });
+    $('birth').value = '0'; $('sme').value = '없음';
+    setSeg('nohouse', '예'); setSeg('rentnohouse', '예'); setSeg('married', 'no');
+    setWithheldOpen(false);
+    updateWithheldStatus();
+    syncGrossChips();
+    recalcTax();
+  });
+  $('tax-livebar').addEventListener('click', function(){
+    if (!readTax().gross) { doTaxExample(); return; }
+    $('tax-result').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* =========================================================
+     TAB 2 : 겨울 전기세 — 2026년 4분기 한전 주택용(저압) 누진제
+     ========================================================= */
+  var E = { mode:'kwh', mat:'water300' };
+
+  function elecParts(kwh){
+    kwh = Math.max(0, kwh);
+    var t1 = Math.min(kwh, 200);
+    var t2 = Math.min(Math.max(kwh - 200, 0), 200);
+    var t3 = Math.min(Math.max(kwh - 400, 0), 600);
+    var t4 = Math.max(kwh - 1000, 0);
+    var e1 = t1 * 120.0, e2 = t2 * 214.6, e3 = t3 * 307.3, e4 = t4 * 736.2;
+    var energy = e1 + e2 + e3 + e4;
+    var base = kwh <= 200 ? 910 : (kwh <= 400 ? 1600 : 7300);
+    var climate = kwh * 9.0;
+    var fuel = kwh * 5.0;
+    var sub = Math.floor(base + energy + climate + fuel + 1e-6);          /* 원 미만 버림 */
+    var vat = Math.floor(sub * 0.1 + 0.5 + 1e-9);                          /* 원 미만 반올림 */
+    var fund = Math.floor(sub * 0.027 / 10 + 1e-9) * 10;                  /* 10원 미만 버림 */
+    var total = Math.floor((sub + vat + fund) / 10 + 1e-9) * 10;          /* 10원 미만 버림 */
+    return { kwh:kwh, t1:t1, t2:t2, t3:t3, t4:t4, e1:e1, e2:e2, e3:e3, e4:e4, energy:energy, base:base, climate:climate, fuel:fuel, sub:sub, vat:vat, fund:fund, total:total };
+  }
+  function elecBill(kwh){ return elecParts(kwh).total; }
+  function kwhFromBill(amount){
+    if (!(amount > 0)) return 0;
+    var lo = 0, hi = 3000;
+    for (var i = 0; i < 60; i++){
+      var mid = (lo + hi) / 2;
+      if (elecBill(mid) <= amount) lo = mid; else hi = mid;
+    }
+    var cand = Math.round(lo * 10) / 10;
+    if (elecBill(cand) > amount) cand = Math.floor(lo * 10) / 10;
+    return cand;
+  }
+
+  function elecInputs(){
+    var kwh;
+    if (E.mode === 'won') {
+      var amt = parseNum($('usage-won').value);
+      kwh = amt == null ? 0 : kwhFromBill(amt);
+    } else {
+      var v = parseNum($('usage-kwh').value);
+      kwh = v == null ? 0 : v;
+    }
+    var w;
+    if (E.mat === 'water300') w = 300;
+    else if (E.mat === 'carbon250') w = 250;
+    else { var mw = parseNum($('mat-w').value); w = mw == null ? 0 : mw; }
+    var hours = parseNum($('hours-num').value); hours = hours == null ? 0 : Math.min(24, hours);
+    var days = parseNum($('days').value); days = days == null ? 30 : Math.min(31, days);
+    return { kwh:kwh, w:w, hours:hours, days:days };
+  }
+
+  function elecSignal(beforeKwh, afterKwh){
+    if (afterKwh > 1000) return { level:'bad', badge:'🔴 슈퍼유저', txt:'🔴 1,000kWh 슈퍼유저' };
+    if (afterKwh > 400) return { level:'bad', badge:'🔴 400 돌파', txt:'🔴 400kWh 돌파' };
+    if (400 - afterKwh <= 20) return { level:'mid', badge:'🟡 경계 임박', txt:'🟡 400kWh 임박' };
+    return { level:'good', badge:'🟢 안전', txt:'🟢 400kWh 안전' };
+  }
+
+  function renderElecGauge(inp, B, A, extra, addKwh){
+    var g = $('elec-gauge');
+    var msg = $('elec-gauge-msg'), badge = $('elec-gauge-badge'), foot = $('elec-gauge-foot');
+    var dot = $('pg-dot'), before = $('pg-before'), extraBar = $('pg-extra');
+    var z1 = $('pg-z1'), z2 = $('pg-z2'), z3 = $('pg-z3');
+    var l200 = $('pg-line200'), l400 = $('pg-line400');
+    var a200 = $('pg-ax200'), a400 = $('pg-ax400'), amax = $('pg-axmax');
+    if (!B) {
+      var M = 500;
+      z1.style.left = '0%'; z1.style.width = (200 / M * 100) + '%';
+      z2.style.left = (200 / M * 100) + '%'; z2.style.width = (200 / M * 100) + '%';
+      z3.style.left = (400 / M * 100) + '%'; z3.style.width = (100 / M * 100) + '%';
+      l200.style.left = (200 / M * 100) + '%';
+      l400.style.left = (400 / M * 100) + '%';
+      a200.style.left = (200 / M * 100) + '%';
+      a400.style.left = (400 / M * 100) + '%';
+      amax.textContent = M + 'kWh';
+      before.style.width = '0%'; extraBar.style.width = '0%'; extraBar.style.left = '0%';
+      extraBar.classList.remove('over');
+      dot.hidden = true;
+      msg.className = 'pg-msg';
+      msg.textContent = '사용량을 고르면 200·400kWh 경계에 내 위치가 표시돼요';
+      badge.className = 'pg-badge';
+      badge.textContent = '대기';
+      foot.textContent = '평소 사용량을 고르면 매트 사용 후 위치가 바뀌어요.';
+      return;
+    }
+    var bK = B.kwh, aK = A.kwh;
+    var max = Math.max(500, Math.ceil(aK / 100) * 100);
+    var p = function(v){ return Math.max(0, Math.min(100, v / max * 100)); };
+    z1.style.left = '0%'; z1.style.width = p(200) + '%';
+    z2.style.left = p(200) + '%'; z2.style.width = (p(400) - p(200)) + '%';
+    z3.style.left = p(400) + '%'; z3.style.width = (100 - p(400)) + '%';
+    l200.style.left = p(200) + '%';
+    l400.style.left = p(400) + '%';
+    a200.style.left = p(200) + '%';
+    a400.style.left = p(400) + '%';
+    amax.textContent = max + 'kWh';
+    before.style.left = '0%'; before.style.width = p(bK) + '%';
+    extraBar.style.left = p(bK) + '%'; extraBar.style.width = Math.max(0, p(aK) - p(bK)) + '%';
+    var over400 = aK > 400;
+    extraBar.classList.toggle('over', over400);
+    dot.hidden = false;
+    dot.style.left = p(aK) + '%';
+    dot.className = 'pg-dot' + (over400 ? ' over' : ((400 - aK <= 20) ? ' warn' : ''));
+
+    var st = elecSignal(bK, aK);
+    badge.className = 'pg-badge ' + st.level;
+    badge.textContent = st.badge;
+    var cls = st.level === 'good' ? 'ok' : (st.level === 'mid' ? 'warn' : 'bad');
+    msg.className = 'pg-msg ' + cls;
+    if (aK > 1000) {
+      msg.textContent = '1,000kWh 초과 — 동계 슈퍼유저 요금!\u2060🔴';
+    } else if (bK > 400) {
+      msg.textContent = '이미 400kWh 초과(3구간) — 추가분은 307.3원/kWh\u2060🔴';
+    } else if (aK > 400) {
+      msg.textContent = '400kWh를 ' + numStr(aK - 400) + 'kWh 넘었어요! 3구간 진입\u2060🔴';
+    } else if (400 - aK <= 20) {
+      msg.textContent = '400kWh까지 ' + numStr(400 - aK) + 'kWh 남았어요! 경계 임박\u2060🟡';
+    } else if (bK <= 200 && aK > 200) {
+      msg.textContent = '200kWh 구간 돌파! 400kWh까지 ' + numStr(400 - aK) + 'kWh 남음\u2060🟡';
+    } else if (aK <= 200) {
+      msg.textContent = '1구간(200kWh 이하)이에요 · 400kWh까지 ' + numStr(400 - aK) + 'kWh 남음\u2060🟢';
+    } else {
+      msg.textContent = '400kWh까지 ' + numStr(400 - aK) + 'kWh 남았어요\u2060🟢';
+    }
+    foot.textContent = '평소 ' + numStr(bK) + 'kWh → 매트 사용 후 ' + numStr(aK) + 'kWh (+' + numStr(addKwh) + 'kWh)' + (extra > 0 ? ' · 한 달 +' + won(extra) : '');
+  }
+
+  function setElecLiveIdle(){
+    var bar = $('elec-livebar');
+    $('elec-lb-label').textContent = '추가 전기세';
+    $('elec-lb-amt').textContent = '사용량을 고르면 바로 계산';
+    $('elec-lb-cta').textContent = '예시로 체험 →';
+    bar.className = 'livebar idle';
+  }
+
+  function renderElec(){
+    var box = $('elec-result');
+    var inp = elecInputs();
+    /* won-mode conversion label */
+    if (E.mode === 'won') {
+      $('usage-won-kwh').textContent = inp.kwh > 0 ? numStr(inp.kwh) : '—';
+    }
+    if (inp.kwh <= 0 || inp.w <= 0 || inp.hours <= 0) {
+      box.innerHTML = '<div class="result-placeholder"><div class="ph-ico">⚡</div>평소 월 전기사용량을 입력하면<br><b>한 달 추가 전기세</b>와 누진 구간 경고가 여기에 표시돼요.</div>';
+      renderElecGauge(inp, null, null, 0, 0);
+      setElecLiveIdle();
+      return;
+    }
+    var addKwh = inp.w * inp.hours * inp.days / 1000;
+    var beforeKwh = inp.kwh;
+    var afterKwh = beforeKwh + addKwh;
+    var B = elecParts(beforeKwh), A = elecParts(afterKwh);
+    var extra = A.total - B.total;
+    renderElecGauge(inp, B, A, extra, addKwh);
+
+    var st = elecSignal(beforeKwh, afterKwh);
+    var pct = Math.round(afterKwh / 400 * 100);
+    var html = '';
+
+    /* 세이빗 10초 처방전 */
+    html += '<div class="rx' + (st.level === 'mid' ? ' mid' : (st.level === 'bad' ? ' bad' : '')) + '">';
+    html += '<div class="rx-head"><span class="rx-title"><span class="rx-mark">S</span> 세이빗 10초 처방전</span><span class="signal ' + st.level + '">' + st.txt + '</span></div>';
+    html += '<div class="rx-row"><div class="rx-line"><span>400kWh 문턱 사용률</span><b>' + pct + '%</b></div><div class="rx-bar' + (st.level === 'bad' ? ' danger' : (st.level === 'mid' ? ' miss' : '')) + '"><div class="rx-fill" style="width:' + Math.min(100, pct) + '%"></div></div><div class="rx-scale"><span>평소 ' + numStr(beforeKwh) + 'kWh</span><span>매트 후 ' + numStr(afterKwh) + 'kWh</span></div></div>';
+    html += '</div>';
+
+    /* hero */
+    html += '<div class="hero">';
+    html += '<div class="h-label">한 달 예상 추가 전기세 (최대)</div>';
+    html += '<div class="h-amt">+' + won(extra) + '</div>';
+    html += '<div class="h-sub">평소 ' + won(B.total) + ' → 매트 사용 후 ' + won(A.total) + '</div>';
+    html += '<span class="h-chip">추가 사용량 ' + numStr(addKwh) + 'kWh · 총 ' + numStr(afterKwh) + 'kWh</span>';
+    html += '</div>';
+
+    html += '<div class="mini-stats">';
+    html += '<div class="mini"><span>하루당 추가 요금</span><b>' + won(Math.round(extra / inp.days)) + '</b></div>';
+    html += '<div class="mini"><span>400kWh까지 남은 양</span><b>' + (afterKwh <= 400 ? '+' + numStr(400 - afterKwh) + 'kWh' : '이미 ' + numStr(afterKwh - 400) + 'kWh 초과') + '</b></div>';
+    html += '</div>';
+
+    /* 경고 / 안내 */
+    if (afterKwh > 1000) {
+      html += '<div class="warn red"><strong>⚠️ 1,000kWh 초과 — 동계 슈퍼유저 요금!</strong>12~2월에 월 1,000kWh를 넘으면 넘은 부분에 736.2원/kWh(저압)가 붙어요. 지금 계산은 ' + numStr(afterKwh - 1000) + 'kWh에 이 단가가 적용돼요.</div>';
+    }
+    if (afterKwh > 400 && beforeKwh <= 400) {
+      var capped = elecParts(400).total - B.total;           /* 400kWh 안에서 멈췄다면 */
+      var excess = extra - capped;                           /* 경계를 넘겨서 더 붙은 몫 */
+      html += '<div class="warn"><strong>⚠️ 400kWh 누진 구간을 넘어요!</strong>400kWh에서 401kWh로 딱 1kWh만 넘어도 기본요금이 1,600원 → 7,300원(+5,700원)으로 뛰어요. '
+            + '400kWh 안에서 멈췄다면 추가 요금이 ' + won(capped) + '이면 됐지만, 실제로는 ' + won(extra) + ' — <b>경계를 넘기며 ' + won(excess) + '이 더 붙었어요.</b>'
+            + (beforeKwh <= 200 ? ' 200kWh 구간도 넘어 기본요금이 910원 → 1,600원으로 올랐어요.' : '')
+            + '</div>';
+    } else if (beforeKwh > 400) {
+      html += '<div class="warn"><strong>이미 400kWh 초과(3구간)예요</strong>늘어난 전기에는 307.3원/kWh가 붙어요. 400kWh 아래로 줄이면 추가분 단가가 214.6원/kWh로 내려가요.</div>';
+    } else {
+      html += '<div class="okbox"><strong>✅ 400kWh 경계 안이에요 (' + numStr(400 - afterKwh) + 'kWh 여유)</strong>아직 3구간(400kWh 초과)은 넘지 않았어요.</div>';
+      if (beforeKwh <= 200 && afterKwh > 200) {
+        html += '<div class="warn"><strong>200kWh 구간을 넘었어요</strong>기본요금이 910원 → 1,600원으로 오르고, 200kWh를 넘는 부분부터 214.6원/kWh가 붙어요.</div>';
+      }
+    }
+    if (afterKwh <= 200) {
+      html += '<p class="hint">지금은 1구간(200kWh 이하, 기본요금 910원 · 120.0원/kWh)이에요.</p>';
+    }
+
+    /* 상세 표 */
+    html += '<details class="calc-details"><summary>계산 과정 보기 (요금표·적용 단가)</summary><div class="tbl-wrap"><table class="tbl">';
+    html += '<thead><tr><th>구분</th><th>평소</th><th>매트 사용 후</th></tr></thead><tbody>';
+    html += '<tr><td>사용량</td><td>' + numStr(B.kwh) + ' kWh</td><td>' + numStr(A.kwh) + ' kWh</td></tr>';
+    html += '<tr><td>기본요금</td><td>' + fmt(B.base) + '</td><td>' + fmt(A.base) + '</td></tr>';
+    html += '<tr><td>전력량요금</td><td>' + fmt(Math.floor(B.energy + 1e-6)) + '</td><td>' + fmt(Math.floor(A.energy + 1e-6)) + '</td></tr>';
+    html += '<tr><td>기후환경요금 (9원/kWh)</td><td>' + fmt(Math.floor(B.climate + 1e-6)) + '</td><td>' + fmt(Math.floor(A.climate + 1e-6)) + '</td></tr>';
+    html += '<tr><td>연료비조정요금 (5원/kWh)</td><td>' + fmt(Math.floor(B.fuel + 1e-6)) + '</td><td>' + fmt(Math.floor(A.fuel + 1e-6)) + '</td></tr>';
+    html += '<tr><td>부가세 (10%)</td><td>' + fmt(B.vat) + '</td><td>' + fmt(A.vat) + '</td></tr>';
+    html += '<tr><td>전력산업기반기금 (2.7%)</td><td>' + fmt(B.fund) + '</td><td>' + fmt(A.fund) + '</td></tr>';
+    html += '<tr class="tot"><td>예상 청구액</td><td>' + won(B.total) + '</td><td>' + won(A.total) + '</td></tr>';
+    html += '</tbody></table></div>';
+    html += '<p class="hint">2026년 4분기 한전 주택용 전력(저압) 요금표 — 200kWh 이하 기본 910원·120.0원/kWh, 201~400kWh 1,600원·214.6원/kWh, 400kWh 초과 7,300원·307.3원/kWh, 동계 1,000kWh 초과분 736.2원/kWh. 기본요금은 사용량이 속한 구간 것 하나만, 전력량요금은 구간별로 나눠 계산해요. 7~8월(하계)은 구간이 300·450kWh로 넓어져요. 부가세는 원 미만 반올림, 기금·합계는 10원 미만 절사.</p>';
+    html += '</details>';
+
+    box.innerHTML = html;
+
+    /* live bar */
+    var bar = $('elec-livebar');
+    $('elec-lb-label').textContent = '추가 전기세';
+    $('elec-lb-amt').textContent = '+' + won(extra);
+    $('elec-lb-cta').textContent = '보기 ↓';
+    bar.className = 'livebar ' + (st.level === 'good' ? 'good' : (st.level === 'mid' ? 'warn' : 'danger'));
+    bar.setAttribute('aria-label', '한 달 추가 전기세 +' + won(extra) + ' 자세히 보기');
+  }
+
+  /* elec controls */
+  document.querySelectorAll('.seg[data-seg-mode="elec"] button').forEach(function(b){
+    b.addEventListener('click', function(){
+      E.mode = b.dataset.val;
+      document.querySelectorAll('.seg[data-seg-mode="elec"] button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      $('usage-kwh-wrap').hidden = (E.mode !== 'kwh');
+      $('usage-won-wrap').hidden = (E.mode !== 'won');
+      renderElec();
+    });
+  });
+  function syncUsageChips(){
+    var v = parseNum($('usage-kwh').value);
+    document.querySelectorAll('#usage-chips button').forEach(function(c){ c.classList.toggle('on', v != null && parseNum(c.dataset.kwh) === v); });
+  }
+  $('usage-kwh').addEventListener('input', function(){ syncUsageChips(); renderElec(); });
+  document.querySelectorAll('#usage-chips button').forEach(function(c){
+    c.addEventListener('click', function(){
+      $('usage-kwh').value = c.dataset.kwh;
+      syncUsageChips();
+      renderElec();
+    });
+  });
+  $('usage-won').addEventListener('input', renderElec);
+  document.querySelectorAll('#mat-chips button').forEach(function(b){
+    b.addEventListener('click', function(){
+      E.mat = b.dataset.mat;
+      document.querySelectorAll('#mat-chips button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      $('mat-custom-wrap').hidden = (E.mat !== 'custom');
+      if (E.mat === 'custom') $('mat-w').focus();
+      renderElec();
+    });
+  });
+  $('mat-w').addEventListener('input', renderElec);
+  $('hours-range').addEventListener('input', function(){ $('hours-num').value = $('hours-range').value; renderElec(); });
+  $('hours-num').addEventListener('input', function(){
+    var v = parseNum($('hours-num').value);
+    if (v != null) $('hours-range').value = Math.max(1, Math.min(24, Math.round(v)));
+    renderElec();
+  });
+  $('days').addEventListener('input', renderElec);
+  function doElecExample(){
+    E.mode = 'kwh'; E.mat = 'water300';
+    document.querySelectorAll('.seg[data-seg-mode="elec"] button').forEach(function(x){ x.classList.toggle('on', x.dataset.val === 'kwh'); });
+    $('usage-kwh-wrap').hidden = false; $('usage-won-wrap').hidden = true;
+    $('usage-kwh').value = '300';
+    $('mat-custom-wrap').hidden = true;
+    document.querySelectorAll('#mat-chips button').forEach(function(x){ x.classList.toggle('on', x.dataset.mat === 'water300'); });
+    syncUsageChips();
+    $('hours-range').value = 8; $('hours-num').value = '8'; $('days').value = '30';
+    renderElec();
+    $('elec-result').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  $('elec-example').addEventListener('click', doElecExample);
+  $('elec-livebar').addEventListener('click', function(){
+    var inp = elecInputs();
+    if (inp.kwh <= 0) { doElecExample(); return; }
+    $('elec-result').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* initial */
+  recalcTax();
+  renderElec();
+})();
+</script>
+</body>
+</html>
