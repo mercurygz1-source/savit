@@ -35,6 +35,9 @@
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#EFE8D8;padding:4px;border-radius:14px;margin-top:7px}
   .tab{border:0;background:transparent;padding:8px 4px;font-size:13.5px;font-weight:800;color:#5B665F;border-radius:11px;cursor:pointer;white-space:nowrap;transition:all .15s}
   .tab.active{background:var(--emerald);color:#fff;box-shadow:0 3px 10px rgba(5,150,105,.35)}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EFE8D8;padding:3px;border-radius:12px;margin-top:7px}
+  .tool{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:6px 4px;font-size:12px;font-weight:800;color:#5B665F;border-radius:9px;white-space:nowrap;line-height:1.2}
+  .tool.active{background:#064E3B;color:#fff;box-shadow:0 2px 8px rgba(6,78,59,.25)}
 
   /* ---------- cards & quick inputs ---------- */
   .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 9px;box-shadow:0 2px 10px rgba(46,58,49,.05)}
@@ -163,7 +166,7 @@
   .pg-foot{font-size:11px;color:#5E6B64;font-weight:700;margin-top:3px;line-height:1.4}
 
   /* ---------- result: prescription card ---------- */
-  #tax-result, #elec-result{scroll-margin-top:112px}
+  #tax-result, #elec-result{scroll-margin-top:150px}
   .result-placeholder{padding:20px 8px;text-align:center;font-size:13px;color:#7A857E;line-height:1.6}
   .result-placeholder .ph-ico{font-size:26px;line-height:1;margin-bottom:6px;opacity:.85}
   .rx{border-radius:16px;padding:12px 13px;margin-bottom:11px;background:linear-gradient(180deg,#F0FBF6,#fff);border:1.5px solid #BFE3D1}
@@ -304,6 +307,7 @@
     .seg.sm button{padding:4px 4px;font-size:10px}
     .lb-cta{font-size:11px;padding:5px 8px}
     .rx-line b{font-size:13px}
+    .tool{font-size:10.5px}
   }
 </style>
 </head>
@@ -318,6 +322,10 @@
         <p>숫자 몇 개만 넣으면 끝 · 연말정산 환급 &amp; 겨울 전기세</p>
       </div>
     </header>
+    <nav class="tools" aria-label="세이빗 웹툴 이동">
+      <a class="tool active" href="./" aria-current="page">🧮 연말정산·전기세 계산기</a>
+      <a class="tool" href="subsidy/">🎁 내 지원금 찾기</a>
+    </nav>
     <nav class="tabs" role="tablist" aria-label="계산기 선택">
       <button type="button" class="tab active" id="tab-tax" role="tab" aria-selected="true" aria-controls="panel-tax" data-tab="tax">💸 연말정산 환급</button>
       <button type="button" class="tab" id="tab-elec" role="tab" aria-selected="false" aria-controls="panel-elec" data-tab="elec">⚡ 겨울 전기세</button>
