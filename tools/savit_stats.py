@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-세이빗 무료 웹툴(1호기·2호기) 방문자·클릭 카운터 조회 스크립트.
+세이빗 무료 웹툴(1호기·2호기·영문 Etsy 수수료 계산기) 방문자·클릭 카운터 조회 스크립트.
 
 - 수집: Abacus (https://abacus.jasoncameron.dev) 무료 카운터 — 가입·키 불필요, CORS 지원
   namespace: mercurygz1-source.github.io
@@ -38,6 +38,12 @@ COUNTERS = [
         ("sub_click_calc", "1호기 계산기 이동 클릭"),
         ("sub_click_coupang", "쿠팡 링크 클릭"),
         ("sub_share", "결과 공유하기 클릭"),
+    ]),
+    ("영문 Etsy 수수료 계산기 (/etsy-fee-calculator/)", [
+        ("savit_etsy_calc_views", "페이지뷰"),
+        ("savit_etsy_calc_run", "계산 실행 (세션당 1회)"),
+        ("savit_etsy_calc_cta_gumroad", "Gumroad CTA 클릭 ($6.49 Launch)"),
+        ("savit_etsy_calc_cta_etsy", "Etsy CTA 클릭 (50% Off)"),
     ]),
 ]
 
