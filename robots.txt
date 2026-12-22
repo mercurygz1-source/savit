@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /savit/
+
+Sitemap: https://mercurygz1-source.github.io/savit/sitemap.xml
