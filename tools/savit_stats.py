@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""
+세이빗 무료 웹툴(1호기·2호기) 방문자·클릭 카운터 조회 스크립트.
+
+- 수집: Abacus (https://abacus.jasoncameron.dev) 무료 카운터 — 가입·키 불필요, CORS 지원
+  namespace: mercurygz1-source.github.io
+- 사이트 코드는 페이지뷰/계산 실행/클릭 순간마다
+  https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/<key> 를 1회 호출한다.
+- 조회는 이 스크립트만 돌리면 된다(읽기 전용, 인증 없음):
+
+    python3 scratch/savit-git/tools/savit_stats.py
+
+  ※ 아직 한 번도 호출되지 않은 키는 404("Key not found") → 0으로 표시.
+"""
+import json
+import sys
+import urllib.error
+import urllib.request
+
+NAMESPACE = "mercurygz1-source.github.io"
+BASE = f"https://abacus.jasoncameron.dev/get/{NAMESPACE}/"
+
+COUNTERS = [
+    ("1호기 · 계산기 (/)", [
+        ("calc_view", "페이지뷰"),
+        ("calc_run_tax", "연말정산 계산 실행 (세션당 1회)"),
+        ("calc_run_elec", "전기세 계산 실행 (세션당 1회)"),
+        ("calc_click_coupang", "쿠팡 링크 클릭"),
+        ("calc_click_blog", "티스토리 내부글 클릭 (/9·/5·/4·링크 허브)"),
+        ("calc_click_subsidy", "2호기 지원금 찾기 이동 클릭"),
+        ("calc_share", "결과 공유하기 클릭"),
+    ]),
+    ("2호기 · 지원금 찾기 (/subsidy/)", [
+        ("sub_view", "페이지뷰"),
+        ("sub_run_match", "지원금 매칭 실행 (세션당 1회)"),
+        ("sub_click_official", "결과 공식 링크 클릭 (신청처·정부24·복지로)"),
+        ("sub_click_guide", "상세 가이드·링크 허브 클릭 (/9·/5·/8·/notice/3)"),
+        ("sub_click_calc", "1호기 계산기 이동 클릭"),
+        ("sub_click_coupang", "쿠팡 링크 클릭"),
+        ("sub_share", "결과 공유하기 클릭"),
+    ]),
+]
+
+
+def get_value(key):
+    """카운터 현재 값. 없으면 0, 통신 실패면 None."""
+    try:
+        with urllib.request.urlopen(BASE + key, timeout=15) as r:
+            data = json.load(r)
+            return int(data.get("value", 0))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return 0
+        return None
+    except Exception:
+        return None
+
+
+def main():
+    as_json = "--json" in sys.argv
+    result = {}
+    for section, items in COUNTERS:
+        result[section] = []
+        for key, label in items:
+            result[section].append({"key": key, "label": label, "value": get_value(key)})
+
+    if as_json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+
+    print("세이빗 웹툴 방문자·클릭 현황 (Abacus · mercurygz1-source.github.io)")
+    print("=" * 62)
+    for section, rows in result.items():
+        print(f"\n[{section}]")
+        for row in rows:
+            val = row["value"]
+            shown = "조회 실패" if val is None else f"{val:>6,}"
+            print(f"  {shown}  {row['label']}")
+            print(f"          key: {row['key']}")
+    print("\n※ 계산 실행·매칭 실행은 입력할 때마다가 아니라 한 세션(방문)당 1회만 셉니다.")
+    print("※ 페이지뷰는 페이지가 열릴 때마다 1회 셉니다.")
+
+
+if __name__ == "__main__":
+    main()

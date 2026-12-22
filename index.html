@@ -260,8 +260,8 @@
 
   .link-card{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px}
   .link-card .lc-ico{font-size:22px;flex:0 0 auto}
-  .link-card b{display:block;font-size:13.5px;font-weight:900;color:var(--emerald-d);line-height:1.35}
-  .link-card span{display:block;font-size:11.5px;color:#7A857E;margin-top:1px}
+  .link-card b{display:block;font-size:13.5px;font-weight:900;color:var(--emerald-d);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .link-card span{display:block;font-size:11.5px;color:#7A857E;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}
   .link-card .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
 
   .shop-title{display:flex;align-items:center;gap:7px;margin:16px 0 2px;font-size:15px;font-weight:900}
@@ -283,6 +283,19 @@
   .foot-links{margin:4px 0}
   .foot-links span{margin:0 5px;color:#C3C8BF}
   .foot-note{margin:6px 0 0;font-size:11px;color:#9AA49E}
+
+  /* ---------- next action / share / toast ---------- */
+  .next-card{border:1.5px solid var(--emerald-200);background:linear-gradient(180deg,#F4FCF8,#fff)}
+  .next-head{display:flex;align-items:center;gap:6px;margin:2px 0 2px;font-size:15.5px;font-weight:900;letter-spacing:-.2px;line-height:1.3}
+  .next-head .nx-ico{font-size:17px;line-height:1}
+  .pkg-card{margin-top:12px;background:#F7F4EA;border-radius:12px;padding:11px 12px}
+  .pkg-tag{display:inline-block;font-size:10.5px;font-weight:900;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:6px;padding:1px 6px;margin-bottom:4px}
+  .pkg-card b{display:block;font-size:13px;font-weight:900;line-height:1.4}
+  .pkg-card p{margin:4px 0 0;font-size:11.5px;color:#5E6B64;line-height:1.55}
+  .share-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;border:1.5px solid #BFE3D1;background:#fff;color:var(--emerald-d);border-radius:14px;font-size:14px;font-weight:900;padding:13px 12px;cursor:pointer;font-family:inherit;line-height:1.3}
+  .share-btn:active{transform:scale(.98);background:var(--emerald-50)}
+  .savit-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);max-width:calc(100% - 32px);background:#1C2A24;color:#fff;font-size:12.5px;font-weight:800;line-height:1.4;padding:10px 14px;border-radius:12px;box-shadow:0 8px 22px rgba(28,42,36,.3);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60;text-align:center}
+  .savit-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* ---------- floating live result bar ---------- */
   .livebar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;z-index:40;display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:11px 15px;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(135deg,#059669,#047857);box-shadow:0 8px 22px rgba(5,150,105,.35);transition:background .2s ease, box-shadow .2s ease}
@@ -583,8 +596,8 @@
         <span class="lc-arrow">›</span>
       </a>
 
-      <div class="shop-title">🧣 절전 추천템 3종</div>
-      <p class="shop-sub">세이빗 블로그에서 비교한 겨울 매트 (가격은 2026년 12월 확인 기준)</p>
+      <div class="shop-title">🧣 절전 추천템 4종</div>
+      <p class="shop-sub">세이빗 블로그에서 비교한 겨울 매트 3종 + 400kWh 누진제 대비 절전 멀티탭 (가격은 2026년 12월 확인 기준)</p>
 
       <div class="shop-card">
         <span class="s-tag">탄소매트</span>
@@ -616,6 +629,16 @@
         </div>
       </div>
 
+      <div class="shop-card">
+        <span class="s-tag">절전 멀티탭</span>
+        <h4>파워존 자동소화 4000W 고용량 웨이브 개별스위치 과부하차단 6구 멀티탭 (1.5m, 블랙)</h4>
+        <p>고용량 4,000W · 개별 스위치로 대기전력 차단 · 자동소화 안전 설계</p>
+        <div class="shop-foot">
+          <strong>35,250원</strong>
+          <a href="https://link.coupang.com/a/jFNdO1z8bk" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>
+        </div>
+      </div>
+
       <p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
 
@@ -627,7 +650,7 @@
 
   <footer class="foot">
     <p>© 2026 Savit (세이빗) · <a href="https://savit.tistory.com" target="_blank" rel="noopener">savit.tistory.com</a> · <a href="https://www.instagram.com/savit.kr/" target="_blank" rel="noopener">@savit.kr</a></p>
-    <p class="foot-links"><a href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">링크 허브</a><span>·</span><a href="https://savit.tistory.com/4" target="_blank" rel="noopener">겨울 전기세 글</a><span>·</span><a href="https://kmong.com/@%EC%84%B8%EC%9D%B4%EB%B9%97" target="_blank" rel="noopener">크몽 @세이빗</a></p>
+    <p class="foot-links"><a href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">링크 허브</a><span>·</span><a href="https://savit.tistory.com/4" target="_blank" rel="noopener">겨울 전기세 글</a><span>·</span><a href="https://savit.tistory.com/9" target="_blank" rel="noopener">고향사랑 44% 공제</a></p>
     <p class="foot-note">입력한 값은 서버로 전송·저장되지 않아요. 브라우저에서만 계산해요.</p>
   </footer>
 </div>
@@ -674,6 +697,122 @@
   }
   function man(id){ var v = parseNum($(id).value); return v == null ? 0 : v; }
   function manWon(id){ return Math.round(man(id) * 10000); }
+
+  /* =========================================================
+     방문자·클릭 측정 — Abacus 무료 카운터 (가입·키 불필요, CORS 지원)
+     · 실패하거나 광고차단기에 막혀도 try/catch로 조용히 무시 (화면 영향 0)
+     · 페이지뷰: 로드 시 1회 / 계산 실행: 같은 세션에서 1회만
+     · 클릭: data-ev 우선, 없으면 링크 주소로 자동 분류
+     ========================================================= */
+  var TRACK_BASE = 'https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/';
+  var trackDone = {};
+  function trackPing(key){
+    try {
+      if (!key || typeof fetch !== 'function') return;
+      var p = fetch(TRACK_BASE + key, { mode:'cors', cache:'no-store', keepalive:true });
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    } catch (e) {}
+  }
+  function trackOnce(key){
+    try {
+      if (!key || trackDone[key]) return;
+      trackDone[key] = true;
+      try {
+        if (window.sessionStorage) {
+          if (sessionStorage.getItem('savit_t_' + key)) return;
+          sessionStorage.setItem('savit_t_' + key, '1');
+        }
+      } catch (e2) {}
+      trackPing(key);
+    } catch (e) {}
+  }
+  function classifyLink(a){
+    try {
+      var ev = a.getAttribute('data-ev');
+      if (ev) return ev;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('link.coupang.com') !== -1) return 'calc_click_coupang';
+      if (href.indexOf('savit.tistory.com') !== -1) return 'calc_click_blog';
+      if (href.indexOf('subsidy') !== -1) return 'calc_click_subsidy';
+    } catch (e) {}
+    return null;
+  }
+  document.addEventListener('click', function(e){
+    try {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a') : null;
+      if (a) { var k = classifyLink(a); if (k) trackPing(k); }
+    } catch (err) {}
+  }, true);
+
+  /* ---------- 결과 공유하기 (Web Share API → 클립보드 복사 토스트 폴백) ---------- */
+  function showToast(msg){
+    try {
+      var t = document.getElementById('savit-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'savit-toast';
+        t.className = 'savit-toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      if (showToast._tm) clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+    } catch (e) {}
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text){
+    return new Promise(function(resolve){
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallbackCopy(text)); });
+        } else resolve(fallbackCopy(text));
+      } catch (e) { resolve(fallbackCopy(text)); }
+    });
+  }
+  function shareResult(title, text, url, evKey){
+    try { trackPing(evKey || 'calc_share'); } catch (e) {}
+    var copied = function(){ copyText(url).then(function(ok){ showToast(ok ? '링크가 복사됐어요! 붙여넣어 친구에게 보내 보세요' : '주소창의 링크를 복사해 보내 주세요'); }); };
+    try {
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copied();
+        });
+        return;
+      }
+    } catch (e) {}
+    copied();
+  }
+  document.addEventListener('click', function(e){
+    try {
+      var b = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+      if (!b) return;
+      var base = location.href.split('#')[0];
+      if (b.getAttribute('data-share') === 'elec') {
+        shareResult('세이빗 10초 계산기 — 겨울 전기세 누진제', '겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간, 10초 만에 계산해 보세요', base + '#elec', 'calc_share');
+      } else {
+        shareResult('세이빗 10초 계산기 — 2026 연말정산 환급', '2026 연말정산 예상 환급액과 놓친 추가 공제, 10초 만에 계산해 보세요', base + '#tax', 'calc_share');
+      }
+    } catch (err) {}
+  });
 
   /* ---------- tabs ---------- */
   var tabs = document.querySelectorAll('.tab');
@@ -958,6 +1097,7 @@
       return;
     }
     var r = calcTax(v);
+    trackOnce('calc_run_tax');
     renderCardGauge(v, r);
     var refund = r.C69;
     var good = refund >= 0;
@@ -1010,6 +1150,7 @@
     html += '</tbody></table></div>';
     html += '<p class="hint">내 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 — 소득공제 100만 원은 세율만큼(약 ' + fmt(Math.round(r.C71 * 1000000 / 10000)) + '만 원), 세액공제 100만 원은 그대로 세금이 줄어요. 카드 소득공제 기본한도 ' + fmt(r.C34) + '원 중 ' + fmt(r.C38) + '원을 채웠어요.</p>';
     html += '</details>';
+    html += '<button type="button" class="share-btn" data-share="tax">🔗 결과 공유하기</button>';
 
     box.innerHTML = html;
 
@@ -1048,12 +1189,14 @@
     ex += '</div>';
     ex += '<p class="extra-note">※ 놓친 추가 공제 금액은 지금 입력한 값 기준 간이 추정이에요. 실제 환급액은 의료비·교육비·보험료 등 다른 공제와 회사 정산에 따라 달라질 수 있어요.</p>';
 
-    /* CTA card */
+    /* 다음 행동 카드 — 결과에서 바로 이어지는 실전 가이드 (크몽 직접 링크는 승인 전까지 노출하지 않음) */
     var cta = '';
-    cta += '<div class="extra-head" style="margin-top:2px">📦 더 꼼꼼하게 챙기고 싶다면</div>';
-    cta += '<p class="lead" style="margin:6px 0 12px">이 계산기와 같은 2026년 기준으로 만든 <b>올인원 패키지</b> — PDF 체크리스트 10쪽 + 엑셀 자동 계산기 3시트<span class="cta-price">10,000원</span></p>';
-    cta += '<a class="btn btn-kmong" href="https://kmong.com/@%EC%84%B8%EC%9D%B4%EB%B9%97" target="_blank" rel="noopener">크몽 @세이빗에서 2026 연말정산 체크리스트+엑셀 패키지 보기<small>kmong.com/@세이빗 · 올인원 패키지 (PDF + 엑셀) 10,000원</small></a>';
-    cta += '<div class="cta-sub">※ 크몽 서비스 최종 승인을 기다리고 있어요. 승인되면 이 버튼으로 바로 구매할 수 있어요.</div>';
+    cta += '<div class="next-head"><span class="nx-ico">🧭</span> 이어서 챙기면 좋은 것</div>';
+    cta += '<p class="lead" style="margin:6px 0 10px">이 계산 결과를 바탕으로 <b>12월 31일 전에 실행할 수 있는 것</b>만 모았어요.</p>';
+    cta += '<a class="link-card" href="https://savit.tistory.com/9" target="_blank" rel="noopener"><span class="lc-ico">🎁</span><span><b>고향사랑기부금 20만 원 → 44% 공제, 14만 4천 원 돌려받기</b><span>12월 31일 밤 11시 30분 마감 · 답례품 6만 원까지</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<a class="link-card" href="https://savit.tistory.com/5" target="_blank" rel="noopener"><span class="lc-ico">🏠</span><span><b>월세 세액공제 최대 170만 원 — 전입신고 안 하면 0원</b><span>집주인 동의 없이 받는 법 · 2026 연말정산</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<a class="link-card" href="subsidy/" data-ev="calc_click_subsidy"><span class="lc-ico">🎯</span><span><b>내 정부지원금·월세환급 10초 찾기 → 2호기</b><span>나이대·직업·주거·소득 4개만 누르면 432개 조합 자동 매칭</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<div class="pkg-card"><span class="pkg-tag">📦 준비 중</span><b>2026 연말정산 올인원 패키지 — PDF 체크리스트 10쪽 + 엑셀 자동 계산기 3시트 (10,000원)</b><p>크몽 최종 승인을 기다리고 있어요. 승인되는 대로 <b>세이빗 링크 허브</b>에서 바로 구매할 수 있게 연결할게요. 그전까지는 위 무료 가이드와 계산기로 먼저 챙겨 보세요.</p></div>';
     cta += '<a class="btn btn-outline" style="margin-top:10px" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 링크 허브 — 인기 글·추천템 모아보기</a>';
 
     var exCard = document.createElement('div');
@@ -1061,7 +1204,7 @@
     exCard.innerHTML = ex;
 
     var ctaCard = document.createElement('div');
-    ctaCard.className = 'card cta-card';
+    ctaCard.className = 'card next-card';
     ctaCard.innerHTML = cta;
 
     document.querySelectorAll('#tax-result ~ .dyn-card').forEach(function(el){ el.remove(); });
@@ -1329,6 +1472,7 @@
     var B = elecParts(beforeKwh), A = elecParts(afterKwh);
     var extra = A.total - B.total;
     renderElecGauge(inp, B, A, extra, addKwh);
+    trackOnce('calc_run_elec');
 
     var st = elecSignal(beforeKwh, afterKwh);
     var pct = Math.round(afterKwh / 400 * 100);
@@ -1390,6 +1534,7 @@
     html += '</tbody></table></div>';
     html += '<p class="hint">2026년 4분기 한전 주택용 전력(저압) 요금표 — 200kWh 이하 기본 910원·120.0원/kWh, 201~400kWh 1,600원·214.6원/kWh, 400kWh 초과 7,300원·307.3원/kWh, 동계 1,000kWh 초과분 736.2원/kWh. 기본요금은 사용량이 속한 구간 것 하나만, 전력량요금은 구간별로 나눠 계산해요. 7~8월(하계)은 구간이 300·450kWh로 넓어져요. 부가세는 원 미만 반올림, 기금·합계는 10원 미만 절사.</p>';
     html += '</details>';
+    html += '<button type="button" class="share-btn" data-share="elec">🔗 결과 공유하기</button>';
 
     box.innerHTML = html;
 
@@ -1462,6 +1607,7 @@
   });
 
   /* initial */
+  trackPing('calc_view');
   recalcTax();
   renderElec();
 })();

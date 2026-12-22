@@ -147,6 +147,31 @@
   .livebar.idle .lb-amt{font-size:14.5px;letter-spacing:-.2px}
   .lb-cta{flex:0 0 auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);padding:6px 10px;border-radius:999px;white-space:nowrap}
 
+  /* ---------- next action / guide / winter / share / toast ---------- */
+  .next-card{border:1.5px solid var(--emerald-200);background:linear-gradient(180deg,#F4FCF8,#fff);margin-top:9px}
+  .next-head{display:flex;align-items:center;gap:6px;margin:0 0 3px;font-size:15.5px;font-weight:900;letter-spacing:-.2px;line-height:1.3}
+  .next-head .nx-ico{font-size:17px;line-height:1}
+  .next-sub{margin:0 0 2px;font-size:11.5px;color:#6B7770;line-height:1.5}
+  .next-step{display:flex;align-items:flex-start;gap:6px;margin:13px 0 0;font-size:12.5px;font-weight:900;color:#25332C;line-height:1.4;letter-spacing:-.1px}
+  .next-step .ns-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-top:0;border-radius:50%;background:var(--emerald);color:#fff;font-size:11px;font-weight:900}
+  .guide-card{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:7px}
+  .guide-card .gc-ico{font-size:19px;line-height:1.2;flex:0 0 auto}
+  .guide-card b{display:block;font-size:12.5px;font-weight:900;color:var(--emerald-d);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .guide-card span{display:block;font-size:10.5px;color:#7A857E;margin-top:1px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .guide-card .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
+  .winter-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:7px}
+  .winter-card .w-tag{display:inline-block;font-size:10.5px;font-weight:800;color:var(--emerald-d);background:var(--emerald-100);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+  .winter-card h4{margin:0;font-size:13px;font-weight:900;line-height:1.35}
+  .winter-card p{margin:2px 0 0;font-size:11.5px;color:#6B7770;line-height:1.45}
+  .winter-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+  .winter-foot strong{font-size:14px;font-weight:900}
+  .winter-foot a{display:inline-block;text-decoration:none;background:var(--emerald);color:#fff;font-size:12px;font-weight:800;padding:9px 12px;border-radius:10px;white-space:nowrap}
+  .biz-note{margin:8px 0 0;font-size:11px;color:#7A857E;line-height:1.5;background:#F7F4EA;border-radius:10px;padding:9px 10px}
+  .share-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;border:1.5px solid #BFE3D1;background:#fff;color:var(--emerald-d);border-radius:14px;font-size:14px;font-weight:900;padding:13px 12px;cursor:pointer;font-family:inherit;line-height:1.3}
+  .share-btn:active{transform:scale(.98);background:var(--emerald-50)}
+  .savit-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);max-width:calc(100% - 32px);background:#1C2A24;color:#fff;font-size:12.5px;font-weight:800;line-height:1.4;padding:10px 14px;border-radius:12px;box-shadow:0 8px 22px rgba(28,42,36,.3);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60;text-align:center}
+  .savit-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   @media (max-width:350px){
     .app{padding-left:11px;padding-right:11px}
     .sticky-top{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
@@ -242,12 +267,11 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <div class="card cta-card">
+    <!-- CTA (결과 전 미리보기용 — 결과가 나오면 #result 안의 다음 행동 카드로 바뀜) -->
+    <div class="card cta-card" id="static-cta">
       <h3>💸 혜택 확인했으니 환급액까지 챙기세요</h3>
       <p>내 연봉·카드·월세만 넣으면 2026 연말정산 예상 환급액과 놓친 공제를 10초 만에 계산해 드려요.</p>
-      <a class="btn btn-outline" href="../">💸 내 연말정산·월세 환급액도 10초 계산하기</a>
-      <a class="btn btn-kmong" href="https://kmong.com/@%EC%84%B8%EC%9D%B4%EB%B9%97" target="_blank" rel="noopener">📘 크몽 @세이빗 올인원 패키지 보기<small>PDF 체크리스트 + 엑셀 자동 계산기 · 10,000원</small></a>
+      <a class="btn btn-outline" href="../" data-ev="sub_click_calc">💸 내 연말정산·월세 환급액도 10초 계산하기</a>
       <a class="btn btn-outline" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 생활비 꿀팁 모음</a>
     </div>
 
@@ -271,6 +295,119 @@
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
+
+  /* =========================================================
+     방문자·클릭 측정 — Abacus 무료 카운터 (가입·키 불필요, CORS 지원)
+     · 실패하거나 광고차단기에 막혀도 try/catch로 조용히 무시 (화면 영향 0)
+     · 페이지뷰: 로드 시 1회 / 매칭 실행: 같은 세션에서 1회만
+     · 클릭: data-ev 우선, 없으면 링크 주소로 자동 분류
+     ========================================================= */
+  var TRACK_BASE = 'https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/';
+  var trackDone = {};
+  function trackPing(key){
+    try {
+      if (!key || typeof fetch !== 'function') return;
+      var p = fetch(TRACK_BASE + key, { mode:'cors', cache:'no-store', keepalive:true });
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    } catch (e) {}
+  }
+  function trackOnce(key){
+    try {
+      if (!key || trackDone[key]) return;
+      trackDone[key] = true;
+      try {
+        if (window.sessionStorage) {
+          if (sessionStorage.getItem('savit_t_' + key)) return;
+          sessionStorage.setItem('savit_t_' + key, '1');
+        }
+      } catch (e2) {}
+      trackPing(key);
+    } catch (e) {}
+  }
+  function classifyLink(a){
+    try {
+      var ev = a.getAttribute('data-ev');
+      if (ev) return ev;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('link.coupang.com') !== -1) return 'sub_click_coupang';
+      if (href.indexOf('savit.tistory.com') !== -1) return 'sub_click_guide';
+      if (href === '../' || href === './' || href === '/savit/') return 'sub_click_calc';
+    } catch (e) {}
+    return null;
+  }
+  document.addEventListener('click', function(e){
+    try {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a') : null;
+      if (a) { var k = classifyLink(a); if (k) trackPing(k); }
+    } catch (err) {}
+  }, true);
+
+  /* ---------- 결과 공유하기 (Web Share API → 클립보드 복사 토스트 폴백) ---------- */
+  function showToast(msg){
+    try {
+      var t = document.getElementById('savit-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'savit-toast';
+        t.className = 'savit-toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      if (showToast._tm) clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+    } catch (e) {}
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text){
+    return new Promise(function(resolve){
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallbackCopy(text)); });
+        } else resolve(fallbackCopy(text));
+      } catch (e) { resolve(fallbackCopy(text)); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    try {
+      var b = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+      if (!b) return;
+      trackPing('sub_share');
+      var url = location.href.split('#')[0];
+      var title = '세이빗 지원금 찾기 — 2026 정부지원금·월세환급 10초 매칭';
+      var text = '나이대·직업·주거·소득 4개만 누르면 받을 수 있는 2026 정부지원금과 월세환급을 5초 만에 알려줘요';
+      var copied = function(){ copyText(url).then(function(ok){ showToast(ok ? '링크가 복사됐어요! 붙여넣어 친구에게 보내 보세요' : '주소창의 링크를 복사해 보내 주세요'); }); };
+      var shared = false;
+      try {
+        if (navigator.share) {
+          shared = true;
+          navigator.share({ title: title, text: text, url: url }).catch(function(err){
+            if (err && err.name === 'AbortError') return;
+            copied();
+          });
+        }
+      } catch (err2) { shared = false; }
+      if (!shared) copied();
+    } catch (err) {}
+  });
+
 
   /* 금액은 모두 '만원' 단위 (연 환산 최대 금액 기준) */
   function amtStr(n){
@@ -534,6 +671,7 @@
         '<div class="result-placeholder"><div class="ph-ico">🎁</div><b>나이대 · 직업 · 주거 · 소득</b> 4가지만 누르면<br>내가 받을 수 있는 지원금과 월세환급을<br>5초 만에 찾아드려요.' +
         '<div class="ph-ex"><button type="button" class="linkbtn" id="example-btn2">예시로 체험해 보기 →</button></div></div>';
       bindExample();
+      var sc0 = $('static-cta'); if (sc0) sc0.hidden = false;
       $('lb-label').textContent = '세이빗 지원금 찾기';
       $('lb-amt').textContent = '4가지만 누르면 바로 결과';
       $('lb-cta').textContent = '예시로 체험 →';
@@ -542,6 +680,7 @@
     }
 
     var list = matchBenefits(S);
+    trackOnce('sub_run_match');
     var green = list.filter(function(x){ return x.badge === 'green'; });
     var amber = list.filter(function(x){ return x.badge === 'amber'; });
     var total = list.reduce(function(a, b){ return a + b.amount; }, 0);
@@ -578,16 +717,48 @@
       html += '</div></div>';
       html += '<p class="b-sum">' + b.sum + '</p>';
       html += '<div class="b-crit"><b>핵심 기준</b><ul>' + b.crit.map(function(c){ return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
-      html += '<div class="b-foot"><div class="b-when">🗓 ' + b.when + '</div><a class="b-link" href="' + b.url + '" target="_blank" rel="noopener">' + b.linkLabel + ' →</a></div>';
+      html += '<div class="b-foot"><div class="b-when">🗓 ' + b.when + '</div><a class="b-link" href="' + b.url + '" target="_blank" rel="noopener" data-ev="sub_click_official">' + b.linkLabel + ' →</a></div>';
       html += '</article>';
     });
 
     html += '<div class="card" style="margin-top:2px"><div class="list-title" style="margin:0 0 2px">🔎 공식 포털에서 더 찾아보기</div>' +
-      '<a class="link-card" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener"><span class="lc-ico">🏛️</span><span><b>정부24 보조금24</b><span>로그인하면 내 조건에 맞는 국가·지자체 혜택을 한 번에 조회</span></span><span class="lc-arrow">→</span></a>' +
-      '<a class="link-card" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener"><span class="lc-ico">🤝</span><span><b>복지로</b><span>청년월세·청년내일저축계좌 등 복지 서비스 신청·모의계산</span></span><span class="lc-arrow">→</span></a>' +
+      '<a class="link-card" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener" data-ev="sub_click_official"><span class="lc-ico">🏛️</span><span><b>정부24 보조금24</b><span>로그인하면 내 조건에 맞는 국가·지자체 혜택을 한 번에 조회</span></span><span class="lc-arrow">→</span></a>' +
+      '<a class="link-card" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener" data-ev="sub_click_official"><span class="lc-ico">🤝</span><span><b>복지로</b><span>청년월세·청년내일저축계좌 등 복지 서비스 신청·모의계산</span></span><span class="lc-arrow">→</span></a>' +
       '<p class="q-note" style="margin-top:9px">※ 위 금액은 각 혜택의 최대 금액을 단순 합산한 값이에요. 같은 비용을 두 제도에서 중복 지원받는 경우는 차감될 수 있어요.</p></div>';
 
+    /* ---- 다음 행동 동선 : ① 연말정산 계산 ② 매칭 항목별 상세 가이드 ③ 겨울 생활비 방어 ---- */
+    var hasBenefit = function(name){ return list.some(function(x){ return x.title.indexOf(name) !== -1; }); };
+    var guides = [];
+    var addGuide = function(ico, href, title, sub){
+      if (guides.some(function(g){ return g.href === href; })) return;
+      guides.push({ ico:ico, href:href, title:title, sub:sub });
+    };
+    var gTax = ['🎁', 'https://savit.tistory.com/9', '고향사랑기부금 20만 원 → 44% 공제로 14만 4천 원 돌려받기', '12월 31일 밤 11시 30분 마감 · 답례품 6만 원까지'];
+    if (hasBenefit('월세 세액공제') || hasBenefit('청년월세')) addGuide('🏠', 'https://savit.tistory.com/5', '월세 세액공제 최대 170만 원 — 전입신고 안 하면 0원', '집주인 동의 없이 받는 법 · 2026 연말정산');
+    if (hasBenefit('근로장려금') || hasBenefit('자녀장려금') || hasBenefit('노란우산')) addGuide(gTax[0], gTax[1], gTax[2], gTax[3]);
+    if (hasBenefit('소상공인')) addGuide('🔥', 'https://savit.tistory.com/8', '외출할 때 보일러 껐다면 손해 — 1℃만 낮춰도 월 5,150원', '겨울 난방비 절약 6가지 · 2026 겨울');
+    if (!guides.length) addGuide(gTax[0], gTax[1], gTax[2], gTax[3]);
+
+    html += '<div class="card next-card" id="next-actions">';
+    html += '<div class="next-head"><span class="nx-ico">🧭</span> 이어서 챙기면 좋은 것</div>';
+    html += '<p class="next-sub">방금 찾은 혜택에 맞춰 다음 단계만 골라 담았어요.</p>';
+    html += '<div class="next-step"><span class="ns-num">1</span><span>연말정산 환급액까지 이어서 챙기기</span></div>';
+    html += '<a class="btn btn-outline" style="margin-top:6px" href="../" data-ev="sub_click_calc">🧮 내 연말정산 환급액도 10초 계산</a>';
+    html += '<div class="next-step"><span class="ns-num">2</span><span>매칭 항목별 상세 가이드</span></div>';
+    guides.forEach(function(g){
+      html += '<a class="guide-card" href="' + g.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">' + g.ico + '</span><span><b>' + g.title + '</b><span>' + g.sub + '</span></span><span class="lc-arrow">›</span></a>';
+    });
+    html += '<div class="next-step"><span class="ns-num">3</span><span>겨울 생활비 방어 추천템</span></div>';
+    html += '<a class="guide-card" href="https://savit.tistory.com/8" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">🔥</span><span><b>외출할 때 보일러 껐다면 손해 — 1℃만 낮춰도 월 5,150원</b><span>겨울 난방비 절약 6가지 · 2026 겨울</span></span><span class="lc-arrow">›</span></a>';
+    html += '<div class="winter-card"><span class="w-tag">절전 멀티탭</span><h4>에너자이저 납작플러그 과부하차단 고용량 개별스위치 멀티탭 4구 16A (화이트, 2m)</h4><p>개별 스위치로 대기전력 차단 · 과부하차단 · 겨울 난방기기와 함께 쓰기 좋은 16A</p><div class="winter-foot"><strong>25,240원</strong><a href="https://link.coupang.com/a/jFNcsidcKy" target="_blank" rel="noopener noreferrer nofollow" data-ev="sub_click_coupang">쿠팡에서 보기 →</a></div></div>';
+    html += '<p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
+    html += '<a class="guide-card" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">🔗</span><span><b>세이빗 링크 허브 — 인기 글·추천템 한눈에</b><span>연말정산·지원금·겨울 생활비 인기 글을 모아 봤어요</span></span><span class="lc-arrow">›</span></a>';
+    html += '<button type="button" class="share-btn" data-share="subsidy">🔗 결과 공유하기</button>';
+    html += '</div>';
+
     box.innerHTML = html;
+
+    var sc = $('static-cta'); if (sc) sc.hidden = true;
 
     var rb = $('reset-btn');
     if (rb) rb.addEventListener('click', resetAll);
@@ -649,6 +820,7 @@
   });
 
   syncChips();
+  trackPing('sub_view');
   render();
 })();
 </script>
