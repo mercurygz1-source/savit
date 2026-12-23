@@ -101,6 +101,15 @@
   .brand-txt span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
   .head-pill{font-size:11px;font-weight:800;color:var(--emerald-d);background:var(--emerald-50);border:1px solid #BFE3D1;border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.2}
 
+  /* ---------- tool switcher ---------- */
+  .tool-nav{background:#fff;border-bottom:1px solid var(--line)}
+  .tool-nav-in{max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tool-nav-in::-webkit-scrollbar{display:none}
+  .tool-nav a{flex:0 0 auto;font-size:12px;font-weight:800;text-decoration:none;color:#3D4A44;background:#fff;border:1.5px solid #DDE6DF;border-radius:999px;padding:6px 11px;line-height:1.2;white-space:nowrap}
+  .tool-nav a.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .tool-nav .tn-note{margin-left:auto;font-size:11px;font-weight:700;color:#7A857E;white-space:nowrap}
+  @media (max-width:700px){.tool-nav .tn-note{display:none}}
+
   /* ---------- hero ---------- */
   .hero{padding:26px 2px 4px}
   .eyebrow{margin:0 0 8px;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--emerald-d);text-transform:uppercase}
@@ -210,6 +219,9 @@
   .rev-out{min-width:0;padding-bottom:1px}
   .rev-price{font-size:24px;font-weight:900;letter-spacing:-.6px;color:var(--emerald-d);line-height:1.15;font-variant-numeric:tabular-nums}
   .rev-price.bad{color:var(--red-d);font-size:15px;letter-spacing:-.2px;line-height:1.3}
+  .rev-link{margin:9px 0 0;font-size:11.5px;font-weight:700;color:#66736D;line-height:1.45}
+  .rev-link a{color:var(--emerald-d);font-weight:800;text-decoration:none;border-bottom:1.5px solid rgba(5,150,105,.3)}
+  .rev-link a:hover{border-bottom-color:var(--emerald)}
   .rev-note{font-size:11px;color:#66736D;font-weight:700;line-height:1.4;margin-top:1px}
   .btn-apply{margin-top:10px;width:100%;border:1.5px solid var(--emerald);background:var(--emerald-50);color:var(--emerald-d);font-size:13px;font-weight:900;padding:10px 12px;border-radius:12px;cursor:pointer;transition:all .12s}
   .btn-apply:hover{background:var(--emerald-100)}
@@ -276,6 +288,7 @@
   @media (max-width:400px){
     .wrap{padding:0 12px 52px}
     .head-in{padding:10px 12px}
+    .tool-nav-in{padding:8px 12px}
     .panel{padding:15px 14px 17px;border-radius:18px}
     .funnel{padding:18px 15px 16px;border-radius:18px}
     .res-amount{font-size:36px}
@@ -296,6 +309,14 @@
     <span class="head-pill">2026 Etsy rates · Free</span>
   </div>
 </header>
+
+<nav class="tool-nav" aria-label="Savit Etsy seller tools">
+  <div class="tool-nav-in">
+    <a href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/" data-ev="savit_etsy_calc_to_pricing">Pricing Calculator</a>
+    <a href="https://mercurygz1-source.github.io/savit/etsy-fee-calculator/" class="on" aria-current="page">Fee &amp; Profit Calculator</a>
+    <span class="tn-note">Savit · Free Etsy seller tools</span>
+  </div>
+</nav>
 
 <main class="wrap">
 
@@ -415,6 +436,7 @@
             </div>
           </div>
           <button type="button" class="btn-apply" id="rev-apply">Apply this price</button>
+          <p class="rev-link">Building a price from your costs instead? <a href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/">Use the Etsy Pricing Calculator →</a></p>
         </div>
       </section>
     </div>
@@ -494,7 +516,7 @@
     <p class="fine">
       <b>Rates checked December 2026</b> against Etsy's Help Center: <a href="https://help.etsy.com/hc/en-us/articles/115014483627" target="_blank" rel="noopener">Fees &amp; Taxes for Selling on Etsy</a> · <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Payment processing fees by country</a> · <a href="https://help.etsy.com/hc/en-us/articles/1500011073202" target="_blank" rel="noopener">Regulatory operating fee</a>. Estimates only: results exclude VAT on seller fees, deposit fees, discounts, refunds, Etsy Ads (PPC) and currency conversion (2.5%). Non-US fixed fees are shown in USD approximately. Savit is not affiliated with Etsy, Inc.
     </p>
-    <p>© 2026 Savit · Free tools for Etsy &amp; small-business sellers · <a href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">Etsy Seller Bookkeeping Template</a> · <a href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio on Etsy</a></p>
+    <p>© 2026 Savit · Free tools for Etsy &amp; small-business sellers · <a href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/">Etsy Pricing Calculator</a> · <a href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">Etsy Seller Bookkeeping Template</a> · <a href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio on Etsy</a></p>
   </footer>
 </main>
 
