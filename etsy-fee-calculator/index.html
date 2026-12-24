@@ -249,6 +249,24 @@
   .cta-etsy{background:#F59E0B;color:#3B2500}
   .cta-etsy:hover{background:#FBBF24}
   .funnel-small{margin:10px 0 0;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78)}
+  .funnel-small a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  .offer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+  @media (min-width:760px){.offer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .offer{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden;min-width:0}
+  .offer-media{display:block;background:#07281e;line-height:0}
+  .offer-media img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .offer-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+  .offer-flag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#FFDE64;color:#064E3B;font-size:12px;font-weight:900;letter-spacing:.02em;border-radius:999px;padding:5px 11px;line-height:1.2}
+  .offer-flag s{opacity:.62;font-weight:800}
+  .offer h3{margin:0;font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.25;color:#fff}
+  .funnel p.offer-hook{margin:0;max-width:none;font-size:14px;font-weight:800;color:#9EF1C7;line-height:1.4}
+  .funnel p.offer-copy{margin:0;max-width:none;font-size:13px;line-height:1.6;color:rgba(255,255,255,.9)}
+  .offer-feats{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:2px 0 0}
+  .offer-feats li{font-size:11px;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .offer-btns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:auto;padding-top:10px}
+  .offer .cta{padding:11px 14px}
+  .offer .cta-main{font-size:14.5px}
+  .offer .cta-sub{font-size:11px}
 
   /* ---------- FAQ ---------- */
   .faq{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 6px;box-shadow:0 2px 12px rgba(46,58,49,.05)}
@@ -444,27 +462,61 @@
 
   <!-- ============ CONVERSION FUNNEL ============ -->
   <section class="funnel" aria-labelledby="funnel-title">
-    <span class="funnel-badge">For Etsy sellers with 100+ orders</span>
-    <h2 id="funnel-title">Tracking 100+ orders? Don't calculate fees one by one.</h2>
-    <p>Get the <b>Savit Etsy Seller Profit &amp; Bookkeeping Google Sheets Template</b> — 7 tabs, 0 locked cells, Tax Recap. Paste your Etsy CSV and see the true profit of every order in seconds.</p>
-    <ul class="funnel-feats">
-      <li>7 tabs</li>
-      <li>0 locked cells</li>
-      <li>Tax Recap</li>
-      <li>Google Sheets &amp; Excel</li>
-      <li>Fees on the right bases</li>
-    </ul>
-    <div class="cta-row">
-      <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_gumroad" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
-        <span class="cta-main">Get on Gumroad ($6.49 Launch) →</span>
-        <span class="cta-sub">Instant download · best launch price</span>
-      </a>
-      <a class="cta cta-etsy" data-ev="savit_etsy_calc_cta_etsy" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">
-        <span class="cta-main">Get on Etsy (50% Off) →</span>
-        <span class="cta-sub">Checkout in your local currency on Etsy</span>
-      </a>
+    <span class="funnel-badge">One order → your whole shop</span>
+    <h2 id="funnel-title">Still guessing what Etsy actually kept on every order?</h2>
+    <p>This calculator does one order at a time. For your whole shop, the <b>Etsy Seller Bookkeeping</b> Google Sheets template runs the same 5-fee math on every order for you — type one row, about 15 seconds. 7 tabs, 0 locked cells, Tax Recap. Launch price $6.49 (50% off), or take it with the 8-page printable budget planner for $8.99.</p>
+    <div class="offer-grid">
+      <article class="offer">
+        <a class="offer-media" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/products/etsy-bookkeeping.webp" width="900" height="562" loading="lazy" decoding="async" alt="Etsy Seller Bookkeeping Google Sheets template — real Dashboard tab with this month revenue $103.89, Etsy fees $21.85 and net profit $35.99">
+        </a>
+        <div class="offer-body">
+          <span class="offer-flag">50% OFF · $6.49 <s>$12.99</s></span>
+          <h3>Etsy Seller Bookkeeping — Google Sheets</h3>
+          <p class="offer-hook">Still guessing what Etsy actually kept?</p>
+          <p class="offer-copy">Type one order row — all 5 Etsy fees land on their real base, and your true net profit, margin and Tax Recap show up by themselves.</p>
+          <ul class="offer-feats">
+            <li>7 tabs</li>
+            <li>0 locked cells</li>
+            <li>3-min setup</li>
+          </ul>
+          <div class="offer-btns">
+            <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_gumroad" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
+              <span class="cta-main">Get it on Gumroad — $6.49 →</span>
+              <span class="cta-sub">Instant download · launch price</span>
+            </a>
+            <a class="cta cta-etsy" data-ev="savit_etsy_calc_cta_etsy" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">
+              <span class="cta-main">Get it on Etsy — 50% off →</span>
+              <span class="cta-sub">Checkout in your local currency</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="offer">
+        <a class="offer-media" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/products/bundle-2in1.webp" width="900" height="562" loading="lazy" decoding="async" alt="2-in-1 Bundle cover — Two tools. One bundle. $8.99, save $2.49 (22% off): Etsy Seller Bookkeeping Google Sheets dashboard and an 8-page printable Monthly Budget Planner">
+        </a>
+        <div class="offer-body">
+          <span class="offer-flag">SAVE 22% · $8.99 <s>$11.48</s></span>
+          <h3>2-in-1 Bundle — Bookkeeping + Budget Planner</h3>
+          <p class="offer-hook">Opened a budget sheet, closed it 10 sec later?</p>
+          <p class="offer-copy">Same. So here's the paper version you'll actually finish — 8 printable pages, pen in hand — plus the bookkeeping sheet for your shop. $8.99 instead of $11.48 — you save $2.49.</p>
+          <ul class="offer-feats">
+            <li>Google Sheets + PDF</li>
+            <li>US Letter</li>
+            <li>Instant download</li>
+          </ul>
+          <div class="offer-btns">
+            <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
+              <span class="cta-main">Get the 2-in-1 bundle — $8.99 →</span>
+              <span class="cta-sub">Both files · one price · save $2.49</span>
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
-    <p class="funnel-small">One-time purchase · Works for physical, digital and print-on-demand shops</p>
+    <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · not affiliated with Etsy, Inc.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
