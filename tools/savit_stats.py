@@ -14,11 +14,16 @@
 """
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 
 NAMESPACE = "mercurygz1-source.github.io"
 BASE = f"https://abacus.jasoncameron.dev/get/{NAMESPACE}/"
+# Abacus는 짧은 간격의 연속 요청에 429(Too Many Requests)를 돌려준다.
+# 키 사이에 간격을 두고, 429가 나면 잠시 쉬었다가 다시 조회한다.
+REQUEST_DELAY = 0.8
+RETRY_WAITS = (5, 10, 20)
 
 COUNTERS = [
     ("1호기 · 계산기 (/)", [
@@ -30,6 +35,7 @@ COUNTERS = [
         ("calc_click_subsidy", "2호기 지원금 찾기 이동 클릭"),
         ("calc_click_kmong", "크몽 1호기(#952374) 클릭 (결과 바로 아래·결과 스트립·구매 버튼)"),
         ("calc_share", "결과 공유하기 클릭"),
+        ("calc_copy_summary", "결과 요약 복사 클릭"),
     ]),
     ("2호기 · 지원금 찾기 (/subsidy/)", [
         ("sub_view", "페이지뷰"),
@@ -40,6 +46,7 @@ COUNTERS = [
         ("sub_click_kmong", "크몽 1호기(#952374) 클릭 (결과 바로 아래·구매 버튼)"),
         ("sub_click_coupang", "쿠팡 링크 클릭"),
         ("sub_share", "결과 공유하기 클릭"),
+        ("sub_copy_summary", "결과 요약 복사 클릭"),
     ]),
     ("영문 Etsy 수수료 계산기 (/etsy-fee-calculator/)", [
         ("savit_etsy_calc_views", "페이지뷰"),
@@ -49,6 +56,15 @@ COUNTERS = [
         ("savit_etsy_calc_to_pricing", "가격 계산기(2호기)로 이동 클릭"),
         ("savit_etsy_calc_cta_allin1", "Gumroad 3-in-1 올인원 번들 CTA 클릭 ($11.99)"),
         ("savit_etsy_calc_res_allin1", "결과 아래 3-in-1 번들 pill 클릭 ($11.99)"),
+        ("savit_etsy_calc_cta_bundle", "Gumroad 2-in-1 번들 CTA 클릭 ($8.99)"),
+        ("savit_etsy_calc_res_sheet", "결과 카드 — 7탭 장부 시트 클릭 ($6.49 · 50% OFF)"),
+        ("savit_etsy_calc_res_bundle", "결과 카드 — 2-in-1 번들 클릭 ($8.99)"),
+        ("savit_etsy_calc_res_etsy2", "결과 카드 — Etsy 장부 시트(50% off) 클릭"),
+        ("savit_etsy_calc_res_etsy1", "결과 카드 — Etsy 예산 플래너(33% off) 클릭"),
+        ("savit_etsy_calc_res_pricing", "결과 카드 — 가격 계산기로 이동 클릭"),
+        ("savit_etsy_calc_to_pricing_banner", "하단 배너 — 가격 계산기(2호기)로 이동 클릭"),
+        ("savit_etsy_calc_copy", "결과 요약 복사 클릭"),
+        ("savit_etsy_calc_share", "결과 공유하기 클릭"),
     ]),
     ("영문 Etsy 가격·마진 계산기 (/etsy-pricing-calculator/)", [
         ("savit_etsy_pricing_views", "페이지뷰"),
@@ -60,30 +76,47 @@ COUNTERS = [
         ("savit_etsy_pricing_to_fee", "수수료 계산기(1호기)로 이동 클릭"),
         ("savit_etsy_pricing_cta_allin1", "Gumroad 3-in-1 올인원 번들 CTA 클릭 ($11.99)"),
         ("savit_etsy_pricing_res_allin1", "결과 아래 3-in-1 번들 pill 클릭 ($11.99)"),
+        ("savit_etsy_pricing_res_sheet", "결과 카드 — 7탭 장부 시트 클릭 ($6.49 · 50% OFF)"),
+        ("savit_etsy_pricing_res_bundle", "결과 카드 — 2-in-1 번들 클릭 ($8.99)"),
+        ("savit_etsy_pricing_res_etsy2", "결과 카드 — Etsy 장부 시트(50% off) 클릭"),
+        ("savit_etsy_pricing_res_etsy1", "결과 카드 — Etsy 예산 플래너(33% off) 클릭"),
+        ("savit_etsy_pricing_res_fee", "결과 카드 — 수수료 계산기(1호기)로 이동 클릭"),
+        ("savit_etsy_pricing_to_fee_banner", "하단 배너 — 수수료 계산기(1호기)로 이동 클릭"),
+        ("savit_etsy_pricing_share", "결과 공유하기 클릭"),
     ]),
 ]
 
 
 def get_value(key):
-    """카운터 현재 값. 없으면 0, 통신 실패면 None."""
-    try:
-        with urllib.request.urlopen(BASE + key, timeout=15) as r:
-            data = json.load(r)
-            return int(data.get("value", 0))
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return 0
-        return None
-    except Exception:
-        return None
+    """카운터 현재 값. 없으면 0, 통신 실패면 None. 429면 쉬었다가 재시도."""
+    for attempt, wait in enumerate((0,) + RETRY_WAITS):
+        if wait:
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(BASE + key, timeout=15) as r:
+                data = json.load(r)
+                return int(data.get("value", 0))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            if e.code == 429 and attempt < len(RETRY_WAITS):
+                continue
+            return None
+        except Exception:
+            return None
+    return None
 
 
 def main():
     as_json = "--json" in sys.argv
     result = {}
+    first = True
     for section, items in COUNTERS:
         result[section] = []
         for key, label in items:
+            if not first:
+                time.sleep(REQUEST_DELAY)
+            first = False
             result[section].append({"key": key, "label": label, "value": get_value(key)})
 
     if as_json:
