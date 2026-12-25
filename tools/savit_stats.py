@@ -28,6 +28,7 @@ COUNTERS = [
         ("calc_click_coupang", "쿠팡 링크 클릭"),
         ("calc_click_blog", "티스토리 내부글 클릭 (/9·/5·/4·링크 허브)"),
         ("calc_click_subsidy", "2호기 지원금 찾기 이동 클릭"),
+        ("calc_click_kmong", "크몽 1호기(#952374) 클릭 (결과 바로 아래·결과 스트립·구매 버튼)"),
         ("calc_share", "결과 공유하기 클릭"),
     ]),
     ("2호기 · 지원금 찾기 (/subsidy/)", [
@@ -36,6 +37,7 @@ COUNTERS = [
         ("sub_click_official", "결과 공식 링크 클릭 (신청처·정부24·복지로)"),
         ("sub_click_guide", "상세 가이드·링크 허브 클릭 (/9·/5·/8·/notice/3)"),
         ("sub_click_calc", "1호기 계산기 이동 클릭"),
+        ("sub_click_kmong", "크몽 1호기(#952374) 클릭 (결과 바로 아래·구매 버튼)"),
         ("sub_click_coupang", "쿠팡 링크 클릭"),
         ("sub_share", "결과 공유하기 클릭"),
     ]),

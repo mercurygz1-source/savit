@@ -220,7 +220,7 @@
   .pg-foot{font-size:11px;color:#5E6B64;font-weight:700;margin-top:3px;line-height:1.4}
 
   /* ---------- result: prescription card ---------- */
-  #tax-result, #elec-result{scroll-margin-top:150px}
+  #tax-result, #elec-result{scroll-margin-top:206px}
   .result-placeholder{padding:20px 8px;text-align:center;font-size:13px;color:#7A857E;line-height:1.6}
   .result-placeholder .ph-ico{font-size:26px;line-height:1;margin-bottom:6px;opacity:.85}
   .rx{border-radius:16px;padding:12px 13px;margin-bottom:11px;background:linear-gradient(180deg,#F0FBF6,#fff);border:1.5px solid #BFE3D1}
@@ -355,6 +355,20 @@
   .kmong-strip b{display:block;font-size:13.5px;font-weight:900;color:#fff;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
   .kmong-strip .ks-sub{display:block;font-size:11.5px;font-weight:700;color:#A7F3D0;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
   .kmong-strip .lc-arrow{margin-left:auto;color:#6EE7B7;font-weight:900;font-size:16px;flex:0 0 auto}
+  /* ---------- 결과 바로 아래 1클릭 동선 (크몽 1호기 · 반대편 무료 계산기 · 관련 핵심 글) ---------- */
+  .quick-cta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .qc-btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:9px 11px 8px;border-radius:13px;text-decoration:none;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#065F46;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+  .qc-btn:active{transform:scale(.98)}
+  .qc-btn b{display:block;font-size:12.5px;font-weight:900;color:#064E3B;letter-spacing:-.2px}
+  .qc-btn small{display:block;font-size:11px;font-weight:800;color:#047857;line-height:1.3}
+  .qc-btn.k{background:linear-gradient(135deg,#064E3B 0%,#065F46 55%,#047857 100%);border-color:#065F46;box-shadow:0 4px 12px rgba(6,78,59,.22)}
+  .qc-btn.k b{color:#fff}
+  .qc-btn.k small{color:#A7F3D0}
+  .qc-guide{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 11px;border-radius:13px;text-decoration:none;background:#fff;border:1.5px solid #A7F3D0;color:#064E3B;line-height:1.3;word-break:keep-all}
+  .qc-guide:active{transform:scale(.99)}
+  .qc-guide b{flex:1;min-width:0;font-size:12.5px;font-weight:900;color:#064E3B}
+  .qc-guide .qc-tag{flex:0 0 auto;font-size:10px;font-weight:800;color:#065F46;background:#D1FAE5;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .qc-guide .qc-arrow{flex:0 0 auto;color:var(--emerald);font-weight:900;font-size:15px}
   .mini-articles{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
   .mini-articles-title{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:13px;font-weight:900;color:#25332C;letter-spacing:-.2px}
   .link-card.compact{padding:10px 12px;margin-top:8px}
@@ -1303,6 +1317,13 @@
       + '<button type="button" class="share-act primary" data-copy="tax">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="tax">🔗 링크 공유하기</button></div>';
 
+    /* 결과 바로 아래 1클릭 동선 — 크몽 1호기 · 반대편 무료 계산기 2호기 · 관련 핵심 글 */
+    html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
+      + '<a class="qc-btn k" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>📦 크몽 10,000원</b><small>연말정산 12/31 마감</small></a>'
+      + '<a class="qc-btn" href="subsidy/" data-ev="calc_click_subsidy"><b>🎁 지원금 찾기</b><small>2호기 · 무료 계산기</small></a>'
+      + '<a class="qc-guide" href="https://savit.tistory.com/9" target="_blank" rel="noopener"><b>🧧 고향사랑기부금 20만 원 → 44% 공제</b><span class="qc-tag">12/31 마감</span><span class="qc-arrow">›</span></a>'
+      + '</div>';
+
     if (r.estimated) {
       html += '<div class="warn"><strong>미리 뗀 세금을 총급여 기준으로 추정했어요 (' + won(r.withheldUsed) + ')</strong>급여명세서·원천징수영수증의 실제 기납부세액(소득세+지방소득세)을 넣으면 환급액이 더 정확해져요.</div>';
     }
@@ -1316,7 +1337,7 @@
     html += '</div>';
 
     /* 결과 금액 바로 아래 전환 CTA — 크몽 1호기(#952374) */
-    html += '<a class="kmong-strip" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><span class="ks-ico">📦</span><span class="ks-txt"><b>이 환급액, 빠진 공제 없나 10분 점검해 보세요</b><span class="ks-sub">PDF 체크리스트 + 엑셀 자동계산기 · 크몽 10,000원</span></span><span class="lc-arrow">›</span></a>';
+    html += '<a class="kmong-strip" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><span class="ks-ico">📦</span><span class="ks-txt"><b>이 환급액, 빠진 공제 없나 10분 점검해 보세요</b><span class="ks-sub">PDF 체크리스트 + 엑셀 자동계산기 · 크몽 10,000원</span></span><span class="lc-arrow">›</span></a>';
 
     /* breakdown */
     html += '<details class="calc-details"><summary>계산 과정 보기 (세금 계산 순서)</summary><div class="tbl-wrap"><table class="tbl"><tbody>';
@@ -1387,7 +1408,7 @@
     cta += '<a class="link-card compact" href="https://savit.tistory.com/15" target="_blank" rel="noopener"><span class="lc-ico">👨‍👩‍👧</span><span><b>부모님 인적공제, 월 44만 원이면 0원 — 1만 원 차이로 250만 원 날린다</b><span>2026 연말정산 인적공제 · 부양가족 기준</span></span><span class="lc-arrow">›</span></a>';
     cta += '</div>';
     cta += '<a class="cross-banner" href="subsidy/" data-ev="calc_click_subsidy"><span class="cb-ico">🎁</span><span class="cb-txt"><b>내 지원금도 10초 만에 찾기 → 2호기</b><span class="cb-sub">나이대·직업·주거·소득 4개만 누르면 2026 정부지원금·월세환급을 자동 매칭</span></span><span class="lc-arrow">›</span></a>';
-    cta += '<div class="pkg-card pkg-live"><span class="pkg-tag">📦 크몽에서 판매 중 · 10,000원</span><b>2026 연말정산 환급 체크리스트 + 엑셀 자동계산기</b><p>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트예요. 12월 31일 마감 전에 빠진 공제 없는지 10분이면 점검 끝나요.</p><a class="btn btn-kmong" style="margin-top:10px" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">크몽에서 보기 · 10,000원<small>결제 후 바로 다운로드 · PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트</small></a></div>';
+    cta += '<div class="pkg-card pkg-live"><span class="pkg-tag">📦 크몽에서 판매 중 · 10,000원</span><b>2026 연말정산 환급 체크리스트 + 엑셀 자동계산기</b><p>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트예요. 12월 31일 마감 전에 빠진 공제 없는지 10분이면 점검 끝나요.</p><a class="btn btn-kmong" data-ev="calc_click_kmong" style="margin-top:10px" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">크몽에서 보기 · 10,000원<small>결제 후 바로 다운로드 · PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트</small></a></div>';
     cta += '<a class="btn btn-outline" style="margin-top:10px" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 링크 허브 — 인기 글·추천템 모아보기</a>';
 
     var exCard = document.createElement('div');
@@ -1695,6 +1716,13 @@
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
       + '<button type="button" class="share-act primary" data-copy="elec">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="elec">🔗 링크 공유하기</button></div>';
+
+    /* 결과 바로 아래 1클릭 동선 — 크몽 1호기 · 반대편 무료 계산기 2호기 · 관련 핵심 글(/4) */
+    html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
+      + '<a class="qc-btn k" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>📦 크몽 10,000원</b><small>연말정산 12/31 마감</small></a>'
+      + '<a class="qc-btn" href="subsidy/" data-ev="calc_click_subsidy"><b>🎁 지원금 찾기</b><small>2호기 · 무료 계산기</small></a>'
+      + '<a class="qc-guide" href="https://savit.tistory.com/4" target="_blank" rel="noopener"><b>📖 온수매트 vs 탄소매트 전기세 비교</b><span class="qc-tag">핵심 글</span><span class="qc-arrow">›</span></a>'
+      + '</div>';
 
     html += '<div class="mini-stats">';
     html += '<div class="mini"><span>하루당 추가 요금</span><b>' + won(Math.round(extra / inp.days)) + '</b></div>';
