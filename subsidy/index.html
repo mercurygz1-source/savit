@@ -260,6 +260,7 @@
     .hero .h-amt{font-size:29px}
     .lb-cta{font-size:11px;padding:5px 8px}
     .b-amt-line strong{font-size:14.5px}
+    .vc-title{font-size:15.5px}
   }
 
   /* ---------- 2026-12-25 결과 공유·터치 편의 고도화 ---------- */
@@ -290,6 +291,30 @@
   .qc-guide b{flex:1;min-width:0;font-size:12.5px;font-weight:900;color:#064E3B}
   .qc-guide .qc-tag{flex:0 0 auto;font-size:10px;font-weight:800;color:#065F46;background:#D1FAE5;border-radius:6px;padding:2px 6px;white-space:nowrap}
   .qc-guide .qc-arrow{flex:0 0 auto;color:var(--emerald);font-weight:900;font-size:15px}
+  /* ---------- 결과 금액 바로 아래 연말정산 가치 카드 (크몽 1호기 #952374) ---------- */
+  .vcard{position:relative;margin-top:10px;border-radius:18px;padding:13px 12px 12px;background:linear-gradient(180deg,#064E3B 0%,#065F46 52%,#047857 100%);color:#fff;box-shadow:0 8px 22px rgba(6,78,59,.24);overflow:hidden}
+  .vcard::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,183,.30),rgba(110,231,183,0) 70%);pointer-events:none}
+  .vc-top{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .vc-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#A7F3D0;background:rgba(167,243,208,.16);border:1px solid rgba(167,243,208,.45);border-radius:999px;padding:3px 8px;line-height:1.25;word-break:keep-all}
+  .vc-price{margin-left:auto;font-size:12px;font-weight:900;color:#FDE047;white-space:nowrap}
+  .vc-title{position:relative;margin:8px 0 0;font-size:17px;font-weight:900;letter-spacing:-.4px;line-height:1.32;word-break:keep-all}
+  .vc-title b{color:#FDE047}
+  .vc-sub{position:relative;margin:4px 0 0;font-size:11.5px;font-weight:700;color:#D1FAE5;line-height:1.5;word-break:keep-all}
+  .vc-body{position:relative;display:flex;align-items:center;gap:9px;margin-top:9px}
+  .vc-thumb{flex:0 0 42%;width:42%;border-radius:11px;overflow:hidden;border:1.5px solid rgba(167,243,208,.5);background:#064E3B;line-height:0;display:block}
+  .vc-thumb:active{transform:scale(.99)}
+  .vc-thumb img{display:block;width:100%;height:auto}
+  .vc-points{flex:1;min-width:0;display:grid;gap:5px}
+  .vc-pt{display:flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:800;color:#D1FAE5;line-height:1.35;word-break:keep-all}
+  .vc-pt b{color:#fff;font-weight:900}
+  .vc-pt i{font-style:normal;color:#FDE047;font-weight:900;margin-left:auto;white-space:nowrap;font-size:11.5px}
+  .vc-cta{position:relative;display:block;margin-top:10px;background:#FDE047;color:#064E3B;text-decoration:none;border-radius:13px;padding:12px 12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .vc-cta:active{transform:scale(.99)}
+  .vc-cta b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
+  .vc-cta small{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin-top:3px;line-height:1.4;word-break:keep-all}
+  .vc-free{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:7px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(167,243,208,.45);color:#fff;text-decoration:none;font-size:12.5px;font-weight:900;word-break:keep-all;padding:8px 10px;text-align:center}
+  .vc-free:active{transform:scale(.99)}
+  .vc-note{position:relative;margin:7px 0 0;font-size:10.5px;color:#A7F3D0;line-height:1.5;word-break:keep-all}
   /* 터치 영역 최소 44px */
   .tool{min-height:44px;padding:0 4px}
   .chips button,.chips.grid button{min-height:44px}
@@ -885,12 +910,23 @@
       + '<button type="button" class="share-act primary" data-copy="subsidy">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="subsidy">🔗 링크 공유하기</button></div>';
 
-    /* 결과 바로 아래 1클릭 동선 — 크몽 1호기 · 반대편 무료 계산기 1호기 · 관련 핵심 글 */
-    html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
-      + '<a class="qc-btn k" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>📦 크몽 10,000원</b><small>연말정산 12/31 마감</small></a>'
-      + '<a class="qc-btn" href="../" data-ev="sub_click_calc"><b>🧮 연말정산 환급 계산</b><small>1호기 · 무료 계산기</small></a>'
-      + '<a class="qc-guide" href="' + qGuide.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><b>' + qGuide.ico + ' ' + qGuide.short + '</b><span class="qc-tag">' + qGuide.tag + '</span><span class="qc-arrow">›</span></a>'
-      + '</div>';
+    /* 결과 금액 바로 아래 연말정산 환급 가치 카드 — 크몽 1호기(#952374) · 1호기 무료 계산기 · 관련 핵심 글 */
+    html += '<div class="vcard" role="group" aria-label="내 지원금 외에 연말정산 환급액도 12월 31일 전에 챙기기">'
+      + '<div class="vc-top"><span class="vc-tag">🧾 연말정산 12월 31일 마감</span><span class="vc-price">10,000원</span></div>'
+      + '<div class="vc-title">내 지원금 외에 <b>연말정산 환급액</b>도<br>12월 31일 전 놓치지 마세요</div>'
+      + '<div class="vc-sub">월세·연금저축·안경값처럼 12월 31일에 문이 닫히는 공제만 모았어요.</div>'
+      + '<div class="vc-body">'
+      + '<a class="vc-thumb" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><picture><source srcset="../assets/kmong1-preview.webp" type="image/webp"><img src="../assets/kmong1-preview.png" width="1080" height="700" loading="lazy" decoding="async" alt="크몽 1호기 연말정산 패키지 실제 미리보기 — PDF 체크리스트 10쪽과 엑셀 자동계산기 3시트"></picture></a>'
+      + '<div class="vc-points">'
+      + '<div class="vc-pt"><span>월세 연 1,000만</span><i>최대 170만</i></div>'
+      + '<div class="vc-pt"><span>연금저축 300만</span><i>+49.5만</i></div>'
+      + '<div class="vc-pt"><span>안경·렌즈 50만</span><i>+8.25만</i></div>'
+      + '</div></div>'
+      + '<a class="vc-cta" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
+      + '<a class="vc-free" href="../" data-ev="sub_click_calc">🧮 내 환급액 무료로 10초 계산 → 1호기</a>'
+      + '<p class="vc-note">※ 12월 31일 전 결제·입금분까지 2026년 몫 · 금액은 총급여·지출에 따라 달라져요</p>'
+      + '</div>'
+      + '<a class="qc-guide" style="margin-top:8px" href="' + qGuide.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><b>' + qGuide.ico + ' ' + qGuide.short + '</b><span class="qc-tag">' + qGuide.tag + '</span><span class="qc-arrow">›</span></a>';
 
     /* 세이빗 10초 처방전 */
     var todos = list.slice().sort(function(a, b){ return (a.prio || 9) - (b.prio || 9); })
