@@ -47,6 +47,8 @@ COUNTERS = [
         ("savit_etsy_calc_cta_gumroad", "Gumroad CTA 클릭 ($6.49 Launch)"),
         ("savit_etsy_calc_cta_etsy", "Etsy CTA 클릭 (50% Off)"),
         ("savit_etsy_calc_to_pricing", "가격 계산기(2호기)로 이동 클릭"),
+        ("savit_etsy_calc_cta_allin1", "Gumroad 3-in-1 올인원 번들 CTA 클릭 ($11.99)"),
+        ("savit_etsy_calc_res_allin1", "결과 아래 3-in-1 번들 pill 클릭 ($11.99)"),
     ]),
     ("영문 Etsy 가격·마진 계산기 (/etsy-pricing-calculator/)", [
         ("savit_etsy_pricing_views", "페이지뷰"),
@@ -56,6 +58,8 @@ COUNTERS = [
         ("savit_etsy_pricing_cta_gumroad", "Gumroad 2호기 링크 클릭 ($6.49)"),
         ("savit_etsy_pricing_copy", "가격 요약 복사 클릭"),
         ("savit_etsy_pricing_to_fee", "수수료 계산기(1호기)로 이동 클릭"),
+        ("savit_etsy_pricing_cta_allin1", "Gumroad 3-in-1 올인원 번들 CTA 클릭 ($11.99)"),
+        ("savit_etsy_pricing_res_allin1", "결과 아래 3-in-1 번들 pill 클릭 ($11.99)"),
     ]),
 ]
 
