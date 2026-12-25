@@ -261,6 +261,29 @@
     .lb-cta{font-size:11px;padding:5px 8px}
     .b-amt-line strong{font-size:14.5px}
   }
+
+  /* ---------- 2026-12-25 결과 공유·터치 편의 고도화 ---------- */
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .share-act{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1.5px solid #BFE3D1;background:#fff;color:var(--emerald-d);border-radius:13px;font-size:12.5px;font-weight:900;padding:8px 8px;cursor:pointer;font-family:inherit;line-height:1.25;text-align:center;word-break:keep-all}
+  .share-act:active{transform:scale(.98);background:var(--emerald-50)}
+  .share-act.primary{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+  .share-act.primary:active{background:var(--emerald-d)}
+  .share-act.done{background:#065F46;border-color:#065F46;color:#fff}
+  .cross-banner{display:flex;align-items:center;gap:10px;text-decoration:none;background:linear-gradient(120deg,#ECFDF5 0%,#F0FDF4 100%);border:1.5px solid #A7F3D0;border-radius:14px;padding:11px 13px;margin-top:10px;min-height:44px}
+  .cross-banner:active{transform:scale(.99)}
+  .cross-banner .cb-ico{font-size:22px;flex:0 0 auto}
+  .cross-banner .cb-txt{display:block;flex:1;min-width:0}
+  .cross-banner b{display:block;font-size:13px;font-weight:900;color:#064E3B;line-height:1.35;word-break:keep-all}
+  .cross-banner .cb-sub{display:block;font-size:11.5px;font-weight:700;color:#047857;margin-top:2px;word-break:keep-all}
+  .cross-banner .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
+  /* 터치 영역 최소 44px */
+  .tool{min-height:44px;padding:0 4px}
+  .chips button,.chips.grid button{min-height:44px}
+  .linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+  details.faq > summary{min-height:44px;align-items:center;padding:4px 0}
+  .reset-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px}
+  .b-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px}
+  .winter-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -353,9 +376,9 @@
 
     <!-- CTA (결과 전 미리보기용 — 결과가 나오면 #result 안의 다음 행동 카드로 바뀜) -->
     <div class="card cta-card" id="static-cta">
-      <h3>💸 혜택 확인했으니 환급액까지 챙기세요</h3>
+      <h3>💸 연말정산 환급액도 계산해 보기</h3>
       <p>내 연봉·카드·월세만 넣으면 2026 연말정산 예상 환급액과 놓친 공제를 10초 만에 계산해 드려요.</p>
-      <a class="btn btn-outline" href="../" data-ev="sub_click_calc">💸 내 연말정산·월세 환급액도 10초 계산하기</a>
+      <a class="cross-banner" style="margin-top:0" href="../" data-ev="sub_click_calc"><span class="cb-ico">🧮</span><span class="cb-txt"><b>내 연말정산 환급액도 10초 계산 → 1호기</b><span class="cb-sub">연봉·카드값만 넣으면 예상 환급액과 놓친 공제가 바로</span></span><span class="lc-arrow">›</span></a>
       <a class="btn btn-outline" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 생활비 꿀팁 모음</a>
     </div>
 
@@ -477,20 +500,45 @@
       } catch (e) { resolve(fallbackCopy(text)); }
     });
   }
+  var SAVIT_SUB_URL = 'https://mercurygz1-source.github.io/savit/subsidy/';
+  var RESULT_SUMMARY = { subsidy:'' };
+  var SUB_TITLE = '세이빗 지원금 찾기 — 2026 정부지원금·월세환급 10초 매칭';
+  var SUB_SHARE_TEXT = '나이대·직업·주거·소득 4개만 누르면 받을 수 있는 2026 정부지원금과 월세환급을 5초 만에 알려줘요';
+  function flashBtn(btn, msg){
+    try {
+      if (btn.getAttribute('data-orig') == null) btn.setAttribute('data-orig', btn.textContent);
+      btn.textContent = msg;
+      btn.classList.add('done');
+      if (btn._ft) clearTimeout(btn._ft);
+      btn._ft = setTimeout(function(){
+        btn.textContent = btn.getAttribute('data-orig');
+        btn.classList.remove('done');
+      }, 1800);
+    } catch (e) {}
+  }
   document.addEventListener('click', function(e){
     try {
+      var c = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (c) {
+        var txt = RESULT_SUMMARY.subsidy || '';
+        if (!txt) return;
+        trackPing('sub_copy_summary');
+        copyText(txt).then(function(ok){
+          if (ok) { flashBtn(c, '복사됨! ✓'); showToast('결과 요약이 복사됐어요! 카톡·문자에 붙여넣어 보세요'); }
+          else showToast('복사가 안 됐어요. 결과를 길게 눌러 복사해 주세요');
+        });
+        return;
+      }
       var b = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
       if (!b) return;
       trackPing('sub_share');
-      var url = location.href.split('#')[0];
-      var title = '세이빗 지원금 찾기 — 2026 정부지원금·월세환급 10초 매칭';
-      var text = '나이대·직업·주거·소득 4개만 누르면 받을 수 있는 2026 정부지원금과 월세환급을 5초 만에 알려줘요';
+      var url = SAVIT_SUB_URL;
       var copied = function(){ copyText(url).then(function(ok){ showToast(ok ? '링크가 복사됐어요! 붙여넣어 친구에게 보내 보세요' : '주소창의 링크를 복사해 보내 주세요'); }); };
       var shared = false;
       try {
         if (navigator.share) {
           shared = true;
-          navigator.share({ title: title, text: text, url: url }).catch(function(err){
+          navigator.share({ title: SUB_TITLE, text: SUB_SHARE_TEXT, url: url }).catch(function(err){
             if (err && err.name === 'AbortError') return;
             copied();
           });
@@ -781,6 +829,14 @@
     var total = list.reduce(function(a, b){ return a + b.amount; }, 0);
     var greenTotal = green.reduce(function(a, b){ return a + b.amount; }, 0);
 
+    /* 결과 요약 텍스트 (복사·공유용) */
+    var top3 = list.slice(0, 3).map(function(x, i){ return (i + 1) + '. ' + x.title; }).join(' · ');
+    RESULT_SUMMARY.subsidy = '[세이빗 지원금 찾기] 2026 정부지원금·월세환급\n'
+      + [AGE_LABEL[S.age], JOB_LABEL[S.job], HOUSING_LABEL[S.housing], INCOME_LABEL[S.income], HH_LABEL[S.hh]].join(' · ') + '\n'
+      + '받을 수 있는 혜택 ' + list.length + '개 · 연 최대 약 ' + amtStr(total) + ' (🟢 유력 ' + green.length + '개 · 🟡 조건 확인 ' + amber.length + '개)\n'
+      + top3 + '\n'
+      + '▶ 내 지원금도 5초 만에 찾기: ' + SAVIT_SUB_URL;
+
     var html = '';
     html += '<div class="result-head"><div><div class="result-title">🎁 나에게 맞는 혜택 <span class="cnt">' + list.length + '개</span></div>';
     html += '<div class="profile-line">' + [AGE_LABEL[S.age], JOB_LABEL[S.job], HOUSING_LABEL[S.housing], INCOME_LABEL[S.income], HH_LABEL[S.hh]].join(' · ') + '</div></div>';
@@ -792,6 +848,11 @@
     html += '<div class="h-sub">월 환산 약 ' + amtStr(total / 12) + ' · 매칭된 혜택 ' + list.length + '개</div>';
     html += '<span class="h-chip">🟢 유력 ' + green.length + '개 (연 ' + amtStr(greenTotal) + ') · 🟡 조건 확인 ' + amber.length + '개</span>';
     html += '</div>';
+
+    /* 결과 요약 복사 · 링크 공유 */
+    html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
+      + '<button type="button" class="share-act primary" data-copy="subsidy">📋 결과 요약 복사하기</button>'
+      + '<button type="button" class="share-act" data-share="subsidy">🔗 링크 공유하기</button></div>';
 
     /* 세이빗 10초 처방전 */
     var todos = list.slice().sort(function(a, b){ return (a.prio || 9) - (b.prio || 9); })
@@ -840,7 +901,7 @@
     html += '<div class="next-head"><span class="nx-ico">🧭</span> 이어서 챙기면 좋은 것</div>';
     html += '<p class="next-sub">방금 찾은 혜택에 맞춰 다음 단계만 골라 담았어요.</p>';
     html += '<div class="next-step"><span class="ns-num">1</span><span>연말정산 환급액까지 이어서 챙기기</span></div>';
-    html += '<a class="btn btn-outline" style="margin-top:6px" href="../" data-ev="sub_click_calc">🧮 내 연말정산 환급액도 10초 계산</a>';
+    html += '<a class="cross-banner" href="../" data-ev="sub_click_calc"><span class="cb-ico">💸</span><span class="cb-txt"><b>연말정산 환급액도 계산해 보기 → 1호기</b><span class="cb-sub">연봉·카드값만 넣으면 예상 환급액과 놓친 공제를 10초 만에 계산</span></span><span class="lc-arrow">›</span></a>';
     html += '<a class="guide-card" href="https://savit.tistory.com/15" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">👨‍👩‍👧</span><span><b>부모님 인적공제, 월 44만 원이면 0원 — 1만 원 차이로 250만 원 날린다</b><span>2026 연말정산 인적공제 · 부양가족 기준</span></span><span class="lc-arrow">›</span></a>';
     html += '<div class="pkg-card"><span class="pkg-tag">📦 크몽에서 판매 중 · 10,000원</span><b>2026 연말정산 환급 체크리스트 + 엑셀 자동계산기</b><p>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트예요. 받은 지원금이 있어도 연말정산에서 빠진 공제 없는지 10분이면 점검 끝나요.</p><a class="btn btn-kmong" style="margin-top:9px" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">크몽에서 보기 · 10,000원<small>결제 후 바로 다운로드 · PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트</small></a></div>';
     html += '<div class="next-step"><span class="ns-num">2</span><span>매칭 항목별 상세 가이드</span></div>';
@@ -852,7 +913,6 @@
     html += '<div class="winter-card"><span class="w-tag">절전 멀티탭</span><h4>에너자이저 납작플러그 과부하차단 고용량 개별스위치 멀티탭 4구 16A (화이트, 2m)</h4><p>개별 스위치로 대기전력 차단 · 과부하차단 · 겨울 난방기기와 함께 쓰기 좋은 16A</p><div class="winter-foot"><strong>25,240원</strong><a href="https://link.coupang.com/a/jFNcsidcKy" target="_blank" rel="noopener noreferrer nofollow" data-ev="sub_click_coupang">쿠팡에서 보기 →</a></div></div>';
     html += '<p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
     html += '<a class="guide-card" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">🔗</span><span><b>세이빗 링크 허브 — 인기 글·추천템 한눈에</b><span>연말정산·지원금·겨울 생활비 인기 글을 모아 봤어요</span></span><span class="lc-arrow">›</span></a>';
-    html += '<button type="button" class="share-btn" data-share="subsidy">🔗 결과 공유하기</button>';
     html += '</div>';
 
     box.innerHTML = html;

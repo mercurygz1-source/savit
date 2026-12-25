@@ -359,6 +359,30 @@
     .chip span{font-size:9.5px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+  /* ---------- 2026-12-25 share + touch upgrade ---------- */
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+  .share-act{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1.5px solid #BFE3D1;background:#fff;color:var(--emerald-d);border-radius:13px;font-size:12.5px;font-weight:900;padding:8px 8px;cursor:pointer;font-family:inherit;line-height:1.25;text-align:center}
+  .share-act:active{transform:scale(.98);background:var(--emerald-50)}
+  .share-act.primary{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+  .share-act.primary:active{background:var(--emerald-d)}
+  .share-act.done{background:#065F46;border-color:#065F46;color:#fff}
+  .cross-banner{display:flex;align-items:center;gap:10px;text-decoration:none;background:linear-gradient(120deg,#ECFDF5 0%,#F0FDF4 100%);border:1.5px solid #A7F3D0;border-radius:16px;padding:12px 14px;margin:16px 0 0;min-height:44px}
+  .cross-banner:active{transform:scale(.99)}
+  .cross-banner .cb-ico{font-size:22px;flex:0 0 auto}
+  .cross-banner .cb-txt{display:block;flex:1;min-width:0}
+  .cross-banner b{display:block;font-size:13.5px;font-weight:900;color:#064E3B;line-height:1.35}
+  .cross-banner .cb-sub{display:block;font-size:11.5px;font-weight:700;color:#047857;margin-top:2px;line-height:1.45}
+  .cross-banner .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
+  .savit-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);max-width:calc(100% - 32px);background:#1C2A24;color:#fff;font-size:12.5px;font-weight:800;line-height:1.4;padding:10px 14px;border-radius:12px;box-shadow:0 8px 22px rgba(28,42,36,.3);opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60;text-align:center}
+  .savit-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* touch targets >= 44px */
+  .brand{min-height:44px}
+  .tool-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+  .chip{min-height:44px}
+  .input-wrap input{min-height:44px}
+  .res-cta-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px}
+  .btn-apply{min-height:44px}
 </style>
 </head>
 <body>
@@ -473,6 +497,11 @@
         </div>
         <div class="res-warn" id="res-warn" hidden></div>
 
+        <div class="share-row" aria-label="Share this result">
+          <button type="button" class="share-act primary" id="copy-btn">📋 Copy result summary</button>
+          <button type="button" class="share-act" id="share-btn">🔗 Share link</button>
+        </div>
+
         <div class="res-cta" aria-label="Savit Etsy seller templates">
           <a class="res-cta-main" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
             <span class="rc-ico" aria-hidden="true">📦</span>
@@ -521,6 +550,12 @@
       </section>
     </div>
   </div>
+
+  <a class="cross-banner" href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/" data-ev="savit_etsy_calc_to_pricing_banner">
+    <span class="cb-ico" aria-hidden="true">🏷️</span>
+    <span class="cb-txt"><b>Building a price from your costs? → Etsy Pricing Calculator</b><span class="cb-sub">Get the .99 listing price that still hits your 20–50% margin after every Etsy fee.</span></span>
+    <span class="lc-arrow" aria-hidden="true">→</span>
+  </a>
 
   <!-- ============ CONVERSION FUNNEL ============ -->
   <section class="funnel" aria-labelledby="funnel-title">
@@ -692,6 +727,73 @@
   trackPing('savit_etsy_calc_views');
 
   /* =========================================================
+     Result summary copy + share link (2026-12-25)
+     ========================================================= */
+  var SITE_URL = 'https://mercurygz1-source.github.io/savit/etsy-fee-calculator/';
+  var lastSummary = '';
+  function showToast(msg){
+    try {
+      var t = document.getElementById('savit-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'savit-toast';
+        t.className = 'savit-toast';
+        t.setAttribute('role', 'status');
+        t.setAttribute('aria-live', 'polite');
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      if (showToast._tm) clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+    } catch (e) {}
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyToClipboard(text){
+    return new Promise(function(resolve){
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallbackCopy(text)); });
+        } else resolve(fallbackCopy(text));
+      } catch (e) { resolve(fallbackCopy(text)); }
+    });
+  }
+  function flashBtn(btn, msg){
+    try {
+      if (btn.getAttribute('data-orig') == null) btn.setAttribute('data-orig', btn.textContent);
+      btn.textContent = msg;
+      btn.classList.add('done');
+      if (btn._ft) clearTimeout(btn._ft);
+      btn._ft = setTimeout(function(){
+        btn.textContent = btn.getAttribute('data-orig');
+        btn.classList.remove('done');
+      }, 1800);
+    } catch (e) {}
+  }
+  function buildSummary(inp, c){
+    var lines = [];
+    lines.push('Savit Etsy fee check — ' + c.region.label);
+    lines.push((c.qty > 1 ? c.qty + ' × ' : '') + money(c.price) + ' item' + (c.ship > 0 ? ' + ' + money(c.ship) + ' shipping' : ' · free shipping') + ' = ' + money(c.base) + ' order total');
+    lines.push('Etsy fees ' + money(c.fees) + ' (' + pct(c.cut) + ') → you keep ' + money(c.profit) + ' (' + pct(c.margin) + ' margin)');
+    lines.push('Free 2026 Etsy fee calculator: ' + SITE_URL);
+    return lines.join('\n');
+  }
+
+  /* =========================================================
      2026 Etsy rates — seller bank-account region presets
      procPct + fixed (fixedUSD: USD approximation of the local flat fee)
      regPct: regulatory operating fee (item + shipping)
@@ -833,6 +935,7 @@
   function render(){
     var inp = readInputs();
     var c = calcWith(inp.price, inp);
+    lastSummary = buildSummary(inp, c);
 
     // hero
     var hero = $('res-hero');
@@ -941,6 +1044,36 @@
     });
     trackRun();
     render();
+  });
+
+  $('copy-btn').addEventListener('click', function(){
+    var btn = this;
+    if (!lastSummary) return;
+    trackPing('savit_etsy_calc_copy');
+    copyToClipboard(lastSummary).then(function(ok){
+      if (ok) { flashBtn(btn, 'Copied ✓'); showToast('Result summary copied! Paste it in a chat or DM.'); }
+      else showToast('Copy failed — select the result text and copy it manually.');
+    });
+  });
+  $('share-btn').addEventListener('click', function(){
+    trackPing('savit_etsy_calc_share');
+    var title = 'Savit Etsy Fee & Profit Calculator';
+    var text = 'Check what Etsy keeps on every order — free 2026 Etsy fee calculator';
+    function copied(){
+      copyToClipboard(SITE_URL).then(function(ok){
+        showToast(ok ? 'Link copied! Paste it to share the calculator.' : 'Copy the page URL from your address bar.');
+      });
+    }
+    try {
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: SITE_URL }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copied();
+        });
+        return;
+      }
+    } catch (e) {}
+    copied();
   });
 
   // prevent Enter from submitting anything odd on number inputs

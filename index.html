@@ -413,6 +413,36 @@
     .tool{font-size:10.5px}
     .deadline-badge{font-size:10.5px;padding:4px 8px}
   }
+
+  /* ---------- 2026-12-25 결과 공유·터치 편의 고도화 ---------- */
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .share-act{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1.5px solid #BFE3D1;background:#fff;color:var(--emerald-d);border-radius:13px;font-size:12.5px;font-weight:900;padding:8px 8px;cursor:pointer;font-family:inherit;line-height:1.25;text-align:center;word-break:keep-all}
+  .share-act:active{transform:scale(.98);background:var(--emerald-50)}
+  .share-act.primary{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+  .share-act.primary:active{background:var(--emerald-d)}
+  .share-act.done{background:#065F46;border-color:#065F46;color:#fff}
+  .cross-banner{display:flex;align-items:center;gap:10px;text-decoration:none;background:linear-gradient(120deg,#ECFDF5 0%,#F0FDF4 100%);border:1.5px solid #A7F3D0;border-radius:14px;padding:11px 13px;margin-top:10px;min-height:44px}
+  .cross-banner:active{transform:scale(.99)}
+  .cross-banner .cb-ico{font-size:22px;flex:0 0 auto}
+  .cross-banner .cb-txt{display:block;flex:1;min-width:0}
+  .cross-banner b{display:block;font-size:13px;font-weight:900;color:#064E3B;line-height:1.35;word-break:keep-all}
+  .cross-banner .cb-sub{display:block;font-size:11.5px;font-weight:700;color:#047857;margin-top:2px;word-break:keep-all}
+  .cross-banner .lc-arrow{margin-left:auto;color:var(--emerald);font-weight:900;font-size:16px;flex:0 0 auto}
+  /* 터치 영역 최소 44px */
+  .tool{min-height:44px;padding:0 4px}
+  .tab{min-height:44px}
+  .mini-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px}
+  .chips button{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  #gross-chips button,#usage-chips button{min-height:44px}
+  .inp-wrap input,.inp-wrap select{min-height:44px}
+  .seg button{min-height:44px;padding:6px 10px}
+  .seg.sm button{min-height:44px;padding:4px 8px}
+  .linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+  details.more > summary{min-height:44px}
+  details.faq > summary{min-height:44px;align-items:center;padding:4px 0}
+  details.calc-details > summary{min-height:44px;display:flex;align-items:center}
+  .shop-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .hours-row input[type=range]{height:44px}
 </style>
 </head>
 <body>
@@ -688,6 +718,8 @@
       <div class="result-placeholder"><div class="ph-ico">⚡</div>평소 월 전기사용량을 입력하면<br><b>한 달 추가 전기세</b>와 누진 구간 경고가 여기에 표시돼요.</div>
     </div>
 
+    <a class="cross-banner" href="subsidy/" data-ev="calc_click_subsidy"><span class="cb-ico">🎁</span><span class="cb-txt"><b>내 지원금도 10초 만에 찾기 → 2호기</b><span class="cb-sub">나이대·직업·주거·소득 4개만 누르면 2026 정부지원금·월세환급을 자동 매칭</span></span><span class="lc-arrow">›</span></a>
+
     <div class="card">
       <a class="link-card" href="https://savit.tistory.com/4" target="_blank" rel="noopener">
         <span class="lc-ico">📖</span>
@@ -894,9 +926,35 @@
       } catch (e) { resolve(fallbackCopy(text)); }
     });
   }
+  var SAVIT_URL = 'https://mercurygz1-source.github.io/savit/';
+  var RESULT_SUMMARY = { tax:'', elec:'' };
+  var RESULT_TITLE = {
+    tax: '세이빗 10초 계산기 — 2026 연말정산 환급',
+    elec: '세이빗 10초 계산기 — 겨울 전기세 누진제'
+  };
+  var RESULT_SHARE_TEXT = {
+    tax: '2026 연말정산 예상 환급액과 놓친 공제, 10초 만에 계산해 보세요',
+    elec: '겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간, 10초 만에 계산해 보세요'
+  };
+  function flashBtn(btn, msg){
+    try {
+      if (btn.getAttribute('data-orig') == null) btn.setAttribute('data-orig', btn.textContent);
+      btn.textContent = msg;
+      btn.classList.add('done');
+      if (btn._ft) clearTimeout(btn._ft);
+      btn._ft = setTimeout(function(){
+        btn.textContent = btn.getAttribute('data-orig');
+        btn.classList.remove('done');
+      }, 1800);
+    } catch (e) {}
+  }
   function shareResult(title, text, url, evKey){
     try { trackPing(evKey || 'calc_share'); } catch (e) {}
-    var copied = function(){ copyText(url).then(function(ok){ showToast(ok ? '링크가 복사됐어요! 붙여넣어 친구에게 보내 보세요' : '주소창의 링크를 복사해 보내 주세요'); }); };
+    var copied = function(){
+      copyText(url).then(function(ok){
+        showToast(ok ? '링크가 복사됐어요! 붙여넣어 친구에게 보내 보세요' : '주소창의 링크를 복사해 보내 주세요');
+      });
+    };
     try {
       if (navigator.share) {
         navigator.share({ title: title, text: text, url: url }).catch(function(err){
@@ -910,14 +968,22 @@
   }
   document.addEventListener('click', function(e){
     try {
+      var c = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (c) {
+        var ck = c.getAttribute('data-copy');
+        var txt = RESULT_SUMMARY[ck] || '';
+        if (!txt) return;
+        trackPing('calc_copy_summary');
+        copyText(txt).then(function(ok){
+          if (ok) { flashBtn(c, '복사됨! ✓'); showToast('결과 요약이 복사됐어요! 카톡·문자에 붙여넣어 보세요'); }
+          else showToast('복사가 안 됐어요. 결과를 길게 눌러 복사해 주세요');
+        });
+        return;
+      }
       var b = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
       if (!b) return;
-      var base = location.href.split('#')[0];
-      if (b.getAttribute('data-share') === 'elec') {
-        shareResult('세이빗 10초 계산기 — 겨울 전기세 누진제', '겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간, 10초 만에 계산해 보세요', base + '#elec', 'calc_share');
-      } else {
-        shareResult('세이빗 10초 계산기 — 2026 연말정산 환급', '2026 연말정산 예상 환급액과 놓친 추가 공제, 10초 만에 계산해 보세요', base + '#tax', 'calc_share');
-      }
+      var kind = b.getAttribute('data-share') === 'elec' ? 'elec' : 'tax';
+      shareResult(RESULT_TITLE[kind], RESULT_SHARE_TEXT[kind], SAVIT_URL + '#' + kind, 'calc_share');
     } catch (err) {}
   });
 
@@ -1211,6 +1277,12 @@
     var sig = taxSignal(r);
     var html = '';
 
+    /* 결과 요약 텍스트 (복사·공유용) */
+    RESULT_SUMMARY.tax = '[세이빗 10초 계산기] 2026 연말정산\n'
+      + '총급여 ' + fmt(Math.round(v.gross / 10000)) + '만 원 → ' + (good ? '예상 환급 +' : '예상 추가납부 −') + won(Math.abs(refund)) + '\n'
+      + '공제 점수 ' + sig.score + '점' + (r.extraTotal > 0 ? ' · 놓친 공제 최대 +' + won(r.extraTotal) : ' · 추가 공제까지 알차게 챙김') + '\n'
+      + '▶ 내 환급액도 10초 만에 계산하기: ' + SAVIT_URL + '#tax';
+
     /* 세이빗 10초 처방전 */
     html += '<div class="rx' + (sig.cls === 'mid' ? ' mid' : (sig.cls === 'bad' ? ' bad' : '')) + '">';
     html += '<div class="rx-head"><span class="rx-title"><span class="rx-mark">S</span> 세이빗 10초 처방전</span><span class="signal ' + sig.cls + '">' + sig.txt + '</span></div>';
@@ -1225,6 +1297,11 @@
     html += '<div class="h-sub">미리 뗀 세금 ' + won(r.withheldUsed) + ' − 예상 결정세액 ' + won(r.C67) + ' (지방세 포함)</div>';
     html += '<span class="h-chip">공제로 아낀 세금(총 절세 효과) ' + won(r.C74) + '</span>';
     html += '</div>';
+
+    /* 결과 요약 복사 · 링크 공유 */
+    html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
+      + '<button type="button" class="share-act primary" data-copy="tax">📋 결과 요약 복사하기</button>'
+      + '<button type="button" class="share-act" data-share="tax">🔗 링크 공유하기</button></div>';
 
     if (r.estimated) {
       html += '<div class="warn"><strong>미리 뗀 세금을 총급여 기준으로 추정했어요 (' + won(r.withheldUsed) + ')</strong>급여명세서·원천징수영수증의 실제 기납부세액(소득세+지방소득세)을 넣으면 환급액이 더 정확해져요.</div>';
@@ -1260,7 +1337,6 @@
     html += '</tbody></table></div>';
     html += '<p class="hint">내 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 — 소득공제 100만 원은 세율만큼(약 ' + fmt(Math.round(r.C71 * 1000000 / 10000)) + '만 원), 세액공제 100만 원은 그대로 세금이 줄어요. 카드 소득공제 기본한도 ' + fmt(r.C34) + '원 중 ' + fmt(r.C38) + '원을 채웠어요.</p>';
     html += '</details>';
-    html += '<button type="button" class="share-btn" data-share="tax">🔗 결과 공유하기</button>';
 
     box.innerHTML = html;
 
@@ -1310,7 +1386,7 @@
     cta += '<a class="link-card compact" href="https://savit.tistory.com/14" target="_blank" rel="noopener"><span class="lc-ico">🚇</span><span><b>지하철 1,550원이 775원으로 — 12월 31일 끝나는 출퇴근 시차 환급</b><span>2026 모두의 카드 · 15회 못 채우면 환급 0원</span></span><span class="lc-arrow">›</span></a>';
     cta += '<a class="link-card compact" href="https://savit.tistory.com/15" target="_blank" rel="noopener"><span class="lc-ico">👨‍👩‍👧</span><span><b>부모님 인적공제, 월 44만 원이면 0원 — 1만 원 차이로 250만 원 날린다</b><span>2026 연말정산 인적공제 · 부양가족 기준</span></span><span class="lc-arrow">›</span></a>';
     cta += '</div>';
-    cta += '<a class="link-card" href="subsidy/" data-ev="calc_click_subsidy"><span class="lc-ico">🎯</span><span><b>내 정부지원금·월세환급 10초 찾기 → 2호기</b><span>나이대·직업·주거·소득 4개만 누르면 432개 조합 자동 매칭</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<a class="cross-banner" href="subsidy/" data-ev="calc_click_subsidy"><span class="cb-ico">🎁</span><span class="cb-txt"><b>내 지원금도 10초 만에 찾기 → 2호기</b><span class="cb-sub">나이대·직업·주거·소득 4개만 누르면 2026 정부지원금·월세환급을 자동 매칭</span></span><span class="lc-arrow">›</span></a>';
     cta += '<div class="pkg-card pkg-live"><span class="pkg-tag">📦 크몽에서 판매 중 · 10,000원</span><b>2026 연말정산 환급 체크리스트 + 엑셀 자동계산기</b><p>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트예요. 12월 31일 마감 전에 빠진 공제 없는지 10분이면 점검 끝나요.</p><a class="btn btn-kmong" style="margin-top:10px" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">크몽에서 보기 · 10,000원<small>결제 후 바로 다운로드 · PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트</small></a></div>';
     cta += '<a class="btn btn-outline" style="margin-top:10px" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 링크 허브 — 인기 글·추천템 모아보기</a>';
 
@@ -1593,6 +1669,14 @@
     var pct = Math.round(afterKwh / 400 * 100);
     var html = '';
 
+    /* 결과 요약 텍스트 (복사·공유용) */
+    var matName = E.mat === 'water300' ? '온수매트' : (E.mat === 'carbon250' ? '탄소매트' : '매트');
+    RESULT_SUMMARY.elec = '[세이빗 10초 계산기] 겨울 전기세 누진제\n'
+      + '평소 ' + numStr(beforeKwh) + 'kWh + ' + matName + ' ' + numStr(inp.w) + 'W 하루 ' + numStr(inp.hours) + '시간 → 한 달 추가 전기세 +' + won(extra) + '\n'
+      + '평소 ' + won(B.total) + ' → 사용 후 ' + won(A.total) + ' · 총 ' + numStr(afterKwh) + 'kWh'
+      + (afterKwh <= 400 ? ' (400kWh까지 ' + numStr(400 - afterKwh) + 'kWh 여유)' : ' (400kWh 초과)') + '\n'
+      + '▶ 내 전기세도 10초 만에 계산하기: ' + SAVIT_URL + '#elec';
+
     /* 세이빗 10초 처방전 */
     html += '<div class="rx' + (st.level === 'mid' ? ' mid' : (st.level === 'bad' ? ' bad' : '')) + '">';
     html += '<div class="rx-head"><span class="rx-title"><span class="rx-mark">S</span> 세이빗 10초 처방전</span><span class="signal ' + st.level + '">' + st.txt + '</span></div>';
@@ -1606,6 +1690,11 @@
     html += '<div class="h-sub">평소 ' + won(B.total) + ' → 매트 사용 후 ' + won(A.total) + '</div>';
     html += '<span class="h-chip">추가 사용량 ' + numStr(addKwh) + 'kWh · 총 ' + numStr(afterKwh) + 'kWh</span>';
     html += '</div>';
+
+    /* 결과 요약 복사 · 링크 공유 */
+    html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
+      + '<button type="button" class="share-act primary" data-copy="elec">📋 결과 요약 복사하기</button>'
+      + '<button type="button" class="share-act" data-share="elec">🔗 링크 공유하기</button></div>';
 
     html += '<div class="mini-stats">';
     html += '<div class="mini"><span>하루당 추가 요금</span><b>' + won(Math.round(extra / inp.days)) + '</b></div>';
@@ -1649,7 +1738,6 @@
     html += '</tbody></table></div>';
     html += '<p class="hint">2026년 4분기 한전 주택용 전력(저압) 요금표 — 200kWh 이하 기본 910원·120.0원/kWh, 201~400kWh 1,600원·214.6원/kWh, 400kWh 초과 7,300원·307.3원/kWh, 동계 1,000kWh 초과분 736.2원/kWh. 기본요금은 사용량이 속한 구간 것 하나만, 전력량요금은 구간별로 나눠 계산해요. 7~8월(하계)은 구간이 300·450kWh로 넓어져요. 부가세는 원 미만 반올림, 기금·합계는 10원 미만 절사.</p>';
     html += '</details>';
-    html += '<button type="button" class="share-btn" data-share="elec">🔗 결과 공유하기</button>';
 
     box.innerHTML = html;
 
