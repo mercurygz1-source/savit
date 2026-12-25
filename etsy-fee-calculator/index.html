@@ -301,11 +301,19 @@
   .res-cta{margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
   .res-cta-main{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#064E3B 0%,#065F46 55%,#047857 100%);border:1.5px solid #065F46;border-radius:14px;padding:12px 13px;box-shadow:0 6px 16px rgba(6,78,59,.22)}
   .res-cta-main:active{transform:scale(.99)}
-  .res-cta-main .rc-ico{font-size:20px;flex:0 0 auto}
+  .res-cta-main .rc-thumb{flex:0 0 auto;width:64px;height:64px;border-radius:11px;overflow:hidden;background:#fff;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .res-cta-main .rc-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:92% 50%}
   .res-cta-main .rc-txt{display:block;flex:1;min-width:0}
   .res-cta-main b{display:block;font-size:13px;font-weight:900;line-height:1.35;color:#fff}
-  .res-cta-main small{display:block;font-size:11px;font-weight:700;color:#A7F3D0;margin-top:2px;line-height:1.4}
+  .res-cta-main small{display:block;font-size:11px;font-weight:700;color:#A7F3D0;margin-top:2px;line-height:1.45}
+  .res-cta-main small s{opacity:.62;font-weight:700}
+  .res-cta-main .rc-off{display:inline-block;font-style:normal;font-weight:900;font-size:10px;letter-spacing:.01em;background:#FFDE64;color:#064E3B;border-radius:999px;padding:1px 6px;margin-right:2px}
   .res-cta-main .rc-arrow{margin-left:auto;color:#6EE7B7;font-weight:900;font-size:16px;flex:0 0 auto}
+  .res-cta-main.alt{background:#F0FDF4;border:1.5px solid #A7F3D0;box-shadow:none}
+  .res-cta-main.alt b{color:#064E3B}
+  .res-cta-main.alt small{color:#047857}
+  .res-cta-main.alt .rc-arrow{color:#059669}
+  .res-cta-main.alt .rc-thumb{border-color:#BFE3D1;box-shadow:none}
   .res-cta-links{display:flex;flex-wrap:wrap;gap:6px}
   .res-cta-links a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:11px;font-weight:800;color:#065F46;background:#ECFDF5;border:1px solid #BFE3D1;border-radius:999px;padding:7px 10px;line-height:1.25}
   @media (max-width:400px){
@@ -503,9 +511,14 @@
         </div>
 
         <div class="res-cta" aria-label="Savit Etsy seller templates">
-          <a class="res-cta-main" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
-            <span class="rc-ico" aria-hidden="true">📦</span>
-            <span class="rc-txt"><b>Track every order — 2-in-1 bundle, $8.99</b><small>Etsy Bookkeeping Google Sheets + 8-page budget planner · save $2.49</small></span>
+          <a class="res-cta-main" data-ev="savit_etsy_calc_res_sheet" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
+            <span class="rc-thumb"><img src="../assets/products/etsy-bookkeeping.webp" width="128" height="128" loading="lazy" decoding="async" alt="7-tab Etsy Seller Bookkeeping Google Sheets dashboard"></span>
+            <span class="rc-txt"><b id="rc-head">This $30.00 order: you keep $16.70 → log it in the 7-tab Google Sheet</b><small>Then a full year of orders and a Tax Recap fill in by themselves · <em class="rc-off">50% OFF $6.49</em> <s>$12.99</s></small></span>
+            <span class="rc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="res-cta-main alt" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
+            <span class="rc-thumb"><img src="../assets/products/bundle-2in1.webp" width="128" height="128" loading="lazy" decoding="async" alt="2-in-1 bundle — 7-tab bookkeeping sheet and 8-page Monthly Budget Planner PDF"></span>
+            <span class="rc-txt"><b>Add the 8-page printable budget planner — $8.99 bundle</b><small>Sheet + PDF, one price · <em class="rc-off">SAVE $2.49</em> vs $11.48</small></span>
             <span class="rc-arrow" aria-hidden="true">→</span>
           </a>
           <div class="res-cta-links">
@@ -559,9 +572,9 @@
 
   <!-- ============ CONVERSION FUNNEL ============ -->
   <section class="funnel" aria-labelledby="funnel-title">
-    <span class="funnel-badge">One order → your whole shop</span>
-    <h2 id="funnel-title">Still guessing what Etsy actually kept on every order?</h2>
-    <p>This calculator does one order at a time. For your whole shop, the <b>Etsy Seller Bookkeeping</b> Google Sheets template runs the same 5-fee math on every order for you — type one row, about 15 seconds. 7 tabs, 0 locked cells, Tax Recap. Launch price $6.49 (50% off), or take it with the 8-page printable budget planner for $8.99.</p>
+    <span class="funnel-badge">One order → your whole year</span>
+    <h2 id="funnel-title">You just did the math for one order. The sheet does the next 300.</h2>
+    <p>The number above is one order. The <b>Etsy Seller Bookkeeping</b> Google Sheets template runs the same 5-fee math on every order you type — about 15 seconds a row — so a full year of orders, profit per listing and a <b>Tax Recap</b> for tax season build themselves. <b>50% OFF · $6.49</b> (reg. $12.99), or get it with the 8-page printable budget planner for <b>$8.99</b> (save $2.49).</p>
     <div class="offer-grid">
       <article class="offer">
         <a class="offer-media" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
@@ -570,11 +583,12 @@
         <div class="offer-body">
           <span class="offer-flag">50% OFF · $6.49 <s>$12.99</s></span>
           <h3>Etsy Seller Bookkeeping — Google Sheets</h3>
-          <p class="offer-hook">Still guessing what Etsy actually kept?</p>
-          <p class="offer-copy">Type one order row — all 5 Etsy fees land on their real base, and your true net profit, margin and Tax Recap show up by themselves.</p>
+          <p class="offer-hook">Etsy fees you don't log = tax you overpay.</p>
+          <p class="offer-copy">Type one row per order (about 15 sec) — all 5 Etsy fees land on their real base, and your net profit, margin and a tax-time Tax Recap appear by themselves. 7 tabs, 0 locked cells, 300 formula-ready rows.</p>
           <ul class="offer-feats">
             <li>7 tabs</li>
             <li>0 locked cells</li>
+            <li>Tax Recap</li>
             <li>3-min setup</li>
           </ul>
           <div class="offer-btns">
@@ -598,7 +612,7 @@
           <span class="offer-flag">SAVE 22% · $8.99 <s>$11.48</s></span>
           <h3>2-in-1 Bundle — Bookkeeping + Budget Planner</h3>
           <p class="offer-hook">Opened a budget sheet, closed it 10 sec later?</p>
-          <p class="offer-copy">Same. So here's the paper version you'll actually finish — 8 printable pages, pen in hand — plus the bookkeeping sheet for your shop. $8.99 instead of $11.48 — you save $2.49.</p>
+          <p class="offer-copy">Same. So here's the paper version you'll actually finish — 8 printable pages, pen in hand — plus the 7-tab bookkeeping sheet that logs a year of orders and tax. $8.99 for both instead of $11.48 — you save $2.49.</p>
           <ul class="offer-feats">
             <li>Google Sheets + PDF</li>
             <li>US Letter</li>
@@ -980,6 +994,17 @@
     // mobile live bar
     $('lb-amt').textContent = money(c.profit);
     $('lb-sub').textContent = pct(c.margin) + ' margin · Etsy keeps ' + pct(c.cut);
+
+    // result CTA echo — tie the offer to the order just calculated
+    syncResCta(c);
+  }
+
+  function syncResCta(c){
+    var h = document.getElementById('rc-head');
+    if (!h || !c) return;
+    h.textContent = c.profit < 0
+      ? 'This order loses ' + money(-c.profit) + ' → fix the price, then log every order'
+      : 'This ' + money(c.base) + ' order: you keep ' + money(c.profit) + ' → log it in the 7-tab Google Sheet';
   }
 
   var revPriceCache = null;
