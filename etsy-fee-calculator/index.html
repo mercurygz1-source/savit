@@ -432,6 +432,8 @@
   .res-cta-links.vc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
   .res-cta-links.vc-links a{background:rgba(255,255,255,.10);border:1px solid rgba(167,243,208,.32);color:#D1FAE5;padding:7px 8px;font-size:10.5px}
   .res-cta-links.vc-links a:active{background:rgba(255,255,255,.2)}
+  .funnel-more{margin-top:14px;position:relative}
+  .funnel .funnel-more-h{margin:0 0 6px;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
   .vc-note{position:relative;margin:8px 0 0;font-size:10.5px;color:#A7F3D0;line-height:1.5}
 </style>
 </head>
@@ -547,43 +549,26 @@
         </div>
         <div class="res-warn" id="res-warn" hidden></div>
 
-        <div class="share-row" aria-label="Share this result">
-          <button type="button" class="share-act primary" id="copy-btn">📋 Copy result summary</button>
-          <button type="button" class="share-act" id="share-btn">🔗 Share link</button>
-        </div>
-
         <div class="vcard" role="group" aria-label="SavitStudio Etsy Seller Bookkeeping Google Sheets template — real preview and value">
           <div class="vc-top">
             <span class="vc-tag">📊 REAL GOOGLE SHEETS · 7 TABS</span>
-            <span class="vc-price">$8.99</span>
           </div>
-          <h3 class="vc-title">Stop losing <b>$30–$100+/month</b> to hidden Etsy fees &amp; manual spreadsheets</h3>
-          <p class="vc-sub" id="rc-head">This $30.00 order: you keep $16.70 → log it in the 7-tab Google Sheet</p>
+          <h3 class="vc-title"><b>$8.99</b> 2-in-1 bundle → saves <b>$30–$100+/mo</b> in missed Etsy fees</h3>
           <a class="vc-shot" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
             <picture>
               <source srcset="../assets/savitstudio-bundle-preview.webp" type="image/webp">
               <img src="../assets/savitstudio-bundle-preview.png" width="1080" height="780" loading="lazy" decoding="async" alt="Real SavitStudio Google Sheets screens — Orders tab with all 5 Etsy fees and net profit per order, a live Dashboard with this month KPIs and 12-month trend, and the year-end Tax Recap with annual summary and 25% tax set-aside">
             </picture>
           </a>
-          <ul class="vc-list">
-            <li class="vc-item"><span class="vc-ico" aria-hidden="true">💸</span><span class="vc-txt"><b>Offsite Ads 12–15% auto-calculated</b><small>15% under $10k → 12% at $10k+ · ad orders only · $100 cap</small></span><span class="vc-amt">15% / 12%</span></li>
-            <li class="vc-item"><span class="vc-ico" aria-hidden="true">📈</span><span class="vc-txt"><b>True profit &amp; margin per order</b><small>All 5 Etsy fees on their real base · auto COGS · Healthy / Thin / Loss light</small></span><span class="vc-amt">5 fees</span></li>
-            <li class="vc-item"><span class="vc-ico" aria-hidden="true">🧾</span><span class="vc-txt"><b>Year-end Tax Recap, ready to file</b><small>Annual revenue, Etsy fees, COGS, taxable income + 25% tax set-aside</small></span><span class="vc-amt">25% set-aside</span></li>
-            <li class="vc-item"><span class="vc-ico" aria-hidden="true">🔓</span><span class="vc-txt"><b>0 locked cells · 100% editable</b><small>7 tabs · 300 formula-ready rows · no scripts · 3-min setup</small></span><span class="vc-amt">0 locked</span></li>
-          </ul>
           <a class="vc-cta" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
             <b>Get the 2-in-1 Bundle — $8.99 →</b>
             <small>7-tab Etsy Seller Bookkeeping Google Sheet + 8-page printable Budget Planner · save $2.49 (22% off)</small>
           </a>
-          <div class="res-cta-links vc-links">
-            <a data-ev="savit_etsy_calc_res_sheet" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">Bookkeeping sheet only — $6.49 (50% off)</a>
-            <a data-ev="savit_etsy_calc_res_etsy2" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">Buy on Etsy — 50% off</a>
-            <a data-ev="savit_etsy_calc_res_etsy1" href="https://www.etsy.com/listing/4646531102/2026-budget-planner-printable-minimalist" target="_blank" rel="noopener">Budget Planner on Etsy — 33% off</a>
-            <a data-ev="savit_etsy_calc_res_allin1" href="https://savitstudio.gumroad.com/l/complete-3-in-1-bundle" target="_blank" rel="noopener">All 3 tools — $11.99 bundle (save 27%)</a>
-            <a data-ev="savit_etsy_calc_res_etsy_shop" href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio shop on Etsy →</a>
-            <a data-ev="savit_etsy_calc_res_pricing" href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/">Price it from your costs →</a>
-          </div>
-          <p class="vc-note">※ Real SavitStudio template screens — sample data shown, nothing retyped. The $30–$100+/month figure is an example for a shop doing about $300–$1,000 a month in sales; actual Etsy fees depend on your orders and rates. Not tax advice.</p>
+        </div>
+
+        <div class="share-row" aria-label="Share this result">
+          <button type="button" class="share-act primary" id="copy-btn">📋 Copy result summary</button>
+          <button type="button" class="share-act" id="share-btn">🔗 Share link</button>
         </div>
 
         <div class="bar-box">
@@ -695,7 +680,18 @@
         <span class="allin1-btn">Get all 3 on Gumroad — $11.99 →</span>
       </span>
     </a>
-    <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · not affiliated with Etsy, Inc.</p>
+    <div class="funnel-more" role="group" aria-label="More SavitStudio options">
+      <p class="funnel-more-h">More SavitStudio options</p>
+      <div class="res-cta-links vc-links">
+        <a data-ev="savit_etsy_calc_res_sheet" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">Bookkeeping sheet only — $6.49 (50% off)</a>
+        <a data-ev="savit_etsy_calc_res_etsy2" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">Buy on Etsy — 50% off</a>
+        <a data-ev="savit_etsy_calc_res_etsy1" href="https://www.etsy.com/listing/4646531102/2026-budget-planner-printable-minimalist" target="_blank" rel="noopener">Budget Planner on Etsy — 33% off</a>
+        <a data-ev="savit_etsy_calc_res_allin1" href="https://savitstudio.gumroad.com/l/complete-3-in-1-bundle" target="_blank" rel="noopener">All 3 tools — $11.99 bundle (save 27%)</a>
+        <a data-ev="savit_etsy_calc_res_etsy_shop" href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio shop on Etsy →</a>
+        <a data-ev="savit_etsy_calc_res_pricing" href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/">Price it from your costs →</a>
+      </div>
+    </div>
+    <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · the $30–$100+/mo figure is an example for a shop selling about $300–$1,000 a month · previews show sample data · not affiliated with Etsy, Inc.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -1063,16 +1059,6 @@
     $('lb-amt').textContent = money(c.profit);
     $('lb-sub').textContent = pct(c.margin) + ' margin · Etsy keeps ' + pct(c.cut);
 
-    // result CTA echo — tie the offer to the order just calculated
-    syncResCta(c);
-  }
-
-  function syncResCta(c){
-    var h = document.getElementById('rc-head');
-    if (!h || !c) return;
-    h.textContent = c.profit < 0
-      ? 'This order loses ' + money(-c.profit) + ' → fix the price, then log every order'
-      : 'This ' + money(c.base) + ' order: you keep ' + money(c.profit) + ' → log it in the 7-tab Google Sheet';
   }
 
   var revPriceCache = null;

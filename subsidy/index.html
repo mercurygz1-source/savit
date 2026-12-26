@@ -304,6 +304,9 @@
   .vc-thumb{flex:0 0 42%;width:42%;border-radius:11px;overflow:hidden;border:1.5px solid rgba(167,243,208,.5);background:#064E3B;line-height:0;display:block}
   .vc-thumb:active{transform:scale(.99)}
   .vc-thumb img{display:block;width:100%;height:auto}
+  .vc-shot{position:relative;display:block;margin-top:10px;border-radius:13px;overflow:hidden;border:1.5px solid rgba(167,243,208,.5);background:#064E3B;line-height:0}
+  .vc-shot:active{transform:scale(.995)}
+  .vc-shot img{display:block;width:100%;height:auto}
   .vc-points{flex:1;min-width:0;display:grid;gap:5px}
   .vc-pt{display:flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:800;color:#D1FAE5;line-height:1.35;word-break:keep-all}
   .vc-pt b{color:#fff;font-weight:900}
@@ -421,7 +424,7 @@
       <a class="btn btn-outline" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 생활비 꿀팁 모음</a>
     </div>
 
-    <div class="disclaimer">2026년 기준 간이 매칭이며, 실제 수급 여부는 각 공식 신청처(정부24·복지로·홈택스) 심사 기준에 따릅니다.</div>
+    <div class="disclaimer">2026년 기준 간이 매칭이며, 실제 수급 여부는 각 공식 신청처(정부24·복지로·홈택스) 심사 기준에 따릅니다. 상품에 안내한 절세 금액은 총급여·지출·적용 조건에 따라 달라집니다.</div>
 
     <section class="card faq-card" aria-labelledby="faq-title">
       <h2 class="next-head" id="faq-title"><span class="nx-ico">💬</span> 자주 묻는 질문</h2>
@@ -892,7 +895,6 @@
     addGuide('🔍', 'https://savit.tistory.com/13', '안경값·학원비, 간소화에 안 떠도 15% 돌려받는 숨은 공제', '12월 31일 전에 챙겨야 하는 의료·교육비 공제', '안경값·학원비, 숨은 공제 15%', '12/31 전');
     if (hasBenefit('소상공인')) addGuide('🔥', 'https://savit.tistory.com/8', '외출할 때 보일러 껐다면 손해 — 1℃만 낮춰도 월 5,150원', '겨울 난방비 절약 6가지 · 2026 겨울', '보일러 1℃만 낮춰도 월 5,150원', '겨울 난방비');
     if (!guides.length) addGuide(gTax[0], gTax[1], gTax[2], gTax[3], gTax[4], gTax[5]);
-    var qGuide = guides[0];
 
     html += '<div class="result-head"><div><div class="result-title">🎁 나에게 맞는 혜택 <span class="cnt">' + list.length + '개</span></div>';
     html += '<div class="profile-line">' + [AGE_LABEL[S.age], JOB_LABEL[S.job], HOUSING_LABEL[S.housing], INCOME_LABEL[S.income], HH_LABEL[S.hh]].join(' · ') + '</div></div>';
@@ -905,38 +907,18 @@
     html += '<span class="h-chip">🟢 유력 ' + green.length + '개 (연 ' + amtStr(greenTotal) + ') · 🟡 조건 확인 ' + amber.length + '개</span>';
     html += '</div>';
 
+    /* 결과 바로 아래 3초 컷 상품 CTA — 핵심 숫자 1줄 + 실물 미리보기 1장 + 1클릭 버튼 */
+    html += '<div class="vcard" role="group" aria-label="내 지원금 외에 연말정산 환급액도 12월 31일 전에 챙기기">'
+      + '<div class="vc-top"><span class="vc-tag">🧾 연말정산 12월 31일 마감</span><span class="vc-price">10,000원</span></div>'
+      + '<div class="vc-title">1만 원 체크리스트로 <b>평균 +30~50만 원</b><br>연말정산 놓친 공제 챙기기</div>'
+      + '<a class="vc-shot" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><picture><source srcset="../assets/kmong1-preview.webp" type="image/webp"><img src="../assets/kmong1-preview.png" width="1080" height="700" loading="lazy" decoding="async" alt="크몽 1호기 연말정산 패키지 실제 미리보기 — PDF 체크리스트 10쪽과 엑셀 자동계산기 3시트"></picture></a>'
+      + '<a class="vc-cta" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
+      + '</div>';
+
     /* 결과 요약 복사 · 링크 공유 */
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
       + '<button type="button" class="share-act primary" data-copy="subsidy">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="subsidy">🔗 링크 공유하기</button></div>';
-
-    /* 결과 금액 바로 아래 연말정산 환급 가치 카드 — 크몽 1호기(#952374) · 1호기 무료 계산기 · 관련 핵심 글 */
-    html += '<div class="vcard" role="group" aria-label="내 지원금 외에 연말정산 환급액도 12월 31일 전에 챙기기">'
-      + '<div class="vc-top"><span class="vc-tag">🧾 연말정산 12월 31일 마감</span><span class="vc-price">10,000원</span></div>'
-      + '<div class="vc-title">내 지원금 외에 <b>연말정산 환급액</b>도<br>12월 31일 전 놓치지 마세요</div>'
-      + '<div class="vc-sub">월세·연금저축·안경값처럼 12월 31일에 문이 닫히는 공제만 모았어요.</div>'
-      + '<div class="vc-body">'
-      + '<a class="vc-thumb" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><picture><source srcset="../assets/kmong1-preview.webp" type="image/webp"><img src="../assets/kmong1-preview.png" width="1080" height="700" loading="lazy" decoding="async" alt="크몽 1호기 연말정산 패키지 실제 미리보기 — PDF 체크리스트 10쪽과 엑셀 자동계산기 3시트"></picture></a>'
-      + '<div class="vc-points">'
-      + '<div class="vc-pt"><span>월세 연 1,000만</span><i>최대 170만</i></div>'
-      + '<div class="vc-pt"><span>연금저축 300만</span><i>+49.5만</i></div>'
-      + '<div class="vc-pt"><span>안경·렌즈 50만</span><i>+8.25만</i></div>'
-      + '</div></div>'
-      + '<a class="vc-cta" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
-      + '<a class="vc-free" href="../" data-ev="sub_click_calc">🧮 내 환급액 무료로 10초 계산 → 1호기</a>'
-      + '<p class="vc-note">※ 12월 31일 전 결제·입금분까지 2026년 몫 · 금액은 총급여·지출에 따라 달라져요</p>'
-      + '</div>'
-      + '<a class="qc-guide" style="margin-top:8px" href="' + qGuide.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><b>' + qGuide.ico + ' ' + qGuide.short + '</b><span class="qc-tag">' + qGuide.tag + '</span><span class="qc-arrow">›</span></a>';
-
-    /* 세이빗 10초 처방전 */
-    var todos = list.slice().sort(function(a, b){ return (a.prio || 9) - (b.prio || 9); })
-                    .filter(function(x){ return !!x.todo; }).slice(0, 3);
-    html += '<div class="rx">';
-    html += '<div class="rx-head"><span class="rx-title"><span class="rx-mark">S</span> 세이빗 10초 처방전</span><span class="signal">🎯 혜택 ' + list.length + '개 발견</span></div>';
-    html += '<div class="rx-sub">지금 바로 챙길 순서대로 골라 봤어요.</div>';
-    html += '<ol class="rx-list">';
-    todos.forEach(function(t){ html += '<li>' + t.todo + '</li>'; });
-    html += '</ol></div>';
 
     html += '<div class="list-title">내게 맞는 혜택 <b>' + list.length + '개</b> <small>🟢 유력 먼저</small></div>';
     list.forEach(function(b){
@@ -963,7 +945,6 @@
     html += '<div class="next-step"><span class="ns-num">1</span><span>연말정산 환급액까지 이어서 챙기기</span></div>';
     html += '<a class="cross-banner" href="../" data-ev="sub_click_calc"><span class="cb-ico">💸</span><span class="cb-txt"><b>연말정산 환급액도 계산해 보기 → 1호기</b><span class="cb-sub">연봉·카드값만 넣으면 예상 환급액과 놓친 공제를 10초 만에 계산</span></span><span class="lc-arrow">›</span></a>';
     html += '<a class="guide-card" href="https://savit.tistory.com/15" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">👨‍👩‍👧</span><span><b>부모님 인적공제, 월 44만 원이면 0원 — 1만 원 차이로 250만 원 날린다</b><span>2026 연말정산 인적공제 · 부양가족 기준</span></span><span class="lc-arrow">›</span></a>';
-    html += '<div class="pkg-card"><span class="pkg-tag">📦 크몽에서 판매 중 · 10,000원</span><b>2026 연말정산 환급 체크리스트 + 엑셀 자동계산기</b><p>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트예요. 받은 지원금이 있어도 연말정산에서 빠진 공제 없는지 10분이면 점검 끝나요.</p><a class="btn btn-kmong" data-ev="sub_click_kmong" style="margin-top:9px" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">크몽에서 보기 · 10,000원<small>결제 후 바로 다운로드 · PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트</small></a></div>';
     html += '<div class="next-step"><span class="ns-num">2</span><span>매칭 항목별 상세 가이드</span></div>';
     guides.forEach(function(g){
       html += '<a class="guide-card" href="' + g.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">' + g.ico + '</span><span><b>' + g.title + '</b><span>' + g.sub + '</span></span><span class="lc-arrow">›</span></a>';
