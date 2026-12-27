@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 연말정산 환급 계산기 · 겨울 전기세 누진제 계산기 — 세이빗 10초 계산기</title>
-<meta name="description" content="2026 연말정산 예상 환급액과 놓치고 있는 추가 공제, 겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간 돌파 여부를 연봉·카드값만 넣으면 10초 만에 계산해 드려요. 회원가입 없이 무료, 세이빗(Savit) 10초 계산기.">
+<meta name="description" content="2026 연말정산 예상 환급액과 놓치고 있는 추가 공제, 겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간 돌파 여부를 연봉·카드값만 넣으면 10초 만에 계산해 드려요. 2027년 1월 국민연금 10%·대중교통 40% 소득공제 폐지·에너지캐시백 기준까지 한눈에. 회원가입 없이 무료, 세이빗(Savit) 10초 계산기.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#059669">
 <link rel="canonical" href="https://mercurygz1-source.github.io/savit/">
@@ -52,6 +52,11 @@
           "@type": "Question",
           "name": "온수매트·탄소매트 전기세는 한 달에 얼마나 더 나오나요?",
           "acceptedAnswer": {"@type": "Answer", "text": "300W 온수매트를 하루 8시간, 한 달 30일 쓰면 72kWh가 더해져요. 평소 300kWh를 쓰는 가구는 372kWh가 되면서 400kWh 문턱은 넘지 않아요. 다만 400kWh에 가까운 가구는 문턱을 넘는 순간 기본요금이 1,600원에서 7,300원으로 뛰어요. 계산기에 사용량을 넣으면 한 달 추가 요금과 누진 구간 경고를 바로 보여줘요."}
+        },
+        {
+          "@type": "Question",
+          "name": "2027년부터 연말정산은 어떻게 달라지나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%에서 10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%에서 0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요."}
         },
         {
           "@type": "Question",
@@ -476,6 +481,55 @@
   details.calc-details > summary{min-height:44px;display:flex;align-items:center}
   .shop-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
   .hours-row input[type=range]{height:44px}
+  /* ---------- 2026-12-28 결과에 맞는 1개 CTA · 2027 변경 안내 ---------- */
+  .f-note{display:block;margin-top:3px;font-size:10.5px;color:#7A857E;line-height:1.4}
+  .match{position:relative;margin-top:10px;border-radius:18px;padding:12px 13px 12px;background:linear-gradient(180deg,#064E3B 0%,#065F46 55%,#047857 100%);color:#fff;box-shadow:0 8px 22px rgba(6,78,59,.22);overflow:hidden}
+  .match::after{content:"";position:absolute;right:-36px;top:-44px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(110,231,183,.28),rgba(110,231,183,0) 70%);pointer-events:none}
+  .m-top{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .m-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#A7F3D0;background:rgba(167,243,208,.16);border:1px solid rgba(167,243,208,.45);border-radius:999px;padding:3px 8px;line-height:1.25;word-break:keep-all}
+  .m-price{margin-left:auto;font-size:11.5px;font-weight:900;color:#FDE047;white-space:nowrap}
+  .m-hook{position:relative;margin:8px 0 0;font-size:16.5px;font-weight:900;letter-spacing:-.35px;line-height:1.32;word-break:keep-all}
+  .m-hook b{color:#FDE047}
+  .m-cta{position:relative;display:block;margin-top:9px;background:#FDE047;color:#064E3B;text-decoration:none;border-radius:12px;padding:11px 12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.16);min-height:44px}
+  .m-cta:active{transform:scale(.99)}
+  .m-cta b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
+  .m-cta small{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin-top:2px;line-height:1.4;word-break:keep-all}
+  /* 전기세 탭 결과 아래 — 실제 절감에 맞는 쿠팡 추천 1개 */
+  .shop-match{position:relative;margin-top:10px;border-radius:16px;border:1.5px solid #A7F3D0;background:linear-gradient(180deg,#F0FBF6,#fff);padding:12px 13px}
+  .sm-top{display:flex;align-items:center;gap:6px}
+  .sm-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:999px;padding:3px 8px;line-height:1.25;white-space:nowrap}
+  .sm-price{margin-left:auto;font-size:13px;font-weight:900;color:#064E3B;white-space:nowrap}
+  .sm-hook{margin:7px 0 0;font-size:14px;font-weight:900;color:#064E3B;letter-spacing:-.25px;line-height:1.35;word-break:keep-all}
+  .sm-hook b{color:#047857}
+  .sm-desc{margin:3px 0 0;font-size:11.5px;color:#4A5852;line-height:1.5;word-break:keep-all}
+  .sm-desc b{color:#25332C}
+  .sm-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:9px;text-align:center;text-decoration:none;background:#059669;color:#fff;border-radius:11px;padding:11px 12px;font-size:13.5px;font-weight:900;line-height:1.3}
+  .sm-btn:active{transform:scale(.99)}
+  .sm-note{margin:8px 0 0;font-size:10.5px;color:#7A857E;line-height:1.45}
+  /* 2027년 1월부터 달라지는 것 */
+  .y27{margin-top:12px}
+  .y27-row{display:flex;gap:9px;padding:11px 0;border-top:1px dashed var(--line)}
+  .y27-row:first-of-type{border-top:0;padding-top:2px}
+  .y27-ico{flex:0 0 auto;font-size:18px;line-height:1.3}
+  .y27-body{flex:1;min-width:0}
+  .y27-h{font-size:13.5px;font-weight:900;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+  .y27-p{margin:3px 0 0;font-size:12px;color:#4A5852;line-height:1.55;word-break:keep-all}
+  .y27-p b{color:#065F46}
+  .y27-tag{display:inline-block;font-size:10px;font-weight:900;color:#B45309;background:#FEF3C7;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+  .y27-note{margin:6px 0 0;font-size:11px;color:#7A857E;line-height:1.5}
+  .y27-line{margin-top:10px;border-radius:12px;background:#EEF6FF;border:1px solid #BFDBFE;padding:10px 12px;font-size:12px;color:#1E3A5F;line-height:1.55;word-break:keep-all}
+  .y27-line b{display:block;font-size:12.5px;font-weight:900;color:#1D4ED8;margin-bottom:2px}
+  /* 에너지캐시백 미니 계산 */
+  .cb-lead{margin:4px 0 0;font-size:12.5px;color:#4A5852;line-height:1.55;word-break:keep-all}
+  .cb-lead b{color:#065F46}
+  .cb-out{margin-top:9px;border-radius:12px;background:var(--emerald-50);border:1px solid #BFE3D1;padding:11px 12px;font-size:12.5px;font-weight:800;color:#065F46;line-height:1.55;word-break:keep-all}
+  .cb-out b{font-size:17px;font-weight:900;color:#047857;letter-spacing:-.3px}
+  .cb-out small{display:block;font-size:11px;font-weight:700;color:#57756A;margin-top:2px}
+  .cb-out.zero{background:#F7F4EA;border-color:#E9E2D2;color:#6B7770}
+  @media (max-width:350px){
+    .m-hook{font-size:15px}
+    .sm-hook{font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -614,6 +668,7 @@
           <div class="mini-field">
             <label for="transit">대중교통 사용액</label>
             <div class="inp-wrap sm"><input id="transit" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">만원</span></div>
+            <small class="f-note">2026년 사용분까지 40% · 2027년 1월 1일 사용분부터는 신용 15%·체크 30%</small>
           </div>
           <div class="mini-field">
             <label for="culture">문화 · 체육 시설이용료</label>
@@ -655,7 +710,7 @@
             </div>
           </div>
         </div>
-        <p class="more-hints">· 자녀 수는 카드 기본한도(1명 350만 / 2명 이상 400만)와 인적공제(1명당 150만 원)에 반영돼요.<br>· 9세 이상 자녀 1명 25만 / 2명 55만 / 3명 이상 95만 원 세액공제 · 문화·체육은 총급여 7천만 원 이하만 · 고향사랑기부금은 10만 원까지 100% 세액공제 · 12월 남은 카드 예정액은 체크카드 전환 절약액 계산에 쓰여요.</p>
+        <p class="more-hints">· 자녀 수는 카드 기본한도(1명 350만 / 2명 이상 400만)와 인적공제(1명당 150만 원)에 반영돼요.<br>· 9세 이상 자녀 1명 25만 / 2명 55만 / 3명 이상 95만 원 세액공제 · 문화·체육은 총급여 7천만 원 이하만 · 고향사랑기부금은 10만 원까지 100% 세액공제 · 12월 남은 카드 예정액은 체크카드 전환 절약액 계산에 쓰여요.<br>· 대중교통 40% 소득공제는 2026년 12월 31일까지 사용분 기준이에요(2027년 1월 1일 사용분부터 신용 15%·체크 30%).</p>
       </details>
     </div>
 
@@ -673,9 +728,9 @@
   <section id="panel-elec" role="tabpanel" aria-labelledby="tab-elec" hidden>
 
     <div class="hook" role="note" aria-label="세이빗 한마디">
-      <span class="hook-kicker">2026 겨울 전기세 누진제 계산기</span>
+      <span class="hook-kicker">2027년 1분기 요금 동결 · 겨울 전기세 누진제 계산기</span>
       <h2 class="hook-h">매트 켜면 전기세<br><b>얼마나 더 나오나요?</b></h2>
-      <p class="hook-sub">사용량만 고르면 200·400kWh 문턱과 한 달 추가 요금이 바로 나와요</p>
+      <p class="hook-sub">사용량만 고르면 200·400kWh 문턱과 한 달 추가 요금이 바로 나와요 · 1분기도 동결</p>
     </div>
 
     <div class="card">
@@ -698,7 +753,7 @@
       </div>
       <div id="usage-won-wrap" hidden>
         <div class="inp-wrap"><input id="usage-won" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 57760" aria-label="평소 월 전기요금 (원)"><span class="unit">원</span></div>
-        <p class="conv">≈ <b id="usage-won-kwh">—</b> kWh (2026년 4분기 저압 요금 기준 환산)</p>
+        <p class="conv">≈ <b id="usage-won-kwh">—</b> kWh (2027년 1분기 저압 요금 기준 환산 · 4분기와 동일)</p>
       </div>
     </div>
 
@@ -804,17 +859,77 @@
       <p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
 
+
+    <div class="card" id="cashback-card">
+      <div class="q-head">
+        <span class="step">₩</span>
+        <h2 class="q-title">주택용 에너지캐시백 <small>2027년 1월 검침분부터</small></h2>
+      </div>
+      <p class="cb-lead">직전 2개년 같은 달 평균보다 <b>3% 이상</b> 덜 쓰면 절감량 × 구간 단가(최대 <b>100원/kWh</b>)를 다음 달 전기요금에서 깎아 줘요. 2026년 7~12월의 한시 확대(1% 문턱·최대 120원)는 12월 검침분으로 끝났어요.</p>
+      <div class="two-col" style="margin-top:8px">
+        <div class="mini-field">
+          <label for="cb-base">직전 2개년 같은 달 평균</label>
+          <div class="inp-wrap sm"><input id="cb-base" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 400"><span class="unit">kWh</span></div>
+        </div>
+        <div class="mini-field">
+          <label for="cb-now">이번 달 사용량</label>
+          <div class="inp-wrap sm"><input id="cb-now" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 360"><span class="unit">kWh</span></div>
+        </div>
+      </div>
+      <div class="cb-out" id="cb-out" aria-live="polite">두 숫자를 넣으면 2027년 1월 기준 캐시백을 바로 계산해 드려요.</div>
+      <details class="calc-details"><summary>구간 단가표 보기 (2027년 1월~)</summary><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>절감률</th><th>단가</th><th>예: 평균 400kWh</th></tr></thead>
+        <tbody>
+          <tr><td>3% 미만</td><td>0원</td><td>—</td></tr>
+          <tr><td>3% ~ 5% 미만</td><td>30원/kWh</td><td>388kWh(12kWh 절감) → 360원</td></tr>
+          <tr><td>5% ~ 10% 미만</td><td>60원/kWh</td><td>370kWh(30kWh) → 1,800원</td></tr>
+          <tr><td>10% ~ 20% 미만</td><td>80원/kWh</td><td>360kWh(40kWh) → 3,200원</td></tr>
+          <tr><td>20% ~ 30% 이하</td><td>100원/kWh</td><td>320kWh(80kWh) → 8,000원</td></tr>
+          <tr><td>30% 초과분</td><td>인정 안 됨</td><td>280kWh(120kWh) → 12,000원이 한도</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">· 절감량에 걸린 구간의 단가를 한 번에 곱해요(누진 아님) · 절감률 30% 초과분은 인정되지 않아요 · 캐시백은 현금이 아니라 다음 달 전기요금에서 차감 · 한 달은 검침일 기준(고지서 '사용기간') · 한전ON·고객센터 123에서 무료 가입, 이미 가입했으면 자동 적용 · 신규 세대·비주거용·세대별 사용량이 한전에 안 넘어가는 아파트 단지는 제외.</p>
+      </details>
+    </div>
+
     <div class="disclaimer">
-      <b>⚠️ 표시 소비전력(최대 출력) 기준 상한값이에요.</b> 온도조절기가 설정 온도에 닿으면 히터가 쉬어 실제 사용량은 이보다 적어요. 2026년 4분기 한전 주택용 전력(저압) 요금표(200·400kWh 누진, 동계 1,000kWh 초과 슈퍼유저 736.2원/kWh)와 기후환경요금 9.0원·연료비조정요금 5.0원/kWh, 부가세 10%, 전력산업기반기금 2.7%를 반영했어요. 아파트 고압 계약·복지할인·TV수신료·검침일은 반영하지 않아 실제 고지서와 다를 수 있어요.
+      <b>⚠️ 표시 소비전력(최대 출력) 기준 상한값이에요.</b> 온도조절기가 설정 온도에 닿으면 히터가 쉬어 실제 사용량은 이보다 적어요. 2027년 1분기 한전 주택용 전력(저압) 요금표(2026년 4분기와 동일·동결; 200·400kWh 누진, 동계 1,000kWh 초과 슈퍼유저 736.2원/kWh)와 기후환경요금 9.0원·연료비조정요금 5.0원/kWh, 부가세 10%, 전력산업기반기금 2.7%를 반영했어요. 아파트 고압 계약·복지할인·TV수신료·검침일은 반영하지 않아 실제 고지서와 다를 수 있어요.
     </div>
   </section>
   </main>
+
+  <section class="card y27" aria-labelledby="y27-title">
+    <h2 class="next-head" id="y27-title"><span class="nx-ico">🗓️</span> 2027년 1월부터 달라지는 것</h2>
+    <div class="y27-row">
+      <span class="y27-ico">💸</span>
+      <div class="y27-body">
+        <div class="y27-h">국민연금 9.5% → 10%, 장기요양 0.9448% → 0.9994%<span class="y27-tag">1월 급여부터</span></div>
+        <p class="y27-p">직장인 본인 몫은 국민연금 <b>4.75% → 5.0%</b>. 월 급여 300만 원이면 국민연금 +7,500원·장기요양 +820원으로 <b>월 8,320원, 연 99,840원</b> 더 빠져요(월 보수 100만 원당 약 +2,773원). 건강보험료 7.19%는 동결, 고용보험 1.8% → 2.0%는 아직 공포 전이라 이 계산에는 넣지 않았어요.</p>
+      </div>
+    </div>
+    <div class="y27-row">
+      <span class="y27-ico">🚇</span>
+      <div class="y27-body">
+        <div class="y27-h">대중교통 40% 소득공제 폐지<span class="y27-tag">1월 1일 사용분부터</span></div>
+        <p class="y27-p">2026년 12월 31일까지 탄 교통비는 그대로 40% (2027년 1~2월 연말정산에 반영). 2027년 1월 1일 사용분부터는 신용 15%·체크 30%만 붙어요. 월 10만 원(연 120만 원)이면 2026년 48만 원 → 2027년 신용 18만 원·체크 36만 원. 1월 1일부터 체크카드형 교통카드로 바꾸면 세금 차이 연 2만 9,700원.</p>
+      </div>
+    </div>
+    <div class="y27-row">
+      <span class="y27-ico">⚡</span>
+      <div class="y27-body">
+        <div class="y27-h">2027년 1분기 전기요금 동결 · 에너지캐시백 기준 환원<span class="y27-tag">1월 검침분부터</span></div>
+        <p class="y27-p">1분기 전기요금은 2026년 4분기와 같아요(연료비조정 +5원 유지) — 이 계산기의 요금표를 그대로 쓰면 돼요. 주택용 에너지캐시백은 1월 검침분부터 <b>3% 이상 절감 시 kWh당 30~100원</b>(2026년 7~12월 한시 1%·최대 120원 종료). 자세한 계산은 ⚡ 겨울 전기세 탭에서.</p>
+      </div>
+    </div>
+    <p class="y27-note">※ 2026년 12월 28일 기준 확정·공포된 내용만 담았어요. 월세 세액공제 한도 1,400만 원(2027년 지급분부터)은 2028년 초 연말정산부터 반영돼요.</p>
+  </section>
 
   <section class="card faq-card" aria-labelledby="faq-title">
     <h2 class="next-head" id="faq-title"><span class="nx-ico">💬</span> 자주 묻는 질문</h2>
     <details class="faq"><summary>2026 연말정산 환급금은 어떻게 계산하나요?</summary><p>미리 뗀 세금(기납부세액)에서 예상 결정세액을 빼면 예상 환급액이 나와요. 이 계산기는 연봉·카드값·챙긴 공제만 넣으면 근로소득공제부터 근로소득세액공제·세액공제까지 차례대로 계산해요. 실제 환급액은 회사 연말정산 결과와 의료비·교육비 같은 다른 공제에 따라 달라질 수 있어요.</p></details>
     <details class="faq"><summary>카드값은 얼마부터 소득공제되나요?</summary><p>총급여의 25%를 넘는 사용액부터 공제가 시작돼요. 연봉 4,800만 원이면 1,200만 원을 넘어야 하고, 초과분 중 신용카드는 15%, 체크카드·현금영수증은 30%가 소득공제돼요. 기본한도는 300만 원이고 자녀 수에 따라 350만 원(1명)·400만 원(2명 이상)까지 늘어나요.</p></details>
     <details class="faq"><summary>온수매트·탄소매트 전기세는 한 달에 얼마나 더 나오나요?</summary><p>300W 온수매트를 하루 8시간, 한 달 30일 쓰면 72kWh가 더해져요. 평소 300kWh를 쓰는 가구는 372kWh가 되면서 400kWh 문턱은 넘지 않아요. 다만 400kWh에 가까운 가구는 문턱을 넘는 순간 기본요금이 1,600원에서 7,300원으로 뛰어요. 계산기에 사용량을 넣으면 한 달 추가 요금과 누진 구간 경고를 바로 보여줘요.</p></details>
+    <details class="faq"><summary>2027년부터 연말정산은 어떻게 달라지나요?</summary><p>2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%→10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%→0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요.</p></details>
     <details class="faq"><summary>무료인가요? 입력한 정보는 저장되나요?</summary><p>무료이고 회원가입도 필요 없어요. 입력한 값은 서버로 전송·저장되지 않고 내 브라우저 안에서만 계산돼요.</p></details>
   </section>
 
@@ -1290,13 +1405,68 @@
     }
   }
 
-  /* 3초 컷 상품 카드 — 핵심 숫자 1줄 + 실물 미리보기 1장 + 1클릭 버튼 (크몽 1호기 #952374) */
-  function kmongVcard(titleHtml){
-    return '<div class="vcard" role="group" aria-label="1만 원으로 더 챙기는 연말정산 체크리스트">'
-      + '<div class="vc-top"><span class="vc-tag">📦 크몽 1호기 · 실제 패키지 미리보기</span><span class="vc-price">10,000원</span></div>'
-      + '<div class="vc-title">' + (titleHtml || '1만 원 체크리스트로 <b>평균 +30~50만 원</b><br>놓친 공제 챙기기') + '</div>'
-      + '<a class="vc-shot" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><picture><source srcset="assets/kmong1-preview.webp" type="image/webp"><img src="assets/kmong1-preview.png" width="1080" height="700" loading="lazy" decoding="async" alt="크몽 1호기 실제 패키지 미리보기 — PDF 체크리스트 10쪽의 놓치기 쉬운 공제 TOP 10과 엑셀 자동계산기 3시트의 예상 환급액 대시보드"></picture></a>'
-      + '<a class="vc-cta" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
+  /* 결과에 딱 맞는 상품 1개 — 1줄 훅 + 1클릭 버튼 (3초 컷)
+     · 놓친 공제가 있거나 환급이 부족·추가납부 → 크몽 1호기 #952374 (연말정산 패키지 10,000원)
+     · 환급을 알차게 챙겼으면 → 크몽 2호기 #969974 (엑셀 대시보드 맞춤 제작 · 결제 전 무료 견적) */
+  function matchedTaxCta(v, r){
+    var extra = r.extraTotal;
+    var refund = r.C69;
+    if (extra >= 50000 || refund < 0) {
+      var hook = extra >= 50000
+        ? '아직 안 챙긴 공제 <b>최대 +' + compactWon(extra) + '</b> —<br>1만 원 체크리스트로 12/31 전에 다 챙기기'
+        : '환급이 0원·추가납부 —<br>빠진 공제가 있는지 <b>1만 원 체크리스트</b>로 5분 확인';
+      return '<div class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 연말정산 1만 원 체크리스트">'
+        + '<div class="m-top"><span class="m-tag">🧾 계산 끝! 결과에 맞는 1가지</span><span class="m-price">크몽 1호기 · 10,000원</span></div>'
+        + '<div class="m-hook">' + hook + '</div>'
+        + '<a class="m-cta" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
+        + '</div>';
+    }
+    return '<div class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 엑셀 대시보드 무료 견적">'
+      + '<div class="m-top"><span class="m-tag">✅ 환급은 알차게 챙겼어요 · 다음 1가지</span><span class="m-price">크몽 2호기 · 결제 전 무료 견적</span></div>'
+      + '<div class="m-hook">이제 <b>매달 새는 돈</b> 막는<br>맞춤 지출 시트 무료 견적 받아보기</div>'
+      + '<a class="m-cta" data-ev="calc_click_kmong2" href="https://kmong.com/gig/969974" target="_blank" rel="noopener"><b>무료 견적 문의하기 →</b><small>엑셀·구글시트 지출 대시보드 맞춤 제작 · 결제 전 파일 먼저 검토</small></a>'
+      + '</div>';
+  }
+
+  /* 전기세 탭 결과 바로 아래 — 실제 절감에 맞는 쿠팡 추천 1개 (기존 등록 링크 유지) */
+  var COUPANG = {
+    water:  { tag:'온수매트', name:'포레몽 프리미엄 온수매트 싱글 S', desc:'251W · 자연순환(모터 없음) · 침대·바닥 겸용 · 110×190cm', price:'269,100원', url:'https://link.coupang.com/a/jz5IOQwq5c' },
+    carbon: { tag:'탄소매트', name:'바머 패드교체형 탄소매트 SS (소프트 크림소르베)', desc:'패드 교체형 · 워셔블 · IoT 조절기 · 110×200cm', price:'207,200원', url:'https://link.coupang.com/a/jz5xHVPWRo' },
+    tap:    { tag:'절전 멀티탭', name:'파워존 자동소화 4000W 고용량 웨이브 개별스위치 과부하차단 6구 멀티탭 (1.5m, 블랙)', desc:'고용량 4,000W · 개별 스위치로 대기전력 차단 · 자동소화 안전 설계', price:'35,250원', url:'https://link.coupang.com/a/jFNdO1z8bk' }
+  };
+  function matchedElecCta(inp, beforeKwh, afterKwh){
+    var item, hook, why;
+    var gap = 400 - afterKwh;
+    var hours = inp.hours, days = inp.days;
+    if (afterKwh > 400 || gap <= 20) {
+      item = COUPANG.tap;
+      hook = afterKwh > 400
+        ? '400kWh를 넘었어요 — 대기전력부터 끊는 <b>절전 멀티탭</b>으로 3구간에서 빼내기'
+        : '400kWh까지 <b>' + numStr(gap) + 'kWh</b> — 대기전력부터 끊는 절전 멀티탭으로 문턱 피하기';
+      why = '400kWh↑ 기본요금 1,600원 → 7,300원(+5,700원) · 개별 스위치로 대기전력 차단';
+    } else if (inp.w > 251) {
+      item = COUPANG.water;
+      var dKwh = (inp.w - 251) * hours * days / 1000;
+      var dWon = elecBill(afterKwh) - elecBill(Math.max(0, afterKwh - dKwh));
+      hook = '계산에 쓴 ' + numStr(inp.w) + 'W보다 <b>' + numStr(inp.w - 251) + 'W 낮은 251W</b> — 같은 시간이면 한 달 약 ' + numStr(Math.round(dKwh * 10) / 10) + 'kWh·<b>' + won(dWon) + '</b> 덜 내요';
+      why = '하루 ' + numStr(hours) + '시간 × ' + numStr(days) + '일 기준 · 지금 계산한 ' + numStr(afterKwh) + 'kWh → ' + numStr(Math.round((afterKwh - dKwh) * 10) / 10) + 'kWh';
+    } else if (inp.w >= 250) {
+      item = COUPANG.carbon;
+      var dKwh2 = (300 - inp.w) * hours * days / 1000;
+      var dWon2 = elecBill(afterKwh) - elecBill(Math.max(0, afterKwh - dKwh2));
+      hook = numStr(inp.w) + 'W 탄소매트 — 같은 시간이면 300W 온수매트보다 한 달 약 <b>' + numStr(Math.round(dKwh2 * 10) / 10) + 'kWh·' + won(dWon2) + '</b> 덜 내요';
+      why = '하루 ' + numStr(hours) + '시간 × ' + numStr(days) + '일 기준 · 300W 온수매트면 ' + numStr(Math.round((afterKwh + dKwh2) * 10) / 10) + 'kWh';
+    } else {
+      item = COUPANG.tap;
+      hook = '이미 저전력(' + numStr(inp.w) + 'W)이에요 — 남은 건 <b>대기전력</b> 끊는 절전 멀티탭';
+      why = '개별 스위치로 대기전력 차단 · 과부하차단 · 400kWh 문턱까지 ' + numStr(gap) + 'kWh 여유';
+    }
+    return '<div class="shop-match" role="group" aria-label="결과에 맞는 절전 추천 1개">'
+      + '<div class="sm-top"><span class="sm-tag">⚡ 결과에 맞는 절전 추천 1개 · ' + item.tag + '</span><span class="sm-price">' + item.price + '</span></div>'
+      + '<div class="sm-hook">' + hook + '</div>'
+      + '<div class="sm-desc"><b>' + item.name + '</b> · ' + item.desc + '<br>' + why + '</div>'
+      + '<a class="sm-btn" data-ev="calc_click_coupang" href="' + item.url + '" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>'
+      + '<p class="sm-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
       + '</div>';
   }
 
@@ -1332,8 +1502,8 @@
     html += '<span class="h-chip">공제로 아낀 세금(총 절세 효과) ' + won(r.C74) + '</span>';
     html += '</div>';
 
-    /* 결과 바로 아래 3초 컷 상품 CTA — 핵심 숫자 1줄 + 실물 미리보기 1장 + 1클릭 버튼 */
-    html += kmongVcard();
+    /* 결과 바로 아래 — 결과에 딱 맞는 상품 1개만 (1줄 훅 + 1클릭) */
+    html += matchedTaxCta(v, r);
 
     /* 결과 바로 아래 무료 동선 — 반대편 무료 계산기 2호기 · 관련 핵심 글 */
     html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
@@ -1345,6 +1515,14 @@
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
       + '<button type="button" class="share-act primary" data-copy="tax">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="tax">🔗 링크 공유하기</button></div>';
+
+    /* 2027년 대중교통 소득공제 폐지 — 대중교통 사용액을 넣은 경우에만 개인화 한 줄 */
+    if (v.transit > 0) {
+      var trCheck = Math.round(v.transit * 0.10 * r.C71);
+      var trCredit = Math.round(v.transit * 0.25 * r.C71);
+      html += '<div class="y27-line"><b>🚇 2027년 1월 1일부터 이 교통비 ' + compactWon(v.transit) + '은 40%가 아니에요</b>'
+        + '<span>신용 15%·체크 30%만 → 지금보다 세금이 체크 기준 약 +' + won(trCheck) + ' · 신용 기준 약 +' + won(trCredit) + ' (' + (r.C71 * 100).toFixed(1) + '% 기준). 2026년 사용분(12/31까지)은 그대로 40% — 1월 1일부터 체크카드형 교통카드로 바꾸세요.</span></div>';
+    }
 
     if (r.estimated) {
       html += '<div class="warn"><strong>미리 뗀 세금을 총급여 기준으로 추정했어요 (' + won(r.withheldUsed) + ')</strong>급여명세서·원천징수영수증의 실제 기납부세액(소득세+지방소득세)을 넣으면 환급액이 더 정확해져요.</div>';
@@ -1723,8 +1901,8 @@
     html += '<span class="h-chip">추가 사용량 ' + numStr(addKwh) + 'kWh · 총 ' + numStr(afterKwh) + 'kWh</span>';
     html += '</div>';
 
-    /* 결과 바로 아래 3초 컷 상품 CTA — 핵심 숫자 1줄 + 실물 미리보기 1장 + 1클릭 버튼 */
-    html += kmongVcard('연말정산 마감 전, 1만 원 체크리스트로<br><b>평균 +30~50만 원</b> 놓친 공제 챙기기');
+    /* 결과 바로 아래 — 실제 절감에 맞는 쿠팡 추천 1개 (1줄 훅 + 1클릭, 공정위 문구 포함) */
+    html += matchedElecCta(inp, beforeKwh, afterKwh);
 
     /* 결과 바로 아래 무료 동선 — 반대편 무료 계산기 2호기 · 관련 핵심 글(/4) */
     html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
@@ -1777,7 +1955,7 @@
     html += '<tr><td>전력산업기반기금 (2.7%)</td><td>' + fmt(B.fund) + '</td><td>' + fmt(A.fund) + '</td></tr>';
     html += '<tr class="tot"><td>예상 청구액</td><td>' + won(B.total) + '</td><td>' + won(A.total) + '</td></tr>';
     html += '</tbody></table></div>';
-    html += '<p class="hint">2026년 4분기 한전 주택용 전력(저압) 요금표 — 200kWh 이하 기본 910원·120.0원/kWh, 201~400kWh 1,600원·214.6원/kWh, 400kWh 초과 7,300원·307.3원/kWh, 동계 1,000kWh 초과분 736.2원/kWh. 기본요금은 사용량이 속한 구간 것 하나만, 전력량요금은 구간별로 나눠 계산해요. 7~8월(하계)은 구간이 300·450kWh로 넓어져요. 부가세는 원 미만 반올림, 기금·합계는 10원 미만 절사.</p>';
+    html += '<p class="hint">2027년 1분기 한전 주택용 전력(저압) 요금표(2026년 4분기와 동일·동결) — 200kWh 이하 기본 910원·120.0원/kWh, 201~400kWh 1,600원·214.6원/kWh, 400kWh 초과 7,300원·307.3원/kWh, 동계 1,000kWh 초과분 736.2원/kWh. 기본요금은 사용량이 속한 구간 것 하나만, 전력량요금은 구간별로 나눠 계산해요. 7~8월(하계)은 구간이 300·450kWh로 넓어져요. 부가세는 원 미만 반올림, 기금·합계는 10원 미만 절사.</p>';
     html += '</details>';
 
     box.innerHTML = html;
@@ -1790,6 +1968,47 @@
     bar.className = 'livebar ' + (st.level === 'good' ? 'good' : (st.level === 'mid' ? 'warn' : 'danger'));
     bar.setAttribute('aria-label', '한 달 추가 전기세 +' + won(extra) + ' 자세히 보기');
   }
+
+  /* ---------- 2027년 1월 기준 주택용 에너지캐시백 미니 계산 ---------- */
+  function cashbackTier(pct){
+    if (pct < 3) return 0;
+    if (pct < 5) return 30;
+    if (pct < 10) return 60;
+    if (pct < 20) return 80;
+    return 100;
+  }
+  function renderCashback(){
+    var out = $('cb-out');
+    if (!out) return;
+    var base = parseNum($('cb-base').value), now = parseNum($('cb-now').value);
+    if (base == null || now == null || base <= 0) {
+      out.className = 'cb-out';
+      out.textContent = '두 숫자를 넣으면 2027년 1월 기준 캐시백을 바로 계산해 드려요.';
+      return;
+    }
+    var saved = base - now;
+    if (saved <= 0) {
+      out.className = 'cb-out zero';
+      out.innerHTML = '이번 달이 평균(' + numStr(base) + 'kWh)보다 많이 썼어요 — 절감률 0%, 캐시백 0원.';
+      return;
+    }
+    var pct = saved / base * 100;
+    if (pct < 3) {
+      out.className = 'cb-out zero';
+      out.innerHTML = '절감률 ' + numStr(Math.round(pct * 10) / 10) + '% — 2027년 1월부터는 <b>3% 이상</b> 줄여야 캐시백이 나와요(0원). 3%면 ' + numStr(Math.ceil(base * 0.03)) + 'kWh 이하로.';
+      return;
+    }
+    var capSaved = Math.min(saved, base * 0.3);
+    var unit = cashbackTier(pct);
+    var cash = Math.round(capSaved * unit);
+    out.className = 'cb-out';
+    out.innerHTML = '절감률 ' + numStr(Math.round(pct * 10) / 10) + '% (' + numStr(Math.round(saved * 10) / 10) + 'kWh 절감) → 구간 단가 ' + unit + '원/kWh<br><b>캐시백 ' + fmt(cash) + '원</b> 다음 달 전기요금에서 차감'
+      + (saved > base * 0.3 ? '<small>30% 초과분 ' + numStr(Math.round((saved - base * 0.3) * 10) / 10) + 'kWh는 인정 안 됨</small>' : '');
+  }
+  ['cb-base', 'cb-now'].forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', renderCashback);
+  });
 
   /* elec controls */
   document.querySelectorAll('.seg[data-seg-mode="elec"] button').forEach(function(b){
@@ -1854,6 +2073,7 @@
   trackPing('calc_view');
   recalcTax();
   renderElec();
+  renderCashback();
 })();
 </script>
 </body>
