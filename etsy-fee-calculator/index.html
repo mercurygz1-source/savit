@@ -438,6 +438,83 @@
   .funnel-more{margin-top:14px;position:relative}
   .funnel .funnel-more-h{margin:0 0 6px;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)}
   .vc-note{position:relative;margin:8px 0 0;font-size:10.5px;color:#A7F3D0;line-height:1.5}
+
+  /* ---------- 2026-12-28 1st-place anatomy: calculator-first, result-first mobile, slim CTA ---------- */
+  .hero{padding:12px 2px 0}
+  .hero h1{font-size:clamp(23px,5.4vw,42px);letter-spacing:-.8px;line-height:1.1;margin:0}
+  .hero-sub{margin:6px 0 0;font-size:13px;color:#3D4A44;max-width:680px;line-height:1.45}
+  .hero-sub b{color:var(--emerald-d);font-weight:900}
+  .res-hero{scroll-margin-top:72px}
+
+  .calc-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px;align-items:stretch}
+  .calc-grid > *{min-width:0}
+  .result-col > *{min-width:0}
+  .res-hero{order:1;margin-bottom:0;box-shadow:0 6px 18px rgba(6,78,59,.18)}
+  .res-warn{order:2;margin:0}
+  .input-panel{order:3}
+  .result-panel{order:4}
+  .result-col{display:contents}
+
+  /* margin health badge (top-right of the result hero) */
+  .res-health{position:absolute;top:12px;right:12px;z-index:2;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.38);line-height:1.3;white-space:nowrap}
+  .res-health.warn{background:#F59E0B;border-color:#F59E0B;color:#3B2500}
+  .res-health.bad{background:#fff;border-color:#fff;color:#B91C1C}
+
+  /* 1-line slim conversion card under the result */
+  .slim-cta{margin:0 0 12px;background:#fff;border:1.5px solid #CDE9DB;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(6,78,59,.06)}
+  .sc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px 5px;background:#F0FDF4;border-bottom:1px solid #D6F0E3;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#047857}
+  .sc-h span:last-child{letter-spacing:0;text-transform:none;font-weight:800;color:#66736D;font-size:10.5px}
+  .sc-row{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid #EAF4EF}
+  .sc-row:active{background:#F0FDF4}
+  .sc-ico{flex:0 0 auto;font-size:17px;line-height:1}
+  .sc-txt{flex:1;min-width:0;display:block}
+  .sc-txt b{display:block;font-size:13px;font-weight:900;letter-spacing:-.15px;line-height:1.25;color:#123227;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-txt small{display:block;font-size:10.5px;font-weight:700;color:#66736D;line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-amt{flex:0 0 auto;font-size:13px;font-weight:900;color:#047857;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sc-amt s{font-size:10.5px;font-weight:700;color:#8A948E;margin-left:2px}
+  .sc-paid{background:#ECFDF5;border-bottom:0}
+  .sc-paid .sc-amt{color:#B45309}
+  .sc-arrow{flex:0 0 auto;font-weight:900;color:#059669;font-size:14px}
+  .sc-alt{margin:0;padding:7px 12px 9px;font-size:11px;font-weight:700;color:#66736D;border-top:1px dashed #D6E8DF;text-align:center}
+  .sc-alt a{color:#047857;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+  .rate-note{margin:10px 0 0;font-size:10.5px;font-weight:700;color:#7A857E;line-height:1.45}
+  .rate-note b{color:#5E6B64;font-weight:800}
+
+  /* compact single-offer funnel */
+  .offer-solo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:12px}
+  @media (min-width:640px){.offer-solo{grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center}}
+  .offer-solo-media{display:block;border-radius:12px;overflow:hidden;line-height:0;background:#07281e}
+  .offer-solo-media img{display:block;width:100%;height:auto}
+  .offer-solo-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .funnel .offer-solo-body h3{margin:0;font-size:17px;font-weight:900;letter-spacing:-.2px;line-height:1.25;color:#fff}
+  .funnel .offer-solo-body p{margin:0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.88)}
+
+  @media (max-width:959px){
+    .res-hero{padding:12px 14px 11px;border-radius:16px}
+    .res-amount{font-size:34px;letter-spacing:-1px;margin:1px 0 6px}
+    .res-amount small{font-size:12.5px}
+    .res-label{font-size:10px}
+    .res-hero .pill{font-size:11px;padding:4px 8px}
+    .field small{display:none}
+    .field > span{font-size:12px;margin-bottom:4px}
+    .field-grid{gap:8px 10px}
+    .panel{padding:12px 14px 14px;border-radius:18px}
+    .panel-lede{display:none}
+    .fgroup{margin-top:10px}
+    .fgroup-label{margin-bottom:5px}
+    .note{margin-top:6px;padding:6px 9px;font-size:11px;line-height:1.4}
+    .livebar{transform:translateY(115%);transition:transform .2s ease;visibility:hidden}
+    .livebar.show{transform:none;visibility:visible}
+  }
+
+  @media (min-width:960px){
+    .calc-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:20px;margin-top:14px;align-items:start}
+    .input-panel{grid-column:1;grid-row:1;order:initial}
+    .result-col{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1;position:sticky;top:70px}
+    .res-hero,.res-warn,.result-panel{order:initial}
+    .res-hero{border-radius:18px;padding:16px 18px 15px}
+    .res-hero .res-amount{font-size:42px}
+  }
 </style>
 </head>
 <body>
@@ -463,30 +540,18 @@
 <main class="wrap">
 
   <section class="hero">
-    <p class="eyebrow">2026 Etsy fee calculator · Free · No sign-up</p>
-    <h1>Etsy Fee &amp; <em>Profit Margin</em> Calculator</h1>
-    <div class="hook" role="note" aria-label="Savit quick take">
-      <span class="hook-kicker">2026 Etsy fee calculator</span>
-      <h2 class="hook-h">$25 item + $5 shipping →<br><b>$16.70</b> in your pocket</h2>
-      <p class="hook-sub">Etsy takes $3.30 — every fee on the right base: listing, 6.5% transaction, processing, Offsite Ads &amp; regulatory. Free, updates as you type.</p>
-    </div>
-    <ul class="hero-points">
-      <li>All 5 Etsy fee bases</li>
-      <li>6 countries' rates</li>
-      <li>Live result — no button</li>
-    </ul>
+    <h1>Etsy Fee &amp; <em>Profit</em> Calculator</h1>
+    <p class="hero-sub">$25 item + $5 shipping → Etsy takes $3.30, <b>you keep $16.70</b>. Change any number — updates live.</p>
   </section>
 
   <div class="calc-grid">
 
     <!-- ============ INPUTS ============ -->
-    <section class="panel" aria-labelledby="inputs-title">
+    <section class="panel input-panel" aria-labelledby="inputs-title">
       <div class="panel-head">
         <h2 class="panel-title" id="inputs-title">Your order</h2>
         <span class="panel-tag">USD · per order</span>
       </div>
-      <p class="panel-lede">Change any number — the result updates instantly.</p>
-
       <div class="field-grid">
         <label class="field" for="price">
           <span>Item price</span>
@@ -541,32 +606,31 @@
 
     <!-- ============ RESULT ============ -->
     <div class="result-col">
-      <section class="panel result-panel" id="result" aria-label="Etsy fee and profit result">
-        <div class="res-hero" id="res-hero">
-          <p class="res-label" id="res-label">You keep per order</p>
-          <div class="res-amount" id="res-amount">$16.70<small id="res-per-unit"></small></div>
-          <div class="res-meta">
-            <span class="pill" id="res-margin">55.7% profit margin</span>
-            <span class="pill" id="res-cut">Etsy keeps $3.30 · 11.0%</span>
-          </div>
+      <div class="res-hero" id="res-hero">
+        <span class="res-health" id="res-health">Healthy</span>
+        <p class="res-label" id="res-label">You keep per order</p>
+        <div class="res-amount" id="res-amount">$16.70<small id="res-per-unit"></small></div>
+        <div class="res-meta">
+          <span class="pill" id="res-margin">55.7% profit margin</span>
+          <span class="pill" id="res-cut">Etsy keeps $3.30 · 11.0%</span>
         </div>
-        <div class="res-warn" id="res-warn" hidden></div>
+      </div>
+      <div class="res-warn" id="res-warn" hidden></div>
 
-        <div class="vcard" role="group" aria-label="SavitStudio Etsy Seller Bookkeeping Google Sheets template — real preview and value">
-          <div class="vc-top">
-            <span class="vc-tag">📊 REAL GOOGLE SHEETS · 7 TABS</span>
-          </div>
-          <h3 class="vc-title"><b>$8.99</b> 2-in-1 bundle → saves <b>$30–$100+/mo</b> in missed Etsy fees</h3>
-          <a class="vc-shot" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="../assets/savitstudio-bundle-preview.webp" type="image/webp">
-              <img src="../assets/savitstudio-bundle-preview.png" width="1080" height="780" loading="lazy" decoding="async" alt="Real SavitStudio Google Sheets screens — Orders tab with all 5 Etsy fees and net profit per order, a live Dashboard with this month KPIs and 12-month trend, and the year-end Tax Recap with annual summary and 25% tax set-aside">
-            </picture>
+      <section class="panel result-panel" id="result" aria-label="Etsy fee and profit result">
+        <div class="slim-cta" role="group" aria-label="Savit free and paid Etsy seller tools">
+          <div class="sc-h"><span>After the math</span><span>2 quick picks</span></div>
+          <a class="sc-row sc-free" data-ev="savit_etsy_calc_freebie" href="https://savitstudio.gumroad.com/l/free-2026-tax-deduction-cheat-sheet?utm_source=webtool&amp;utm_medium=fee_calculator&amp;utm_campaign=free_cheatsheet" target="_blank" rel="noopener">
+            <span class="sc-ico" aria-hidden="true">🎁</span>
+            <span class="sc-txt"><b>Free Tax Deduction Cheat Sheet</b><small>2026 · every deduction Etsy sellers miss</small></span>
+            <span class="sc-amt">$0</span><span class="sc-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="vc-cta" data-ev="savit_etsy_calc_res_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
-            <b>Get the 2-in-1 Bundle — $8.99 →</b>
-            <small>7-tab Etsy Seller Bookkeeping Google Sheet + 8-page printable Budget Planner · save $2.49 (22% off)</small>
+          <a class="sc-row sc-paid" data-ev="savit_etsy_calc_res_sheet" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
+            <span class="sc-ico" aria-hidden="true">📊</span>
+            <span class="sc-txt"><b>2027 Etsy Bookkeeping Sheet</b><small>50% off · was $12.99 · 7 tabs</small></span>
+            <span class="sc-amt">$6.49</span><span class="sc-arrow" aria-hidden="true">→</span>
           </a>
+          <p class="sc-alt">Prefer Etsy checkout? <a data-ev="savit_etsy_calc_res_etsy2" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">Get the sheet on Etsy — 50% off →</a></p>
         </div>
 
         <div class="share-row" aria-label="Share this result">
@@ -589,6 +653,7 @@
         </div>
 
         <div class="bd" id="breakdown"></div>
+        <p class="rate-note"><b>Rates checked December 2026</b> against Etsy's Help Center · estimates for one order · not affiliated with Etsy, Inc.</p>
 
         <div class="rev">
           <h3 class="rev-title">Price needed for your target profit</h3>
@@ -618,84 +683,29 @@
 
   <!-- ============ CONVERSION FUNNEL ============ -->
   <section class="funnel" aria-labelledby="funnel-title">
-    <a class="freebie-strip" data-ev="savit_etsy_calc_freebie" href="https://savitstudio.gumroad.com/l/free-2026-tax-deduction-cheat-sheet?utm_source=webtool&amp;utm_medium=fee_calculator&amp;utm_campaign=free_cheatsheet" target="_blank" rel="noopener"><span aria-hidden="true">🎁</span> Free 2026 Tax Deduction Cheat Sheet <b>$0</b> <span aria-hidden="true">→</span></a>
     <span class="funnel-badge">One order → your whole year</span>
-    <h2 id="funnel-title">You just did the math for one order. The sheet does the next 300.</h2>
-    <p>The number above is one order. The <b>Etsy Seller Bookkeeping</b> Google Sheets template runs the same 5-fee math on every order you type — about 15 seconds a row — so a full year of orders, profit per listing and a <b>Tax Recap</b> for the 2027 tax season build themselves. <b>50% OFF · $6.49</b> (reg. $12.99), or get it with the 8-page printable budget planner for <b>$8.99</b> (save $2.49) — or take all three tools in the <b>3-in-1 bundle for $11.99</b> (save $4.48 · 27%).</p>
-    <div class="offer-grid">
-      <article class="offer">
-        <a class="offer-media" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="../assets/products/etsy-bookkeeping.webp" width="900" height="562" loading="lazy" decoding="async" alt="Etsy Seller Bookkeeping Google Sheets template — real Dashboard tab with this month revenue $103.89, Etsy fees $21.85 and net profit $35.99">
-        </a>
-        <div class="offer-body">
-          <span class="offer-flag">50% OFF · $6.49 <s>$12.99</s></span>
-          <h3>Etsy Seller Bookkeeping — Google Sheets</h3>
-          <p class="offer-hook">Etsy fees you don't log = tax you overpay.</p>
-          <p class="offer-copy">Type one row per order (about 15 sec) — all 5 Etsy fees land on their real base, and your net profit, margin and a tax-time Tax Recap appear by themselves. 7 tabs, 0 locked cells, 300 formula-ready rows.</p>
-          <ul class="offer-feats">
-            <li>7 tabs</li>
-            <li>0 locked cells</li>
-            <li>Tax Recap</li>
-            <li>3-min setup</li>
-          </ul>
-          <div class="offer-btns">
-            <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_gumroad" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
-              <span class="cta-main">Get it on Gumroad — $6.49 →</span>
-              <span class="cta-sub">Instant download · launch price</span>
-            </a>
-            <a class="cta cta-etsy" data-ev="savit_etsy_calc_cta_etsy" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">
-              <span class="cta-main">Get it on Etsy — 50% off →</span>
-              <span class="cta-sub">Etsy checkout · 2027 tax season ready · local currency</span>
-            </a>
-          </div>
+    <h2 id="funnel-title">Do this math for every order — automatically.</h2>
+    <p>The <b>Etsy Seller Bookkeeping</b> Google Sheet runs the same 5-fee math on every order you type, so a year of profit and a <b>Tax Recap</b> for 2027 build themselves. <b>50% OFF · $6.49</b> (reg. <s>$12.99</s>).</p>
+    <div class="offer-solo">
+      <a class="offer-solo-media" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="../assets/products/etsy-bookkeeping.webp" width="900" height="562" loading="lazy" decoding="async" alt="Etsy Seller Bookkeeping Google Sheets dashboard — this month revenue $103.89, Etsy fees $21.85, net profit $35.99">
+      </a>
+      <div class="offer-solo-body">
+        <h3>Etsy Seller Bookkeeping — Google Sheets</h3>
+        <p>7 tabs · 0 locked cells · Tax Recap · 3-min setup. Type one row per order (about 15 sec).</p>
+        <div class="offer-btns">
+          <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_gumroad" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">
+            <span class="cta-main">Get it on Gumroad — $6.49 →</span>
+            <span class="cta-sub">Instant download · 50% off</span>
+          </a>
+          <a class="cta cta-etsy" data-ev="savit_etsy_calc_cta_etsy" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">
+            <span class="cta-main">Get it on Etsy — 50% off →</span>
+            <span class="cta-sub">Etsy checkout · local currency</span>
+          </a>
         </div>
-      </article>
-
-      <article class="offer">
-        <a class="offer-media" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="../assets/products/bundle-2in1.webp" width="900" height="562" loading="lazy" decoding="async" alt="2-in-1 Bundle cover — Two tools. One bundle. $8.99, save $2.49 (22% off): Etsy Seller Bookkeeping Google Sheets dashboard and an 8-page printable Monthly Budget Planner">
-        </a>
-        <div class="offer-body">
-          <span class="offer-flag">SAVE 22% · $8.99 <s>$11.48</s></span>
-          <h3>2-in-1 Bundle — Bookkeeping + Budget Planner</h3>
-          <p class="offer-hook">Opened a budget sheet, closed it 10 sec later?</p>
-          <p class="offer-copy">Same. So here's the paper version you'll actually finish — 8 printable pages, pen in hand — plus the 7-tab bookkeeping sheet that logs a year of orders and tax. $8.99 for both instead of $11.48 — you save $2.49.</p>
-          <ul class="offer-feats">
-            <li>Google Sheets + PDF</li>
-            <li>US Letter</li>
-            <li>Instant download</li>
-          </ul>
-          <div class="offer-btns">
-            <a class="cta cta-gumroad" data-ev="savit_etsy_calc_cta_bundle" href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">
-              <span class="cta-main">Get the 2-in-1 bundle — $8.99 →</span>
-              <span class="cta-sub">Both files · one price · save $2.49</span>
-            </a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <a class="allin1" data-ev="savit_etsy_calc_cta_allin1" href="https://savitstudio.gumroad.com/l/complete-3-in-1-bundle" target="_blank" rel="noopener">
-      <span class="allin1-media"><img src="../assets/products/bundle-3in1.webp" width="900" height="506" loading="lazy" decoding="async" alt="Complete 3-in-1 SavitStudio Bundle cover — Three tools. One price. $11.99, save $4.48 (27% off): 2026 Budget Planner, Etsy Seller Bookkeeping and Subscription &amp; Bill Tracker"></span>
-      <span class="allin1-body">
-        <span class="offer-flag">NEW · SAVE 27% · $11.99 <s>$16.47</s></span>
-        <span class="allin1-title">Complete 3-in-1 Bundle — Bookkeeping + Budget Planner + Subscription Tracker</span>
-        <span class="allin1-copy">All three SavitStudio tools in one download: the 7-tab Etsy bookkeeping sheet, the 8-page printable budget planner, and the 5-tab subscription &amp; bill tracker. $11.99 instead of $16.47 — you save $4.48.</span>
-        <span class="allin1-btn">Get all 3 on Gumroad — $11.99 →</span>
-      </span>
-    </a>
-    <div class="funnel-more" role="group" aria-label="More SavitStudio options">
-      <p class="funnel-more-h">More SavitStudio options</p>
-      <div class="res-cta-links vc-links">
-        <a data-ev="savit_etsy_calc_res_sheet" href="https://savitstudio.gumroad.com/l/etsy-seller-bookkeeping" target="_blank" rel="noopener">Bookkeeping sheet only — $6.49 (50% off)</a>
-        <a data-ev="savit_etsy_calc_res_etsy2" href="https://www.etsy.com/listing/4646590708/etsy-seller-bookkeeping-spreadsheet-etsy" target="_blank" rel="noopener">Buy on Etsy — 50% off</a>
-        <a data-ev="savit_etsy_calc_res_etsy1" href="https://www.etsy.com/listing/4646531102/2026-budget-planner-printable-minimalist" target="_blank" rel="noopener">2027 Budget Planner on Etsy — 33% off</a>
-        <a data-ev="savit_etsy_calc_res_allin1" href="https://savitstudio.gumroad.com/l/complete-3-in-1-bundle" target="_blank" rel="noopener">All 3 tools — $11.99 bundle (save 27%)</a>
-        <a data-ev="savit_etsy_calc_res_etsy_shop" href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio shop on Etsy →</a>
-        <a data-ev="savit_etsy_calc_res_pricing" href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/">Price it from your costs →</a>
       </div>
     </div>
-    <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · the $30–$100+/mo figure is an example for a shop selling about $300–$1,000 a month · previews show sample data · not affiliated with Etsy, Inc.</p>
+    <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · preview shows sample data · not affiliated with Etsy, Inc.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -1027,6 +1037,13 @@
     $('res-amount').innerHTML = money(c.profit) + (c.qty > 1 ? '<small>total · ' + money(c.profit / c.qty) + ' per unit</small>' : '');
     $('res-margin').textContent = pct(c.margin) + ' profit margin';
     $('res-cut').textContent = 'Etsy keeps ' + money(c.fees) + ' · ' + pct(c.cut);
+    var hp = $('res-health');
+    if (hp) {
+      if (neg) { hp.textContent = 'Losing money'; hp.className = 'res-health bad'; }
+      else if (c.margin >= 0.2) { hp.textContent = 'Healthy'; hp.className = 'res-health'; }
+      else if (c.margin >= 0.05) { hp.textContent = 'Thin margin'; hp.className = 'res-health warn'; }
+      else { hp.textContent = 'Tight margin'; hp.className = 'res-health warn'; }
+    }
 
     // warning when losing money
     var warn = $('res-warn');
@@ -1099,7 +1116,7 @@
     $('price').value = revPriceCache.toFixed(2);
     trackRun();
     render();
-    var r = $('result');
+    var r = $('res-hero') || $('result');
     if (r && r.scrollIntoView) r.scrollIntoView({ behavior:'smooth', block:'start' });
   });
 
@@ -1163,6 +1180,18 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') e.preventDefault();
   });
+
+  // 2026-12-28: the sticky mobile result bar appears only after the result hero scrolls away
+  (function(){
+    var heroEl = $('res-hero'), lb = $('livebar');
+    if (!heroEl || !lb) return;
+    if (!('IntersectionObserver' in window)) { lb.classList.add('show'); return; }
+    var io = new IntersectionObserver(function(entries){
+      var e = entries[0];
+      lb.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }, { threshold: 0, rootMargin: '-8px 0px 0px 0px' });
+    io.observe(heroEl);
+  })();
 
   $('region-note').innerHTML = REGIONS[state.region].note;
   render();
