@@ -344,6 +344,12 @@
   .m-cta:active{transform:scale(.99)}
   .m-cta b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
   .m-cta small{display:block;font-size:10.5px;font-weight:800;color:#065F46;margin-top:2px;line-height:1.4;word-break:keep-all}
+  /* 2026-12-29 슬림 CTA에 실물 확대 컷 미리보기 — 카드 전체가 크몽 링크 1개 */
+  a.match{display:block;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+  a.match:active{transform:scale(.994)}
+  .m-prev{position:relative;z-index:1;display:block;margin-top:9px}
+  .m-prev-cap{display:flex;align-items:center;gap:4px;margin:0 0 4px;font-size:10.5px;font-weight:900;color:#FDE047;letter-spacing:-.1px;line-height:1.3;word-break:keep-all}
+  .m-prev img{display:block;width:100%;height:auto;border-radius:11px;border:1.5px solid rgba(253,224,71,.9);background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2)}
   .y27{margin-top:12px}
   .y27-row{display:flex;gap:9px;padding:11px 0;border-top:1px dashed var(--line)}
   .y27-row:first-of-type{border-top:0;padding-top:2px}
@@ -922,23 +928,25 @@
     return out;
   }
 
-  /* 결과에 딱 맞는 상품 1개 — 1줄 훅 + 1클릭 버튼 (3초 컷)
-     · 자영업·소상공인(소상공인 바우처·노란우산공제 매칭) → 크몽 2호기 #969974 (엑셀 대시보드 맞춤 제작 · 결제 전 무료 견적)
+  /* 결과에 딱 맞는 상품 1개 — 1줄 훅 + 실물 확대 컷 + 1클릭 버튼 (3초 컷, 카드 전체가 크몽 링크)
+     · 자영업·소상공인(소상공인 바우처·노란우산공제 매칭) → 크몽 2호기 #969974 (매출·지출 대시보드 무료 진단·샘플 문의)
      · 그 외(직장인·청년·구직자) → 크몽 1호기 #952374 (연말정산 패키지 10,000원) */
   function matchedSubCta(list){
     var isBiz = list.some(function(x){ return x.title.indexOf('소상공인') !== -1 || x.title.indexOf('노란우산') !== -1; });
     if (isBiz) {
-      return '<div class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 엑셀 대시보드 무료 견적">'
-        + '<div class="m-top"><span class="m-tag">🏪 사업 장부 정리 · 다음 1가지</span><span class="m-price">크몽 2호기 · 결제 전 무료 견적</span></div>'
-        + '<div class="m-hook">매출·지출·재고 <b>입력만 하면 끝</b><br>맞춤 대시보드 무료 견적 받아보기</div>'
-        + '<a class="m-cta" data-ev="sub_click_kmong2" href="https://kmong.com/gig/969974" target="_blank" rel="noopener"><b>무료 견적 문의하기 →</b><small>엑셀·구글시트 자동 대시보드 맞춤 제작 · 결제 전 파일 먼저 검토</small></a>'
-        + '</div>';
+      return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 매출·지출 대시보드 무료 진단·샘플 문의" data-ev="sub_click_kmong2" href="https://kmong.com/gig/969974" target="_blank" rel="noopener">'
+        + '<div class="m-top"><span class="m-tag">🏪 사업 장부 정리 · 다음 1가지</span><span class="m-price">크몽 2호기 · 무료 진단</span></div>'
+        + '<div class="m-hook">매출·지출·재고 <b>입력만 하면 끝</b> —<br>무료 진단·샘플 문의 받아보기</div>'
+        + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 대시보드 화면</div><img src="../assets/actual/kmong2-dashboard.webp" alt="크몽 2호기 실제 엑셀 대시보드 — 이번 달 매출 5,987,500원·지출 4,075,000원 자동 계산" width="640" height="176" loading="lazy" decoding="async"></div>'
+        + '<span class="m-cta"><b>무료 진단·샘플 문의하기 →</b><small>엑셀·구글시트 자동 대시보드 · 결제 전 파일 먼저 검토</small></span>'
+        + '</a>';
     }
-    return '<div class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 연말정산 1만 원 체크리스트">'
+    return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 연말정산 1만 원 체크리스트" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">'
       + '<div class="m-top"><span class="m-tag">🧾 지원금 찾았으면 이어서 · 다음 1가지</span><span class="m-price">크몽 1호기 · 10,000원</span></div>'
       + '<div class="m-hook">방금 찾은 지원금에 <b>연말정산 환급</b>까지 —<br>1만 원 체크리스트로 놓친 공제 챙기기</div>'
-      + '<a class="m-cta" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener"><b>10,000원 패키지 바로 보기 →</b><small>PDF 체크리스트 10쪽 + 엑셀 자동계산기 3시트 · 결제 후 바로 다운로드</small></a>'
-      + '</div>';
+      + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 엑셀 시트</div><img src="../assets/actual/kmong1-refund.webp" alt="크몽 1호기 실제 엑셀 — 예상 환급액 2,103,600원 자동 계산 화면" width="640" height="167" loading="lazy" decoding="async"></div>'
+      + '<span class="m-cta"><b>10,000원 패키지 바로 보기 →</b><small>체크리스트 10쪽 + 엑셀 3시트 · 결제 전 문의 OK</small></span>'
+      + '</a>';
   }
 
   function render(){
