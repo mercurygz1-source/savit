@@ -368,6 +368,35 @@
   .y27-tag{display:inline-block;font-size:10px;font-weight:900;color:#B45309;background:#FEF3C7;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
   .y27-note{margin:6px 0 0;font-size:11px;color:#7A857E;line-height:1.5}
   .b-crit li b{display:inline;font-size:inherit;font-weight:800;color:#065F46;letter-spacing:0;margin:0}
+  /* 2026-12-31 결과 숫자 바로 아래 저마찰 출구 3종 — ① 실전 가이드 · ② 반대편 계산기 · ③ 상황 맞춤 실용 절약템 */
+  .lowexit{margin-top:0}
+  .le-item{display:flex;align-items:center;gap:9px;min-height:50px;padding:10px 12px;border-radius:14px;text-decoration:none;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#064E3B;margin-top:6px}
+  .le-item:active{transform:scale(.99)}
+  .le-ico{flex:0 0 auto;font-size:20px;line-height:1.2}
+  .le-txt{flex:1;min-width:0;display:block}
+  .le-txt b{display:block;font-size:13px;font-weight:900;color:#064E3B;line-height:1.35;letter-spacing:-.15px;word-break:keep-all;overflow-wrap:anywhere}
+  .le-txt small{display:block;font-size:11px;font-weight:800;color:#047857;line-height:1.35;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}
+  .le-arrow{flex:0 0 auto;color:var(--emerald);font-weight:900;font-size:16px}
+  .le-shop{margin-top:6px;border-radius:14px;border:1.5px solid #A7F3D0;background:linear-gradient(180deg,#F0FBF6,#fff);padding:11px 12px}
+  .ls-top{display:flex;align-items:center;gap:6px}
+  .ls-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:999px;padding:2px 8px;line-height:1.3;white-space:nowrap}
+  .ls-price{margin-left:auto;font-size:13px;font-weight:900;color:#064E3B;white-space:nowrap}
+  .ls-name{margin:5px 0 0;font-size:12.5px;font-weight:900;color:#25332C;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .ls-desc{margin:2px 0 0;font-size:11px;color:#5E6B64;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .ls-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;text-decoration:none;background:#059669;color:#fff;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:900;line-height:1.3;text-align:center;word-break:keep-all}
+  .ls-btn:active{transform:scale(.99)}
+  /* 크몽 보조 섹션 (2순위) — 부담 없는 문구 */
+  .soft-card{background:#FBFCFA;border:1px solid var(--line)}
+  .soft-head{font-size:12.5px;font-weight:900;color:#4A5852;letter-spacing:-.1px;line-height:1.35;word-break:keep-all}
+  .soft-match{display:flex;gap:10px;align-items:center;margin-top:8px;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px}
+  .soft-match:active{transform:scale(.995)}
+  .soft-match img{flex:0 0 42%;width:42%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+  .soft-match .sm2-body{flex:1;min-width:0;display:block}
+  .soft-match .sm2-tag{display:inline-block;font-size:10px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:6px;padding:1px 6px;line-height:1.35;white-space:nowrap}
+  .soft-match .sm2-price{font-size:10.5px;font-weight:900;color:#7A857E;margin-left:5px;white-space:nowrap}
+  .soft-match b{display:block;font-size:12.5px;font-weight:900;color:#25332C;line-height:1.35;word-break:keep-all;margin-top:4px}
+  .soft-match small{display:block;font-size:10.5px;font-weight:700;color:#7A857E;line-height:1.4;margin-top:2px;word-break:keep-all}
+  .soft-match .sm2-btn{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:900;color:#047857;text-decoration:underline;text-underline-offset:2px}
   @media (max-width:350px){
     .m-hook{font-size:15px}
   }
@@ -951,24 +980,26 @@
     return out;
   }
 
-  /* 결과에 딱 맞는 상품 1개 — 1줄 훅 + 실물 확대 컷 + 1클릭 버튼 (3초 컷, 카드 전체가 크몽 링크)
+  /* 크몽 보조 CTA (2순위) — 저마찰 출구 아래 '혼자 정리하기 번거롭다면 · 완성형 시트 보기' 섹션에만 노출
      · 자영업·소상공인(소상공인 바우처·노란우산공제 매칭) → 크몽 2호기 #969974 (매출·지출 대시보드 무료 진단·샘플 문의)
      · 그 외(직장인·청년·구직자) → 크몽 1호기 #952374 (연말정산 패키지 10,000원) */
   function matchedSubCta(list){
     var isBiz = list.some(function(x){ return x.title.indexOf('소상공인') !== -1 || x.title.indexOf('노란우산') !== -1; });
     if (isBiz) {
-      return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 매출·지출 대시보드 무료 진단·샘플 문의" data-ev="sub_click_kmong2" href="https://kmong.com/gig/969974" target="_blank" rel="noopener">'
-        + '<div class="m-top"><span class="m-tag">🏪 사업 장부 정리 · 다음 1가지</span><span class="m-price">크몽 2호기 · 무료 진단</span></div>'
-        + '<div class="m-hook">매출·지출·재고 <b>입력만 하면 끝</b> —<br>무료 진단·샘플 문의 받아보기</div>'
-        + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 대시보드 화면</div><img src="../assets/actual/kmong2-dashboard.webp" alt="크몽 2호기 실제 엑셀 대시보드 — 이번 달 매출 5,987,500원·지출 4,075,000원 자동 계산" width="640" height="176" loading="lazy" decoding="async"></div>'
-        + '<span class="m-cta"><b>무료 진단·샘플 문의하기 →</b><small>엑셀·구글시트 자동 대시보드 · 결제 전 파일 먼저 검토</small></span>'
+      return '<a class="soft-match" role="group" aria-label="혼자 정리하기 번거롭다면 — 매출·지출 대시보드 무료 진단·샘플" data-ev="sub_click_kmong2" href="https://kmong.com/gig/969974" target="_blank" rel="noopener">'
+        + '<img src="../assets/actual/kmong2-dashboard.webp" alt="크몽 2호기 실제 엑셀 대시보드 — 이번 달 매출 5,987,500원·지출 4,075,000원 자동 계산" width="640" height="176" loading="lazy" decoding="async">'
+        + '<span class="sm2-body"><span class="sm2-tag">매출·지출 대시보드</span><span class="sm2-price">무료 진단</span>'
+        + '<b>매출·지출·재고 정리가 막막하다면 — 샘플 먼저 보기</b>'
+        + '<small>엑셀·구글시트 자동 대시보드 · 결제 전 파일 먼저 검토</small>'
+        + '<span class="sm2-btn">완성형 대시보드 보기 →</span></span>'
         + '</a>';
     }
-    return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 연말정산 1만 원 체크리스트" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">'
-      + '<div class="m-top"><span class="m-tag">🧾 지원금 찾았으면 이어서 · 다음 1가지</span><span class="m-price">크몽 1호기 · 10,000원</span></div>'
-      + '<div class="m-hook">방금 찾은 지원금에 <b>연말정산 환급</b>까지 —<br>1만 원 체크리스트로 놓친 공제 챙기기</div>'
-      + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 엑셀 시트</div><img src="../assets/actual/kmong1-refund.webp" alt="크몽 1호기 실제 엑셀 — 예상 환급액 2,103,600원 자동 계산 화면" width="640" height="167" loading="lazy" decoding="async"></div>'
-      + '<span class="m-cta"><b>10,000원 패키지 바로 보기 →</b><small>체크리스트 10쪽 + 엑셀 3시트 · 결제 전 문의 OK</small></span>'
+    return '<a class="soft-match" role="group" aria-label="혼자 정리하기 번거롭다면 — 연말정산 완성형 시트" data-ev="sub_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">'
+      + '<img src="../assets/actual/kmong1-refund.webp" alt="크몽 1호기 실제 엑셀 — 예상 환급액 2,103,600원 자동 계산 화면" width="640" height="167" loading="lazy" decoding="async">'
+      + '<span class="sm2-body"><span class="sm2-tag">연말정산 시트</span><span class="sm2-price">10,000원</span>'
+      + '<b>방금 찾은 지원금에 연말정산 환급까지 — 한 번에 정리</b>'
+      + '<small>체크리스트 10쪽 + 엑셀 3시트 · 결제 전 문의 OK</small>'
+      + '<span class="sm2-btn">완성형 시트 보기 →</span></span>'
       + '</a>';
   }
 
@@ -1040,8 +1071,22 @@
     html += '<span class="h-chip">🟢 유력 ' + green.length + '개 (연 ' + amtStr(greenTotal) + ') · 🟡 조건 확인 ' + amber.length + '개</span>';
     html += '</div>';
 
-    /* 결과 바로 아래 — 결과에 딱 맞는 상품 1개만 (1줄 훅 + 1클릭) */
-    html += matchedSubCta(list);
+    /* 결과 숫자 바로 아래 — 저마찰 출구 3종 (① 매칭 실전 가이드 · ② 반대편 무료 계산기 · ③ 상황 맞춤 실용 절약템) */
+    html += '<div class="lowexit" role="group" aria-label="결과 바로가기">';
+    guides.slice(0, 2).forEach(function(g){
+      html += '<a class="le-item" href="' + g.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide">'
+        + '<span class="le-ico">' + g.ico + '</span><span class="le-txt"><b>' + g.short + '</b><small>세이빗 실전 가이드' + (g.tag ? ' · ' + g.tag : '') + '</small></span><span class="le-arrow">›</span></a>';
+    });
+    html += '<a class="le-item" href="../" data-ev="sub_click_calc">'
+      + '<span class="le-ico">🧮</span><span class="le-txt"><b>연말정산·전기세도 10초 계산 →</b><small>무료 · 1호기 · 연봉·카드값만 넣으면 예상 환급액</small></span><span class="le-arrow">›</span></a>';
+    html += '<div class="le-shop" role="group" aria-label="겨울 절약템 1개">'
+      + '<div class="ls-top"><span class="ls-tag">절전 멀티탭</span><span class="ls-price">25,240원</span></div>'
+      + '<div class="ls-name">에너자이저 납작플러그 과부하차단 고용량 개별스위치 멀티탭 4구 16A (화이트, 2m)</div>'
+      + '<div class="ls-desc">개별 스위치로 대기전력 차단 · 과부하차단 · 겨울 난방기기와 함께 쓰기 좋은 16A</div>'
+      + '<a class="ls-btn" href="https://link.coupang.com/a/jFNcsidcKy" target="_blank" rel="noopener noreferrer nofollow" data-ev="sub_click_coupang">난방·절전용품 시세 확인 →</a>'
+      + '<p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
+      + '</div>';
+    html += '</div>';
 
     /* 결과 요약 복사 · 링크 공유 */
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
@@ -1077,12 +1122,13 @@
     guides.forEach(function(g){
       html += '<a class="guide-card" href="' + g.href + '" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">' + g.ico + '</span><span><b>' + g.title + '</b><span>' + g.sub + '</span></span><span class="lc-arrow">›</span></a>';
     });
-    html += '<div class="next-step"><span class="ns-num">3</span><span>겨울 생활비 방어 추천템</span></div>';
+    html += '<div class="next-step"><span class="ns-num">3</span><span>겨울 생활비 방어 가이드</span></div>';
     html += '<a class="guide-card" href="https://savit.tistory.com/8" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">🔥</span><span><b>외출할 때 보일러 껐다면 손해 — 1℃만 낮춰도 월 5,150원</b><span>겨울 난방비 절약 6가지 · 2026 겨울</span></span><span class="lc-arrow">›</span></a>';
-    html += '<div class="winter-card"><span class="w-tag">절전 멀티탭</span><h4>에너자이저 납작플러그 과부하차단 고용량 개별스위치 멀티탭 4구 16A (화이트, 2m)</h4><p>개별 스위치로 대기전력 차단 · 과부하차단 · 겨울 난방기기와 함께 쓰기 좋은 16A</p><div class="winter-foot"><strong>25,240원</strong><a href="https://link.coupang.com/a/jFNcsidcKy" target="_blank" rel="noopener noreferrer nofollow" data-ev="sub_click_coupang">쿠팡에서 보기 →</a></div></div>';
-    html += '<p class="biz-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
     html += '<a class="guide-card" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener" data-ev="sub_click_guide"><span class="gc-ico">🔗</span><span><b>세이빗 링크 허브 — 인기 글·추천템 한눈에</b><span>연말정산·지원금·겨울 생활비 인기 글을 모아 봤어요</span></span><span class="lc-arrow">›</span></a>';
     html += '</div>';
+
+    /* 2순위 보조 섹션 — 크몽 완성형 시트 (저마찰 출구 아래, 부담 없는 문구) */
+    html += '<div class="card soft-card"><div class="soft-head">🧾 혼자 정리하기 번거롭다면 · 완성형 시트 보기</div>' + matchedSubCta(list) + '</div>';
 
     box.innerHTML = html;
 

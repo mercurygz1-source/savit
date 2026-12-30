@@ -520,6 +520,36 @@
   .sm-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:9px;text-align:center;text-decoration:none;background:#059669;color:#fff;border-radius:11px;padding:11px 12px;font-size:13.5px;font-weight:900;line-height:1.3}
   .sm-btn:active{transform:scale(.99)}
   .sm-note{margin:8px 0 0;font-size:10.5px;color:#7A857E;line-height:1.45}
+  /* 2026-12-31 결과 숫자 바로 아래 저마찰 출구 3종 — ① 실전 가이드 · ② 반대편 계산기 · ③ 상황 맞춤 실용 절약템 */
+  .lowexit{margin-top:9px}
+  .lowexit .shop-match{margin-top:6px}
+  .le-item{display:flex;align-items:center;gap:9px;min-height:50px;padding:10px 12px;border-radius:14px;text-decoration:none;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#064E3B;margin-top:6px}
+  .le-item:active{transform:scale(.99)}
+  .le-ico{flex:0 0 auto;font-size:20px;line-height:1.2}
+  .le-txt{flex:1;min-width:0;display:block}
+  .le-txt b{display:block;font-size:13px;font-weight:900;color:#064E3B;line-height:1.35;letter-spacing:-.15px;word-break:keep-all;overflow-wrap:anywhere}
+  .le-txt small{display:block;font-size:11px;font-weight:800;color:#047857;line-height:1.35;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}
+  .le-arrow{flex:0 0 auto;color:var(--emerald);font-weight:900;font-size:16px}
+  .le-shop{margin-top:6px;border-radius:14px;border:1.5px solid #A7F3D0;background:linear-gradient(180deg,#F0FBF6,#fff);padding:11px 12px}
+  .ls-top{display:flex;align-items:center;gap:6px}
+  .ls-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:999px;padding:2px 8px;line-height:1.3;white-space:nowrap}
+  .ls-price{margin-left:auto;font-size:13px;font-weight:900;color:#064E3B;white-space:nowrap}
+  .ls-name{margin:5px 0 0;font-size:12.5px;font-weight:900;color:#25332C;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .ls-desc{margin:2px 0 0;font-size:11px;color:#5E6B64;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .ls-btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;text-decoration:none;background:#059669;color:#fff;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:900;line-height:1.3;text-align:center;word-break:keep-all}
+  .ls-btn:active{transform:scale(.99)}
+  /* 크몽 보조 섹션 (2순위) — 부담 없는 문구 */
+  .soft-card{background:#FBFCFA;border:1px solid var(--line)}
+  .soft-head{font-size:12.5px;font-weight:900;color:#4A5852;letter-spacing:-.1px;line-height:1.35;word-break:keep-all}
+  .soft-match{display:flex;gap:10px;align-items:center;margin-top:8px;text-decoration:none;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px}
+  .soft-match:active{transform:scale(.995)}
+  .soft-match img{flex:0 0 42%;width:42%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+  .soft-match .sm2-body{flex:1;min-width:0;display:block}
+  .soft-match .sm2-tag{display:inline-block;font-size:10px;font-weight:900;color:#065F46;background:#D1FAE5;border-radius:6px;padding:1px 6px;line-height:1.35;white-space:nowrap}
+  .soft-match .sm2-price{font-size:10.5px;font-weight:900;color:#7A857E;margin-left:5px;white-space:nowrap}
+  .soft-match b{display:block;font-size:12.5px;font-weight:900;color:#25332C;line-height:1.35;word-break:keep-all;margin-top:4px}
+  .soft-match small{display:block;font-size:10.5px;font-weight:700;color:#7A857E;line-height:1.4;margin-top:2px;word-break:keep-all}
+  .soft-match .sm2-btn{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:900;color:#047857;text-decoration:underline;text-underline-offset:2px}
   /* 2027년 1월부터 달라지는 것 */
   .y27{margin-top:12px}
   .y27-row{display:flex;gap:9px;padding:11px 0;border-top:1px dashed var(--line)}
@@ -1435,7 +1465,7 @@
     }
   }
 
-  /* 결과에 딱 맞는 상품 1개 — 1줄 훅 + 실물 확대 컷 + 1클릭 버튼 (3초 컷, 카드 전체가 크몽 링크)
+  /* 크몽 보조 CTA (2순위) — 저마찰 출구 아래 '혼자 정리하기 번거롭다면 · 완성형 시트 보기' 섹션에만 노출
      · 놓친 공제가 있거나 환급이 부족·추가납부 → 크몽 1호기 #952374 (연말정산 패키지 10,000원)
      · 환급을 알차게 챙겼으면 → 크몽 4호기 #972233 (노션 가계부·구독·연말정산 템플릿 19,000원) */
   function matchedTaxCta(v, r){
@@ -1443,20 +1473,22 @@
     var refund = r.C69;
     if (extra >= 50000 || refund < 0) {
       var hook = extra >= 50000
-        ? '아직 안 챙긴 공제 <b>최대 +' + compactWon(extra) + '</b> —<br>1만 원 체크리스트로 12/31 전에 다 챙기기'
-        : '환급이 0원·추가납부 —<br>빠진 공제가 있는지 <b>1만 원 체크리스트</b>로 5분 확인';
-      return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 연말정산 1만 원 체크리스트" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">'
-        + '<div class="m-top"><span class="m-tag">🧾 계산 끝! 결과에 맞는 1가지</span><span class="m-price">크몽 1호기 · 10,000원</span></div>'
-        + '<div class="m-hook">' + hook + '</div>'
-        + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 엑셀 시트</div><img src="assets/actual/kmong1-refund.webp" alt="크몽 1호기 실제 엑셀 — 예상 환급액 2,103,600원 자동 계산 화면" width="640" height="167" loading="lazy" decoding="async"></div>'
-        + '<span class="m-cta"><b>10,000원 패키지 바로 보기 →</b><small>체크리스트 10쪽 + 엑셀 3시트 · 결제 전 문의 OK</small></span>'
+        ? '빠뜨린 공제가 있는지 5분 만에 확인하고 싶다면'
+        : '환급이 0원·추가납부라면 빠진 공제부터 확인';
+      return '<a class="soft-match" role="group" aria-label="혼자 정리하기 번거롭다면 — 연말정산 완성형 시트" data-ev="calc_click_kmong" href="https://kmong.com/gig/952374" target="_blank" rel="noopener">'
+        + '<img src="assets/actual/kmong1-refund.webp" alt="크몽 1호기 실제 엑셀 — 예상 환급액 2,103,600원 자동 계산 화면" width="640" height="167" loading="lazy" decoding="async">'
+        + '<span class="sm2-body"><span class="sm2-tag">연말정산 시트</span><span class="sm2-price">10,000원</span>'
+        + '<b>' + hook + '</b>'
+        + '<small>체크리스트 10쪽 + 엑셀 3시트 · 결제 전 문의 OK</small>'
+        + '<span class="sm2-btn">완성형 시트 보기 →</span></span>'
         + '</a>';
     }
-    return '<a class="match" role="group" aria-label="결과에 맞는 다음 1클릭 — 노션 가계부·구독·연말정산 템플릿" data-ev="calc_click_kmong4" href="https://kmong.com/gig/972233" target="_blank" rel="noopener">'
-      + '<div class="m-top"><span class="m-tag">✅ 환급은 알차게 챙겼어요 · 다음 1가지</span><span class="m-price">크몽 4호기 · 19,000원</span></div>'
-      + '<div class="m-hook">이제 <b>매달 새는 구독·카드값</b> 막을 차례 —<br>가계부·구독·연말정산 노션 한 장으로 끝</div>'
-      + '<div class="m-prev"><div class="m-prev-cap">🔍 사기 전에 미리 보는 실제 노션 화면</div><img src="assets/actual/kmong4-notion.webp" alt="크몽 4호기 실제 노션 — 수입·지출 가계부 DB 화면" width="640" height="188" loading="lazy" decoding="async"></div>'
-      + '<span class="m-cta"><b>19,000원 노션 템플릿 보기 →</b><small>DB 4종 + 3분 세팅 가이드 · 결제 전 문의 OK</small></span>'
+    return '<a class="soft-match" role="group" aria-label="혼자 정리하기 번거롭다면 — 노션 가계부·구독·연말정산 템플릿" data-ev="calc_click_kmong4" href="https://kmong.com/gig/972233" target="_blank" rel="noopener">'
+      + '<img src="assets/actual/kmong4-notion.webp" alt="크몽 4호기 실제 노션 — 수입·지출 가계부 DB 화면" width="640" height="188" loading="lazy" decoding="async">'
+      + '<span class="sm2-body"><span class="sm2-tag">노션 가계부</span><span class="sm2-price">19,000원</span>'
+      + '<b>매달 새는 구독·카드값까지 한 장으로 정리</b>'
+      + '<small>DB 4종 + 3분 세팅 가이드 · 결제 전 문의 OK</small>'
+      + '<span class="sm2-btn">완성형 노션 보기 →</span></span>'
       + '</a>';
   }
 
@@ -1497,7 +1529,19 @@
       + '<div class="sm-top"><span class="sm-tag">⚡ 결과에 맞는 절전 추천 1개 · ' + item.tag + '</span><span class="sm-price">' + item.price + '</span></div>'
       + '<div class="sm-hook">' + hook + '</div>'
       + '<div class="sm-desc"><b>' + item.name + '</b> · ' + item.desc + '<br>' + why + '</div>'
-      + '<a class="sm-btn" data-ev="calc_click_coupang" href="' + item.url + '" target="_blank" rel="noopener noreferrer nofollow">쿠팡에서 보기 →</a>'
+      + '<a class="sm-btn" data-ev="calc_click_coupang" href="' + item.url + '" target="_blank" rel="noopener noreferrer nofollow">' + (item === COUPANG.tap ? '절약템 바로 보기 →' : '난방·절전용품 시세 확인 →') + '</a>'
+      + '<p class="sm-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
+      + '</div>';
+  }
+
+  /* 연말정산 결과 바로 아래 — 상황 맞춤 실용 절약템 1개 (기존 등록 쿠팡 링크 그대로 · 공정위 문구 포함) */
+  function matchedTaxShop(){
+    var item = COUPANG.tap;
+    return '<div class="shop-match" role="group" aria-label="결과에 맞는 겨울 절약템 1개">'
+      + '<div class="sm-top"><span class="sm-tag">⚡ 겨울 고지서 대비 · ' + item.tag + '</span><span class="sm-price">' + item.price + '</span></div>'
+      + '<div class="sm-hook">환급받은 돈, <b>겨울 전기세로 새지 않게</b> — 대기전력부터 끊기</div>'
+      + '<div class="sm-desc"><b>' + item.name + '</b><br>개별 스위치로 대기전력 차단 · 400kWh↑ 기본요금 +5,700원</div>'
+      + '<a class="sm-btn" data-ev="calc_click_coupang" href="' + item.url + '" target="_blank" rel="noopener noreferrer nofollow">절약템 바로 보기 →</a>'
       + '<p class="sm-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>'
       + '</div>';
   }
@@ -1534,14 +1578,14 @@
     html += '<span class="h-chip">공제로 아낀 세금(총 절세 효과) ' + won(r.C74) + '</span>';
     html += '</div>';
 
-    /* 결과 바로 아래 — 결과에 딱 맞는 상품 1개만 (1줄 훅 + 1클릭) */
-    html += matchedTaxCta(v, r);
-
-    /* 결과 바로 아래 무료 동선 — 반대편 무료 계산기 2호기 · 관련 핵심 글 */
-    html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
-      + '<a class="qc-btn" href="subsidy/" data-ev="calc_click_subsidy"><b>🎁 내 지원금 찾기 →</b><small>무료 · 2호기 · 4개만 누르면 매칭</small></a>'
-      + '<a class="qc-btn" href="https://savit.tistory.com/9" target="_blank" rel="noopener"><b>🧧 고향사랑기부금 44%</b><small>20만 원 → 14.4만 원 · 12/31 마감</small></a>'
-      + '</div>';
+    /* 결과 숫자 바로 아래 — 저마찰 출구 3종 (① 실전 가이드 · ② 반대편 무료 계산기 · ③ 상황 맞춤 실용 절약템) */
+    html += '<div class="lowexit" role="group" aria-label="결과 바로가기">';
+    html += '<a class="le-item" href="https://savit.tistory.com/9" target="_blank" rel="noopener" data-ev="calc_click_blog">'
+      + '<span class="le-ico">🧧</span><span class="le-txt"><b>고향사랑기부금 20만 원 → 44% 공제로 14만 4천 원</b><small>세이빗 실전 가이드 · 12월 31일 마감</small></span><span class="le-arrow">›</span></a>';
+    html += '<a class="le-item" href="subsidy/" data-ev="calc_click_subsidy">'
+      + '<span class="le-ico">🎁</span><span class="le-txt"><b>월세·지원금도 10초 계산 →</b><small>무료 · 2호기 · 4개만 누르면 맞춤 지원금 매칭</small></span><span class="le-arrow">›</span></a>';
+    html += matchedTaxShop();
+    html += '</div>';
 
     /* 결과 요약 복사 · 링크 공유 */
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
@@ -1646,11 +1690,18 @@
     ctaCard.className = 'card next-card';
     ctaCard.innerHTML = cta;
 
+    /* 2순위 보조 섹션 — 크몽 완성형 시트 (저마찰 출구 아래, 부담 없는 문구) */
+    var softCard = document.createElement('div');
+    softCard.className = 'card soft-card';
+    softCard.innerHTML = '<div class="soft-head">🧾 혼자 정리하기 번거롭다면 · 완성형 시트 보기</div>' + matchedTaxCta(v, r);
+
     document.querySelectorAll('#tax-result ~ .dyn-card').forEach(function(el){ el.remove(); });
     exCard.classList.add('dyn-card');
     ctaCard.classList.add('dyn-card');
+    softCard.classList.add('dyn-card');
     $('tax-result').insertAdjacentElement('afterend', exCard);
     exCard.insertAdjacentElement('afterend', ctaCard);
+    ctaCard.insertAdjacentElement('afterend', softCard);
 
     setTaxLive(r);
   }
@@ -1933,14 +1984,14 @@
     html += '<span class="h-chip">추가 사용량 ' + numStr(addKwh) + 'kWh · 총 ' + numStr(afterKwh) + 'kWh</span>';
     html += '</div>';
 
-    /* 결과 바로 아래 — 실제 절감에 맞는 쿠팡 추천 1개 (1줄 훅 + 1클릭, 공정위 문구 포함) */
+    /* 결과 숫자 바로 아래 — 저마찰 출구 3종 (① 실전 가이드 · ② 반대편 무료 계산기 · ③ 절감에 맞는 실용 절약템) */
+    html += '<div class="lowexit" role="group" aria-label="결과 바로가기">';
+    html += '<a class="le-item" href="https://savit.tistory.com/4" target="_blank" rel="noopener" data-ev="calc_click_blog">'
+      + '<span class="le-ico">📖</span><span class="le-txt"><b>온수매트 vs 탄소매트 전기세 비교</b><small>세이빗 실전 가이드 · 2026 겨울 누진제</small></span><span class="le-arrow">›</span></a>';
+    html += '<a class="le-item" href="subsidy/" data-ev="calc_click_subsidy">'
+      + '<span class="le-ico">🎁</span><span class="le-txt"><b>월세·지원금도 10초 계산 →</b><small>무료 · 2호기 · 4개만 누르면 맞춤 지원금 매칭</small></span><span class="le-arrow">›</span></a>';
     html += matchedElecCta(inp, beforeKwh, afterKwh);
-
-    /* 결과 바로 아래 무료 동선 — 반대편 무료 계산기 2호기 · 관련 핵심 글(/4) */
-    html += '<div class="quick-cta" role="group" aria-label="결과 바로가기">'
-      + '<a class="qc-btn" href="subsidy/" data-ev="calc_click_subsidy"><b>🎁 내 지원금 찾기 →</b><small>무료 · 2호기 · 4개만 누르면 매칭</small></a>'
-      + '<a class="qc-btn" href="https://savit.tistory.com/4" target="_blank" rel="noopener"><b>📖 매트 전기세 비교</b><small>온수매트 vs 탄소매트 · 핵심 글</small></a>'
-      + '</div>';
+    html += '</div>';
 
     /* 결과 요약 복사 · 링크 공유 */
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
