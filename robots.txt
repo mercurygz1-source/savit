@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /savit/
+Disallow: /savit/go/
 
 Sitemap: https://mercurygz1-source.github.io/savit/sitemap.xml

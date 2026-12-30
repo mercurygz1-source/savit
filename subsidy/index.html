@@ -586,6 +586,22 @@
     } catch (err) {}
   }, true);
 
+  /* ---------- 링크 허브(/notice/3) 경유 유입 — ref=notice3 ----------
+     · /notice/3 의 무료 툴 버튼이 ?ref=notice3 을 붙여 보낸다.
+     · ref=notice3(또는 utm_source=tistory & utm_medium=notice3)이면 이 페이지 도착을
+       Abacus 카운터(notice3_to_calc2)로 1 올린다. (카운터 이름은 이 페이지 전용) */
+  function isNotice3Ref(){
+    try {
+      var q = String(location.search || '') + '&' + String(location.hash || '');
+      if (/[?&#]ref=notice3(&|$)/.test(q)) return true;
+      if (/[?&#]utm_source=tistory(&|$)/.test(q) && /[?&#]utm_medium=notice3(&|$)/.test(q)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function trackNotice3Ref(key){
+    try { if (isNotice3Ref()) trackPing(key); } catch (e) {}
+  }
+
   /* ---------- 결과 공유하기 (Web Share API → 클립보드 복사 토스트 폴백) ---------- */
   function showToast(msg){
     try {
@@ -1125,6 +1141,7 @@
   });
 
   syncChips();
+  trackNotice3Ref('notice3_to_calc2');
   trackPing('sub_view');
   render();
 })();

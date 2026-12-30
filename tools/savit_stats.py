@@ -50,7 +50,16 @@ COUNTERS = [
         ("sub_share", "결과 공유하기 클릭"),
         ("sub_copy_summary", "결과 요약 복사 클릭"),
     ]),
+    ("링크 허브(/notice/3) 경유 클릭", [
+        ("notice3_to_calc1", "링크 허브 → 1호기 계산기 도착 (?ref=notice3)"),
+        ("notice3_to_calc2", "링크 허브 → 2호기 지원금 찾기 도착 (?ref=notice3)"),
+        ("notice3_to_kmong1", "링크 허브 → 크몽 1호기(#952374 · 연말정산 환급 계산기 10,000원)"),
+        ("notice3_to_kmong2", "링크 허브 → 크몽 2호기(#969974 · 엑셀 매출관리 대시보드 39,000원부터)"),
+        ("notice3_to_kmong3", "링크 허브 → 크몽 3호기(#970512 · 원페이지 랜딩페이지 99,000원부터)"),
+        ("notice3_to_kmong4", "링크 허브 → 크몽 4호기(#972233 · 노션 가계부·연말정산 19,000원)"),
+    ]),
     ("영문 Etsy 수수료 계산기 (/etsy-fee-calculator/)", [
+
         ("savit_etsy_calc_views", "페이지뷰"),
         ("savit_etsy_calc_run", "계산 실행 (세션당 1회)"),
         ("savit_etsy_calc_cta_gumroad", "Gumroad CTA 클릭 ($6.49 Launch)"),

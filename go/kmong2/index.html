@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크몽으로 이동 중… · Savit</title>
+<meta http-equiv="refresh" content="1;url=https://kmong.com/gig/969974">
+<script>
+/* 세이빗 링크 허브(/notice/3) → 크몽 2호기 클릭 카운터 (Abacus)
+   · /notice/3 의 크몽 카드가 ?ref=notice3 을 붙여 이 페이지로 보낸다.
+   · ref 가 없거나 ref=notice3 이면 notice3_to_kmong2 을 1 올리고 0.4초 뒤 크몽으로 이동한다. */
+(function(){
+  var TARGET = 'https://kmong.com/gig/969974';
+  var q = String(location.search || '');
+  var count = !/[?&]ref=/.test(q) || /[?&]ref=notice3(&|$)/.test(q);
+  if (count) {
+    try {
+      var p = fetch('https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/notice3_to_kmong2', { mode:'cors', cache:'no-store', keepalive:true });
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  }
+  setTimeout(function(){ location.replace(TARGET); }, 400);
+})();
+</script>
+</head>
+<body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#F8F4E8;color:#064E3B;">
+  <div style="max-width:420px;margin:0 auto;padding:72px 24px;text-align:center;">
+    <div style="font-size:13px;font-weight:800;letter-spacing:-0.2px;color:#047857;">Savit | 나만 아는 머니 치트키</div>
+    <p style="margin:14px 0 6px;font-size:18px;font-weight:800;line-height:1.4;">크몽으로 이동하고 있어요…</p>
+    <p style="margin:0;font-size:13px;color:#4B5563;line-height:1.6;">엑셀 매출관리 대시보드 자동화 · 39,000원부터</p>
+    <p style="margin:18px 0 0;font-size:14px;"><a href="https://kmong.com/gig/969974" style="color:#059669;font-weight:800;">바로 이동 →</a></p>
+  </div>
+</body>
+</html>
