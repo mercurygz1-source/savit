@@ -78,7 +78,8 @@ COUNTERS = [
         ("savit_etsy_calc_to_pricing_banner", "하단 배너 — 가격 계산기(2호기)로 이동 클릭"),
         ("savit_etsy_calc_copy", "결과 요약 복사 클릭"),
         ("savit_etsy_calc_share", "결과 공유하기 클릭"),
-        ("savit_etsy_calc_kindle", "하단 Kindle 책 행 클릭 (Playbook $7.99)"),
+        ("kdp1_fee", "KDP 1호기 책 카드 클릭 — Etsy Seller Profit & Tax Playbook ($7.99 · Kindle)"),
+        ("kdp2_fee", "KDP 2호기 보조 링크 클릭 — 1099 Freelancer Tax Playbook ($7.99 · Kindle)"),
     ]),
     ("영문 Etsy 가격·마진 계산기 (/etsy-pricing-calculator/)", [
         ("savit_etsy_pricing_views", "페이지뷰"),
@@ -99,7 +100,8 @@ COUNTERS = [
         ("savit_etsy_pricing_res_fee", "결과 카드 — 수수료 계산기(1호기)로 이동 클릭"),
         ("savit_etsy_pricing_to_fee_banner", "하단 배너 — 수수료 계산기(1호기)로 이동 클릭"),
         ("savit_etsy_pricing_share", "결과 공유하기 클릭"),
-        ("savit_etsy_pricing_kindle", "하단 Kindle 책 행 클릭 (Playbook $7.99)"),
+        ("kdp1_pricing", "KDP 1호기 책 카드 클릭 — Etsy Seller Profit & Tax Playbook ($7.99 · Kindle)"),
+        ("kdp2_pricing", "KDP 2호기 보조 링크 클릭 — 1099 Freelancer Tax Playbook ($7.99 · Kindle)"),
     ]),
 ]
 

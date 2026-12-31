@@ -313,15 +313,20 @@
   .cta-etsy:hover{background:#FBBF24}
   .funnel-small{margin:10px 0 0;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78)}
   .funnel-small a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:2px}
-  .kindle-row{display:flex;align-items:center;gap:9px;margin-top:12px;padding:9px 12px;min-height:48px;border-radius:14px;background:rgba(255,255,255,.10);border:1px solid rgba(167,243,208,.34);text-decoration:none;color:#fff}
-  .kindle-row:hover{background:rgba(255,255,255,.18)}
-  .kindle-row:active{transform:scale(.995)}
-  .kr-ico{flex:0 0 auto;font-size:18px;line-height:1}
-  .kr-txt{flex:1;min-width:0;display:block}
-  .kr-txt b{display:block;font-size:13px;font-weight:900;letter-spacing:-.15px;line-height:1.3;color:#fff}
-  .kr-txt small{display:block;font-size:10.5px;font-weight:700;color:#A7F3D0;line-height:1.3;margin-top:1px}
-  .kr-amt{flex:0 0 auto;font-size:13px;font-weight:900;color:#FDE68A;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .kr-arrow{flex:0 0 auto;font-weight:900;color:#6EE7B7;font-size:14px}
+  /* ---------- KDP playbook card (2026-12-31) ---------- */
+  .kdp-card{margin-top:12px;border-radius:16px;padding:11px 12px 9px;background:linear-gradient(180deg,#FFFDF3 0%,#FFF4C2 100%);border:1.5px solid #FDE047;box-shadow:0 6px 16px rgba(0,0,0,.18);color:#123227}
+  .kdp-card .kdp-kicker{margin:0 0 7px;font-size:12.5px;font-weight:900;letter-spacing:-.1px;line-height:1.3;color:#064E3B}
+  a.kdp-main{display:flex;align-items:center;gap:10px;text-decoration:none;color:#064E3B;background:#fff;border:1.5px solid #0D3B2E;border-radius:13px;padding:9px 10px;min-height:56px;box-shadow:0 3px 10px rgba(6,78,59,.14);-webkit-tap-highlight-color:transparent}
+  a.kdp-main:active{transform:scale(.995)}
+  .kdp-ico{flex:0 0 auto;width:36px;height:46px;border-radius:8px;background:linear-gradient(160deg,#0D3B2E 0%,#065F46 100%);display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;box-shadow:inset 0 0 0 1.5px rgba(253,224,71,.55)}
+  .kdp-txt{flex:1;min-width:0;display:block}
+  .kdp-txt b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.2px;line-height:1.28;color:#064E3B}
+  .kdp-txt small{display:block;font-size:10.5px;font-weight:800;color:#047857;line-height:1.35;margin-top:2px}
+  .kdp-amt{flex:0 0 auto;font-size:14px;font-weight:900;color:#064E3B;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kdp-arrow{flex:0 0 auto;font-weight:900;color:#059669;font-size:15px}
+  a.kdp-alt{display:block;margin-top:7px;padding:8px 3px 1px;border-top:1px dashed #E2C55A;text-decoration:none;color:#064E3B;font-size:11.5px;font-weight:800;line-height:1.45;min-height:32px}
+  a.kdp-alt b{font-weight:900}
+  .kdp-card .kdp-alt-amt{font-weight:900;color:#047857;white-space:nowrap}
   .offer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
   @media (min-width:760px){.offer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
   .offer{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden;min-width:0}
@@ -841,11 +846,15 @@
         </div>
       </div>
     </div>
-    <a class="kindle-row" data-ev="savit_etsy_pricing_kindle" href="https://www.amazon.com/dp/B0HY3D9XGH" target="_blank" rel="noopener">
-      <span class="kr-ico" aria-hidden="true">📘</span>
-      <span class="kr-txt"><b>The Etsy Seller Profit &amp; Tax Playbook 2026–2027</b><small>Kindle book · every fee, deduction &amp; form · 149 pages</small></span>
-      <span class="kr-amt">$7.99</span><span class="kr-arrow" aria-hidden="true">→</span>
-    </a>
+    <div class="kdp-card" aria-label="Amazon Kindle playbooks">
+      <p class="kdp-kicker">Want the full 2026–2027 playbook?</p>
+      <a class="kdp-main" data-ev="kdp1_pricing" href="https://www.amazon.com/dp/B0HY3D9XGH" target="_blank" rel="noopener">
+        <span class="kdp-ico" aria-hidden="true">📘</span>
+        <span class="kdp-txt"><b>The Etsy Seller Profit &amp; Tax Playbook 2026–2027</b><small>Every fee, deduction &amp; form · 149 pages · Kindle</small></span>
+        <span class="kdp-amt">$7.99</span><span class="kdp-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="kdp-alt" data-ev="kdp2_pricing" href="https://www.amazon.com/dp/B0HY51JT2B" target="_blank" rel="noopener">Also filing 1099s? <b>The 1099 Freelancer Tax Playbook</b> · <span class="kdp-alt-amt">$7.99 · Kindle →</span></a>
+    </div>
     <p class="funnel-small">One-time purchase · works for physical, digital and print-on-demand shops · preview shows sample data · not affiliated with Etsy, Inc.</p>
   </section>
 
