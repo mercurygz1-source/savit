@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 정부지원금 찾기 · 근로장려금 360만·월세환급·모두의 카드 — 세이빗</title>
-<meta name="description" content="나이·직업·주거·소득 4개만 누르면 내가 받을 수 있는 정부지원금과 월세환급을 5초 만에 찾아 드려요. 2027년 개편 반영 — 근로장려금 최대 360만(9월 신청)·구직촉진수당 65만·청년월세 완화·모두의 카드 K-패스·소상공인 지원까지 무료 매칭. 나만 아는 머니 치트키 세이빗(Savit).">
+<meta name="description" content="나이·직업·주거·소득 4개만 누르면 내가 받을 수 있는 정부지원금과 월세환급을 5초 만에 찾아 드려요. 2027년 개편 반영 — 월세 세액공제 1,400만 한도·청년 17%(이번 정산은 1,000만), 근로장려금 최대 360만(9월 신청)·구직촉진수당 65만·청년월세 완화·모두의 카드 K-패스·소상공인 지원까지 무료 매칭. 나만 아는 머니 치트키 세이빗(Savit).">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#059669">
 <link rel="canonical" href="https://mercurygz1-source.github.io/savit/subsidy/">
@@ -57,6 +57,11 @@
           "@type": "Question",
           "name": "청년월세 지원과 월세 세액공제를 같이 받을 수 있나요?",
           "acceptedAnswer": {"@type": "Answer", "text": "청년월세로 받은 금액은 월세 세액공제 대상 월세액에서 차감돼요. 두 제도를 겹쳐서 두 번 받는 건 아니고, 청년월세가 더 유리한 경우가 많아요."}
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제 2027년 기준은 얼마나 되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "2027년 1월 1일 이후 지급한 월세부터 연 1,400만 원 한도로 오르고, 15% 구간은 최대 210만 원·청년(정부안 15~34세)은 총급여 8,000만 원 이하까지 17%가 적용돼 최대 238만 원이에요. 청년 나이 기준은 아직 시행령 확정 전이에요. 2027년 1~2월 회사 연말정산(2026년 귀속)은 연 1,000만 원 한도(17%면 170만 원·15%면 150만 원) 그대로예요."}
         },
         {
           "@type": "Question",
@@ -174,6 +179,18 @@
   .b-crit ul{margin:0;padding-left:14px}
   .b-crit li{margin:0 0 2px}
   .b-crit li:last-child{margin-bottom:0}
+  /* 2026년 귀속 vs 2027년 귀속 비교 (월세 세액공제 카드) */
+  .b-cmp{margin-top:8px;border-radius:10px;border:1px solid #BFDBFE;background:#EFF6FF;padding:8px 10px}
+  .b-cmp-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 7px;padding:5px 0;border-top:1px dashed #DBEAFE}
+  .b-cmp-row:first-child{border-top:0;padding-top:0}
+  .b-cmp-tag{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:6px;padding:2px 6px;line-height:1.35;white-space:nowrap}
+  .b-cmp-row.now .b-cmp-tag{background:#065F46;color:#fff}
+  .b-cmp-row.next .b-cmp-tag{background:#FDE68A;color:#78350F}
+  .b-cmp-txt{flex:1 1 150px;min-width:0;font-size:11.5px;color:#1E3A5F;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .b-cmp-txt b{color:#1D4ED8}
+  .b-cmp-row.now .b-cmp-txt b{color:#065F46}
+  .b-cmp-row.next .b-cmp-txt b{color:#B45309}
+  .b-cmp-note{margin:5px 0 0;font-size:10.5px;color:#5E6B64;line-height:1.5;word-break:keep-all}
   .b-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
   .b-when{font-size:10.5px;font-weight:700;color:#7A857E;line-height:1.4;flex:1;min-width:140px;word-break:keep-all}
   .b-link{display:inline-block;text-decoration:none;background:var(--emerald);color:#fff;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
@@ -421,9 +438,9 @@
 
   <main>
     <div class="hook" role="note" aria-label="세이빗 한마디">
-      <span class="hook-kicker">2027 개편 반영 · 정부지원금 · 월세환급 찾기</span>
+      <span class="hook-kicker">2027년 1월 1일 기준 · 정부지원금 · 월세환급 찾기</span>
       <h2 class="hook-h">나한테 해당되는 지원금,<br><b>4개만 누르면</b> 다 나와요</h2>
-      <p class="hook-sub">근로장려금 360만·구직촉진수당 65만·청년월세 완화까지 · 가입 없이 무료</p>
+      <p class="hook-sub">새해부터 월세 세액공제 한도가 1,400만·청년 17%로 올랐어요. 근데 이번 회사 정산은 2026년 귀속이라 1,000만 기준 그대로 — 헷갈리면 과다공제예요. 가입 없이 무료.</p>
     </div>
 
     <!-- STEP 1 : 나이대 -->
@@ -533,8 +550,8 @@
       <div class="y27-row">
         <span class="y27-ico">🧾</span>
         <div class="y27-body">
-          <div class="y27-h">월세 세액공제 한도 1,400만원<span class="y27-tag">2027년 지급분부터</span></div>
-          <p class="y27-p">월세 지급일 기준 1월 1일부터 한도 1,000→<b>1,400만원</b>, 15~34세는 17%로 최대 238만원. 2026년 귀속 연말정산(2027년 초)은 1,000만원 한도 그대로예요.</p>
+          <div class="y27-h">월세 세액공제 한도 1,400만원 · 청년 17%<span class="y27-tag">2027년 1월 1일 지급분부터</span></div>
+          <p class="y27-p">월세 지급일 기준 1월 1일부터 한도 1,000→<b>1,400만원</b>, 청년은 총급여 8,000만원 이하까지 17%로 <b>최대 238만원</b>(정부안 15~34세 · 청년 나이 기준은 <b>시행령 확정 전</b>). 15% 구간은 210만원. 이번 정산(2026년 귀속, 1~2월)은 1,000만원 한도 그대로 — 1,400만원을 넣으면 과다공제예요.</p>
         </div>
       </div>
       <div class="y27-row">
@@ -544,7 +561,7 @@
           <p class="y27-p">일반형 소득 요건이 사라지고 우대형 기여금 12→<b>15%</b>(지방 중소기업 25%). 3차 모집 날짜는 공고 전 · 청년내일저축계좌는 2027년 3만 5,000명으로 확대.</p>
         </div>
       </div>
-      <p class="y27-note">※ 2026년 12월 28일 기준 확정·공포·발표된 내용만 담았어요. '방침·사업안'은 공고에서 바뀔 수 있어요.</p>
+      <p class="y27-note">※ 2027년 1월 1일 기준 확정·공포·발표된 내용만 담았어요. '방침·사업안'은 공고에서 바뀔 수 있어요.</p>
     </section>
 
     <section class="card faq-card" aria-labelledby="faq-title">
@@ -552,6 +569,7 @@
       <details class="faq"><summary>2027 정부지원금은 어디서 확인하나요?</summary><p>나이·직업·주거 형태·월 소득 4가지만 누르면 이 페이지가 청년월세·월세 세액공제·근로장려금·국민취업지원·모두의 카드 K-패스·소상공인 지원 등 10종 혜택을 바로 매칭해줘요. 실제 수급 여부는 정부24·복지로·홈택스 심사로 결정돼요.</p></details>
       <details class="faq"><summary>2027년 근로장려금은 얼마인가요?</summary><p>2027년에 번 소득부터 단독 180만·홑벌이 310만·맞벌이 360만 원으로 오르고 소득기준도 단독 2,600만·홑벌이 3,700만·맞벌이 5,200만 원 미만으로 넓어져요. 첫 적용은 2027년 9월 1~15일 상반기분 반기 신청이고, 2027년 5월 정기 신청(2026년 소득)은 예전 기준으로 최대 165만·285만·330만 원이에요.</p></details>
       <details class="faq"><summary>청년월세 지원과 월세 세액공제를 같이 받을 수 있나요?</summary><p>청년월세로 받은 금액은 월세 세액공제 대상 월세액에서 차감돼요. 두 제도를 겹쳐서 두 번 받는 건 아니고, 청년월세가 더 유리한 경우가 많아요.</p></details>
+      <details class="faq"><summary>월세 세액공제 2027년 기준은 얼마나 되나요?</summary><p>2027년 1월 1일 이후 지급한 월세부터 연 1,400만 원 한도로 오르고, 15% 구간은 최대 210만 원·청년(정부안 15~34세)은 총급여 8,000만 원 이하까지 17%가 적용돼 최대 238만 원이에요. 청년 나이 기준은 아직 시행령 확정 전이에요. 2027년 1~2월 회사 연말정산(2026년 귀속)은 연 1,000만 원 한도(17%면 170만 원·15%면 150만 원) 그대로예요.</p></details>
       <details class="faq"><summary>모두의 카드(K-패스) 환급은 2027년에 어떻게 바뀌나요?</summary><p>2026년 12월 31일 이용분까지는 출퇴근 시차시간에 타면 기본형 환급률에 +30%p가 붙어요. 2027년 1월 이용분부터는 2027년 예산 8,720억 원과 청소년 유형 신설, 시차시간 인센티브 지속·상시화가 정부 방침(2026년 12월 22일 경제정책방향)에 담겼지만 대도시권광역교통위원회 공고 전이에요. 2027년 1월 1일 사용분부터 대중교통 40% 소득공제는 폐지돼 신용 15%·체크 30%만 붙어요.</p></details>
       <details class="faq"><summary>무료인가요? 내 정보는 저장되나요?</summary><p>무료이고 회원가입도 필요 없어요. 고른 항목은 서버로 전송·저장되지 않고 브라우저 안에서만 매칭에 쓰여요.</p></details>
     </section>
@@ -582,8 +600,17 @@
      · 클릭: data-ev 우선, 없으면 링크 주소로 자동 분류
      ========================================================= */
   var TRACK_BASE = 'https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/';
+  var TRACK_OFF = (function(){
+    try {
+      if (location.protocol === 'file:' || location.protocol === 'null') return true;
+      if (/[?&]notrack=1(?:&|$)/.test(location.search)) return true;
+      if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname)) return true;
+    } catch (e) {}
+    return false;
+  })();
   var trackDone = {};
   function trackPing(key){
+    if (TRACK_OFF) return;
     try {
       if (!key || typeof fetch !== 'function') return;
       var p = fetch(TRACK_BASE + key, { mode:'cors', cache:'no-store', keepalive:true });
@@ -781,18 +808,22 @@
         badgeText: wsGreen ? '🟢 유력' : '🟡 조건 확인',
         amount: 170,
         amt: rate17 ? '최대 170만원' : '최대 150~170만원',
-        amtSub:'연 월세 1,000만원 한도(2027년 지급분부터 1,400만) · 세금에서 바로 차감',
-        sum:'월세 내는 무주택 직장인이라면 연말정산에서 월세의 15~17%를 세금에서 바로 돌려받아요.',
+        amtSub:'이번 정산(2026년 귀속) 1,000만원 한도 · 2027년 1월 1일 지급분부터 1,400만원 한도',
+        sum:'월세 내는 무주택 직장인이라면 연말정산에서 월세의 15~17%를 세금에서 바로 돌려받아요. 이번 정산(2026년 귀속)은 연 1,000만원 한도, 2027년 1월 1일 이후 낸 월세부터는 연 1,400만원 한도에 청년은 17%까지 받아요.',
+        compare:[
+          { k:'now', tag:'2026년 귀속 · 이번 정산(1~2월)', txt:'연 <b>1,000만원</b> 한도 · 17%면 최대 <b>170만원</b>(총급여 5,500만 이하) / 15%면 150만원' },
+          { k:'next', tag:'2027.1.1 지급분부터 · 2028년 초 정산', txt:'연 <b>1,400만원</b> 한도 · 청년 17%면 최대 <b>238만원</b>(총급여 8,000만 이하 · 청년 나이 기준 시행령 확정 전) / 15%면 210만원' }
+        ],
         crit:[
           '총급여 8,000만원 이하(종합소득 7,000만원) 무주택 세대주',
-          '총급여 5,500만원 이하 17%(최대 170만원) · 5,500만원 초과~8,000만원 15%(최대 150만원)',
+          '2026년 귀속: 총급여 5,500만원 이하 17%(최대 170만원) · 5,500만원 초과~8,000만원 15%(최대 150만원)',
           '국민주택규모(85㎡) 이하 또는 기준시가 4억원 이하 · 전입신고 주소 일치',
-          '2027년 1월 1일 지급분부터 한도 1,400만원·15~34세 17%(총급여 8,000만 이하) → 최대 238만원 (2026년 귀속 연말정산은 1,000만원 기준 그대로)',
+          '2027년 1월 1일 지급분부터: 한도 1,400만원 · 청년은 총급여 8,000만원 이하까지 17%(최대 238만원, 청년 나이 기준 시행령 확정 전) · 15% 구간은 210만원',
           job === 'biz' ? '자영업자는 성실사업자·성실신고확인대상자만 가능(2026년 지급분까지)' :
           (job === 'freelancer' ? '알바·프리랜서도 근로소득으로 연말정산 대상이면 가능' :
            '2026년 개정: 다른 시·군·구에 사는 배우자도 본인 월세 공제 가능')
         ],
-        when:'2026년 귀속분은 2027년 초 연말정산 때 회사 제출 · 놓치면 5년 내 경정청구',
+        when:'2026년 귀속분은 2027년 1~2월 회사 연말정산 제출 · 놓치면 5년 내 경정청구',
         linkLabel:'홈택스에서 확인', url:'https://www.hometax.go.kr',
         todo:'연말정산 월세 세액공제 서류 챙기기 — 주민등록등본·임대차계약서·월세 이체내역'
       });
@@ -1101,6 +1132,13 @@
       html += '<div class="b-amt-line"><strong>' + b.amt + '</strong><span>' + b.amtSub + '</span></div>';
       html += '</div></div>';
       html += '<p class="b-sum">' + b.sum + '</p>';
+      if (b.compare) {
+        html += '<div class="b-cmp" role="note" aria-label="2026년 귀속과 2027년 귀속 비교">';
+        b.compare.forEach(function(c){
+          html += '<div class="b-cmp-row ' + c.k + '"><span class="b-cmp-tag">' + c.tag + '</span><span class="b-cmp-txt">' + c.txt + '</span></div>';
+        });
+        html += '<p class="b-cmp-note">새 한도는 2027년 1월 1일 이후 <b>지급한 월세</b>부터예요. 지금 1~2월 회사 연말정산엔 1,000만원 기준이 그대로 적용돼요.</p></div>';
+      }
       html += '<div class="b-crit"><b>핵심 기준</b><ul>' + b.crit.map(function(c){ return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
       html += '<div class="b-foot"><div class="b-when">🗓 ' + b.when + '</div><a class="b-link" href="' + b.url + '" target="_blank" rel="noopener" data-ev="sub_click_official">' + b.linkLabel + ' →</a></div>';
       html += '</article>';

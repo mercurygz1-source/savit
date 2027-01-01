@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 연말정산 환급 계산기 · 겨울 전기세 누진제 계산기 — 세이빗 10초 계산기</title>
-<meta name="description" content="2026 연말정산 예상 환급액과 놓치고 있는 추가 공제, 겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간 돌파 여부를 연봉·카드값만 넣으면 10초 만에 계산해 드려요. 2027년 1월 국민연금 10%·대중교통 40% 소득공제 폐지·에너지캐시백 기준까지 한눈에. 회원가입 없이 무료, 나만 아는 머니 치트키 세이빗(Savit) 10초 계산기.">
+<meta name="description" content="2026 연말정산 예상 환급액과 놓치고 있는 추가 공제, 겨울 온수·탄소매트 추가 전기세와 400kWh 누진 구간 돌파 여부를 연봉·카드값만 넣으면 10초 만에 계산해 드려요. 2027년 1월 국민연금 10%·대중교통 40% 폐지·월세 한도 1,400만(청년 17%)까지 한눈에 — 이번 정산은 2026년 귀속 그대로. 회원가입 없이 무료, 나만 아는 머니 치트키 세이빗(Savit) 10초 계산기.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#059669">
 <meta name="p:domain_verify" content="40e2ff7fa368c12fdffd18086b597641">
@@ -62,7 +62,7 @@
         {
           "@type": "Question",
           "name": "2027년부터 연말정산은 어떻게 달라지나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%에서 10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%에서 0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요."}
+          "acceptedAnswer": {"@type": "Answer", "text": "2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%에서 10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%에서 0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요. 또 2027년 1월 1일 이후 지급한 월세부터 세액공제 한도가 연 1,000만 원에서 1,400만 원으로 오르고, 청년은 총급여 8,000만 원 이하까지 17%(최대 238만 원, 청년 나이 기준은 시행령 확정 전)를 받아요. 2027년 1~2월 회사 연말정산(2026년 귀속)은 1,000만 원 한도·대중교통 40%가 그대로예요."}
         },
         {
           "@type": "Question",
@@ -563,6 +563,21 @@
   .y27-note{margin:6px 0 0;font-size:11px;color:#7A857E;line-height:1.5}
   .y27-line{margin-top:10px;border-radius:12px;background:#EEF6FF;border:1px solid #BFDBFE;padding:10px 12px;font-size:12px;color:#1E3A5F;line-height:1.55;word-break:keep-all}
   .y27-line b{display:block;font-size:12.5px;font-weight:900;color:#1D4ED8;margin-bottom:2px}
+  /* 2026년 귀속 vs 2027년 귀속 비교 박스 */
+  .cmp{margin:0 0 9px;border-radius:16px;border:1.5px solid #BFDBFE;background:linear-gradient(180deg,#EFF6FF,#fff);padding:11px 13px;box-shadow:0 2px 10px rgba(30,64,175,.05)}
+  .cmp-h{margin:0 0 3px;font-size:13px;font-weight:900;color:#1E3A8A;letter-spacing:-.2px;line-height:1.4;word-break:keep-all}
+  .cmp-row{display:flex;align-items:flex-start;gap:7px;padding:7px 0;border-top:1px dashed #DBEAFE}
+  .cmp-tag{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:8px;padding:3px 7px;line-height:1.3;white-space:nowrap}
+  .cmp-row.now .cmp-tag{background:#065F46;color:#fff}
+  .cmp-row.after .cmp-tag{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
+  .cmp-txt{flex:1;min-width:0;font-size:11.5px;color:#25332C;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-txt b{color:#065F46}
+  .cmp-row.after .cmp-txt b{color:#B45309}
+  .cmp-note{margin:5px 0 0;font-size:10.5px;color:#5E6B64;line-height:1.5;word-break:keep-all}
+  @media (max-width:440px){
+    .cmp-row{display:block}
+    .cmp-tag{display:inline-block;margin:0 0 3px}
+  }
   /* 에너지캐시백 미니 계산 */
   .cb-lead{margin:4px 0 0;font-size:12.5px;color:#4A5852;line-height:1.55;word-break:keep-all}
   .cb-lead b{color:#065F46}
@@ -580,7 +595,7 @@
 <div class="app">
 
   <div class="sticky-top">
-    <div class="deadline-badge" role="note">⏰ 12월 31일 마감 · 전입신고 안 하면 0원</div>
+    <div class="deadline-badge" role="note">🧾 1~2월 연말정산 · 2026년 귀속 기준</div>
     <header class="top">
       <img class="logo" src="assets/savit-character.webp?v=20261230" alt="세이빗 캐릭터" width="42" height="42">
       <div class="brand">
@@ -603,9 +618,9 @@
   <section id="panel-tax" role="tabpanel" aria-labelledby="tab-tax">
 
     <div class="hook" role="note" aria-label="세이빗 한마디">
-      <span class="hook-kicker">2026 연말정산 환급 계산기</span>
+      <span class="hook-kicker">2026년 귀속 연말정산 · 2027.1.1 개정 반영</span>
       <h2 class="hook-h">연봉이랑 카드값만 넣으면<br><b>돌려받을 돈</b>이 바로 보여요</h2>
-      <p class="hook-sub">놓친 공제까지 한 번에 · 가입 없이 10초</p>
+      <p class="hook-sub">1월 1일부터 월세 한도 1,400만·청년 17%로 올랐고 대중교통 40% 공제는 폐지됐어요. 근데 이번 회사 정산은 2026년 귀속 그대로 — 1,000만·40%예요. 놓친 공제까지 한 번에, 가입 없이 10초.</p>
     </div>
 
     <div class="card" id="tax-card-1">
@@ -756,6 +771,13 @@
         </div>
         <p class="more-hints">· 자녀 수는 카드 기본한도(1명 350만 / 2명 이상 400만)와 인적공제(1명당 150만 원)에 반영돼요.<br>· 9세 이상 자녀 1명 25만 / 2명 55만 / 3명 이상 95만 원 세액공제 · 문화·체육은 총급여 7천만 원 이하만 · 고향사랑기부금은 10만 원까지 100% 세액공제 · 12월 남은 카드 예정액은 체크카드 전환 절약액 계산에 쓰여요.<br>· 대중교통 40% 소득공제는 2026년 12월 31일까지 사용분 기준이에요(2027년 1월 1일 사용분부터 신용 15%·체크 30%).</p>
       </details>
+    </div>
+
+    <div class="cmp" role="note" aria-label="2026년 귀속과 2027년 귀속 비교">
+      <div class="cmp-h">📌 이번 정산 vs 2027년 1월 1일부터 — 헷갈리면 과다공제</div>
+      <div class="cmp-row now"><span class="cmp-tag">이번 정산 · 2026년 귀속</span><span class="cmp-txt">월세 한도 <b>1,000만 원</b> · 대중교통 <b>40%</b> · 카드 추가한도 300만 원(총급여 7천만 초과 200만)</span></div>
+      <div class="cmp-row after"><span class="cmp-tag">2027.1.1부터 · 2027년 귀속</span><span class="cmp-txt">월세 한도 <b>1,400만 원</b> · 청년 17%면 최대 238만 원(청년 나이 기준 시행령 확정 전) · 대중교통 40% <b>폐지</b> → 신용 15%·체크 30% · 추가한도 200만 원(초과 100만)</span></div>
+      <p class="cmp-note">새 기준은 2027년 1월 1일 이후 <b>지급한 월세·사용한 카드</b>부터 — 2028년 초 정산에 반영돼요. 지금 1~2월 회사 연말정산엔 위의 2026년 귀속 기준(1,000만·40%)이 그대로예요.</p>
     </div>
 
     <div class="card" id="tax-result" aria-live="polite">
@@ -952,6 +974,13 @@
       </div>
     </div>
     <div class="y27-row">
+      <span class="y27-ico">🏠</span>
+      <div class="y27-body">
+        <div class="y27-h">월세 세액공제 한도 1,000 → 1,400만 원 · 청년 17%<span class="y27-tag">2027년 1월 1일 지급분부터</span></div>
+        <p class="y27-p">2027년 1월 1일 이후 <b>지급한 월세</b>부터 연 1,400만 원 한도(세대주·배우자 합산), 청년은 총급여 8,000만 원 이하까지 17% → <b>최대 238만 원</b>(15% 구간은 210만 원 · 2027~2029년 3년 한시). 청년 나이 기준(정부안 15~34세)은 아직 <b>시행령 확정 전</b>이에요. 이번 연말정산(2026년 귀속)은 1,000만 원 한도 그대로 — 1,400만 원을 넣으면 과다공제예요.</p>
+      </div>
+    </div>
+    <div class="y27-row">
       <span class="y27-ico">🚇</span>
       <div class="y27-body">
         <div class="y27-h">대중교통 40% 소득공제 폐지<span class="y27-tag">1월 1일 사용분부터</span></div>
@@ -965,7 +994,7 @@
         <p class="y27-p">1분기 전기요금은 2026년 4분기와 같아요(연료비조정 +5원 유지) — 이 계산기의 요금표를 그대로 쓰면 돼요. 주택용 에너지캐시백은 1월 검침분부터 <b>3% 이상 절감 시 kWh당 30~100원</b>(2026년 7~12월 한시 1%·최대 120원 종료). 자세한 계산은 ⚡ 겨울 전기세 탭에서.</p>
       </div>
     </div>
-    <p class="y27-note">※ 2026년 12월 28일 기준 확정·공포된 내용만 담았어요. 월세 세액공제 한도 1,400만 원(2027년 지급분부터)은 2028년 초 연말정산부터 반영돼요.</p>
+    <p class="y27-note">※ 2027년 1월 1일 기준 확정·공포된 내용만 담았어요. 월세 1,400만 원·청년 17%는 2027년 지급분부터 2028년 초 연말정산에 반영되고, 청년 나이 기준은 시행령 확정 전이에요. 이번 정산(2026년 귀속)은 1,000만 원·대중교통 40% 그대로예요.</p>
   </section>
 
   <section class="card faq-card" aria-labelledby="faq-title">
@@ -973,7 +1002,7 @@
     <details class="faq"><summary>2026 연말정산 환급금은 어떻게 계산하나요?</summary><p>미리 뗀 세금(기납부세액)에서 예상 결정세액을 빼면 예상 환급액이 나와요. 이 계산기는 연봉·카드값·챙긴 공제만 넣으면 근로소득공제부터 근로소득세액공제·세액공제까지 차례대로 계산해요. 실제 환급액은 회사 연말정산 결과와 의료비·교육비 같은 다른 공제에 따라 달라질 수 있어요.</p></details>
     <details class="faq"><summary>카드값은 얼마부터 소득공제되나요?</summary><p>총급여의 25%를 넘는 사용액부터 공제가 시작돼요. 연봉 4,800만 원이면 1,200만 원을 넘어야 하고, 초과분 중 신용카드는 15%, 체크카드·현금영수증은 30%가 소득공제돼요. 기본한도는 300만 원이고 자녀 수에 따라 350만 원(1명)·400만 원(2명 이상)까지 늘어나요.</p></details>
     <details class="faq"><summary>온수매트·탄소매트 전기세는 한 달에 얼마나 더 나오나요?</summary><p>300W 온수매트를 하루 8시간, 한 달 30일 쓰면 72kWh가 더해져요. 평소 300kWh를 쓰는 가구는 372kWh가 되면서 400kWh 문턱은 넘지 않아요. 다만 400kWh에 가까운 가구는 문턱을 넘는 순간 기본요금이 1,600원에서 7,300원으로 뛰어요. 계산기에 사용량을 넣으면 한 달 추가 요금과 누진 구간 경고를 바로 보여줘요.</p></details>
-    <details class="faq"><summary>2027년부터 연말정산은 어떻게 달라지나요?</summary><p>2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%→10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%→0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요.</p></details>
+    <details class="faq"><summary>2027년부터 연말정산은 어떻게 달라지나요?</summary><p>2027년 1월 1일 사용분부터 대중교통 40% 소득공제가 폐지돼 신용카드 15%·체크카드·현금영수증 30%만 붙어요. 2026년 12월 31일까지 사용분은 2027년 초 연말정산에서 그대로 40%예요. 또 2027년 1월 1일 이후 지급한 월세부터 세액공제 한도가 연 1,000만 원에서 1,400만 원으로 오르고, 청년은 총급여 8,000만 원 이하까지 17%(최대 238만 원, 청년 나이 기준은 시행령 확정 전)를 받아요. 2027년 1월 급여분부터는 국민연금 보험료율이 9.5%→10%(직장인 본인 4.75%→5.0%), 장기요양보험료율이 0.9448%→0.9994%로 올라요. 2027년 1분기 전기요금은 동결이고, 주택용 에너지캐시백은 1월 검침분부터 3% 이상 절감 시 kWh당 최대 100원이에요.</p></details>
     <details class="faq"><summary>무료인가요? 입력한 정보는 저장되나요?</summary><p>무료이고 회원가입도 필요 없어요. 입력한 값은 서버로 전송·저장되지 않고 내 브라우저 안에서만 계산돼요.</p></details>
   </section>
 
@@ -1034,8 +1063,17 @@
      · 클릭: data-ev 우선, 없으면 링크 주소로 자동 분류
      ========================================================= */
   var TRACK_BASE = 'https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/';
+  var TRACK_OFF = (function(){
+    try {
+      if (location.protocol === 'file:' || location.protocol === 'null') return true;
+      if (/[?&]notrack=1(?:&|$)/.test(location.search)) return true;
+      if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname)) return true;
+    } catch (e) {}
+    return false;
+  })();
   var trackDone = {};
   function trackPing(key){
+    if (TRACK_OFF) return;
     try {
       if (!key || typeof fetch !== 'function') return;
       var p = fetch(TRACK_BASE + key, { mode:'cors', cache:'no-store', keepalive:true });
@@ -1328,7 +1366,7 @@
       : (C50 > 0
         ? (v.decCard <= C50 ? '아직 25% 문턱 미달 — 문턱을 넘기 전에는 어떤 카드든 공제 0원이에요!'
                             : '먼저 25% 문턱까지 채우고, 넘는 금액은 체크카드·현금영수증으로 쓰세요!')
-        : '이미 25% 문턱을 넘었어요 — 12월 남은 지출은 체크카드·현금영수증으로!');
+        : '이미 25% 문턱을 넘었어요 — 남은 지출은 체크카드·현금영수증으로!');
 
     /* ---- 2_연금·월세·세액공제 ---- */
     var rate = gross <= 55000000 ? 0.165 : 0.132;
@@ -1381,11 +1419,11 @@
     /* ---- 놓치고 있는 추가 공제 ---- */
     var extras = [];
     if (C16 > 0) {
-      extras.push({ ico:'🏦', title:'연금저축·IRP 추가 납입', tag:'12/31 마감', amount:C19,
-        desc:'남은 한도 ' + won(C16) + ' — 연금저축 ' + won(C17) + ' → IRP ' + won(C18) + ' 순서로 12월 31일 전에 넣으면 세액공제 ' + won(C19) + '을 더 돌려받아요.' });
+      extras.push({ ico:'🏦', title:'연금저축·IRP 추가 납입', tag:'2027년 납입분', amount:C19,
+        desc:'2026년 한도가 ' + won(C16) + ' 남았어요 — 연금저축 ' + won(C17) + ' → IRP ' + won(C18) + ' 순서로 2027년에 넣으면 세액공제 ' + won(C19) + '을 돌려받아요(2027년 귀속).' });
     }
     if (C40 > 0 && v.decCard > 0) {
-      extras.push({ ico:'💳', title:'12월 체크카드·현금영수증 전환', tag:'12/31 마감', amount:C54,
+      extras.push({ ico:'💳', title:'12월 체크카드·현금영수증 전환', tag:'2026년 12월', amount:C54,
         desc:'12월 남은 카드 지출 ' + won(v.decCard) + ' → 체크카드 전환 시 소득공제 +' + won(C53) + ' (남은 카드 공제 여력 ' + won(C40) + '). ' + C55 });
     }
     var housingSaving = 0;
@@ -1393,8 +1431,8 @@
       var hRemain = 3000000 - v.housing;
       var hDed = R(hRemain * 0.4);
       housingSaving = R(hDed * C71);
-      extras.push({ ico:'🏠', title:'주택청약 추가 납입', tag:'12/31 입금분까지', amount:housingSaving,
-        desc:'연 300만 원 한도까지 ' + won(hRemain) + ' 남았어요 → 40% 소득공제 ' + won(hDed) + ' (적용 한계세율 ' + (C71*100).toFixed(1) + '%).' });
+      extras.push({ ico:'🏠', title:'주택청약 추가 납입', tag:'2027년 납입분', amount:housingSaving,
+        desc:'연 300만 원 한도까지 ' + won(hRemain) + ' 남았어요 → 2027년에 넣으면 40% 소득공제 ' + won(hDed) + ' (적용 한계세율 ' + (C71*100).toFixed(1) + '%).' });
     }
     var rentInfo = null;
     if (rentEligible && C23r < 10000000) {
@@ -1581,7 +1619,7 @@
     /* 결과 숫자 바로 아래 — 저마찰 출구 3종 (① 실전 가이드 · ② 반대편 무료 계산기 · ③ 상황 맞춤 실용 절약템) */
     html += '<div class="lowexit" role="group" aria-label="결과 바로가기">';
     html += '<a class="le-item" href="https://savit.tistory.com/9" target="_blank" rel="noopener" data-ev="calc_click_blog">'
-      + '<span class="le-ico">🧧</span><span class="le-txt"><b>고향사랑기부금 20만 원 → 44% 공제로 14만 4천 원</b><small>세이빗 실전 가이드 · 12월 31일 마감</small></span><span class="le-arrow">›</span></a>';
+      + '<span class="le-ico">🧧</span><span class="le-txt"><b>고향사랑기부금 20만 원 → 44% 공제로 14만 4천 원</b><small>세이빗 실전 가이드 · 2026년 기부분</small></span><span class="le-arrow">›</span></a>';
     html += '<a class="le-item" href="subsidy/" data-ev="calc_click_subsidy">'
       + '<span class="le-ico">🎁</span><span class="le-txt"><b>월세·지원금도 10초 계산 →</b><small>무료 · 2호기 · 4개만 누르면 맞춤 지원금 매칭</small></span><span class="le-arrow">›</span></a>';
     html += matchedTaxShop();
@@ -1591,6 +1629,10 @@
     html += '<div class="share-row" aria-label="결과 요약 복사·공유">'
       + '<button type="button" class="share-act primary" data-copy="tax">📋 결과 요약 복사하기</button>'
       + '<button type="button" class="share-act" data-share="tax">🔗 링크 공유하기</button></div>';
+
+    /* 2026년 귀속 vs 2027년 귀속 — 이번 정산은 옛 기준 그대로 (과다공제 방지) */
+    html += '<div class="y27-line"><b>📌 이번 정산은 2026년 귀속 그대로 — 월세 1,000만 · 대중교통 40%</b>'
+      + '<span>2027년 1월 1일 이후 낸 월세는 연 1,400만 원 한도(총급여 8,000만 원 이하 청년은 17% → 최대 238만 원 · 청년 나이 기준은 시행령 확정 전), 카드는 대중교통 40%가 폐지돼 신용 15%·체크 30%, 추가한도는 200만·100만 원이에요. 새 기준은 2028년 초 정산부터 — 이 계산기는 이번 정산 기준으로 계산해요.</span></div>';
 
     /* 2027년 대중교통 소득공제 폐지 — 대중교통 사용액을 넣은 경우에만 개인화 한 줄 */
     if (v.transit > 0) {
@@ -1638,7 +1680,7 @@
     var ex = '';
     ex += '<div class="extra-head">🫳 놓치고 있는 추가 공제 가능액</div>';
     if (r.extraTotal > 0) {
-      ex += '<div class="extra-total"><span>지금 챙기면 더 돌려받을 수 있어요</span><strong>최대 +' + won(r.extraTotal) + '</strong><small>12월 31일 전에 실행할 수 있는 것들만 모았어요. (적용 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 추정)</small></div>';
+      ex += '<div class="extra-total"><span>2026년 한도 중 못 채운 몫</span><strong>최대 +' + won(r.extraTotal) + '</strong><small>연금저축·IRP·주택청약은 2027년에 이어서 넣으면 2028년 초 정산에 반영돼요. (적용 한계세율 ' + (r.C71 * 100).toFixed(1) + '% 기준 추정)</small></div>';
     } else if (r.rentInfo) {
       ex += '<div class="extra-total"><span>지금 바로 챙길 수 있는 추가 공제는 없어요</span><strong>이미 알차게 챙기셨네요 ✓</strong></div>';
     } else {
@@ -1661,7 +1703,7 @@
       ex += '<p class="extra-note">💡 ‘더 정확하게 계산하기’에 <b>12월 남은 카드 사용 예정액</b>을 넣으면 체크카드로 바꿨을 때 더 돌려받는 금액을 계산해 드려요.</p>';
     }
     if (r.C40 <= 0) {
-      ex += '<p class="extra-note">카드 소득공제는 기본한도와 추가한도까지 모두 채웠어요 — 12월엔 어떤 카드로 써도 카드 공제는 늘지 않아요.</p>';
+      ex += '<p class="extra-note">카드 소득공제는 기본한도와 추가한도까지 모두 채웠어요 — 더 써도 카드 공제는 늘지 않아요.</p>';
     }
     if (r.C16 <= 0) {
       ex += '<p class="extra-note">연금저축·IRP는 900만 원 한도를 꽉 채웠어요 ✓</p>';
@@ -1672,12 +1714,12 @@
     /* 다음 행동 카드 — 결과에서 바로 이어지는 실전 가이드 + 크몽 1호기(#952374) 구매 CTA */
     var cta = '';
     cta += '<div class="next-head"><span class="nx-ico">🧭</span> 이어서 챙기면 좋은 것</div>';
-    cta += '<p class="lead" style="margin:6px 0 10px">이 계산 결과를 바탕으로 <b>12월 31일 전에 실행할 수 있는 것</b>만 모았어요.</p>';
-    cta += '<a class="link-card" href="https://savit.tistory.com/9" target="_blank" rel="noopener"><span class="lc-ico">🎁</span><span><b>고향사랑기부금 20만 원 → 44% 공제, 14만 4천 원 돌려받기</b><span>12월 31일 밤 11시 30분 마감 · 답례품 6만 원까지</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<p class="lead" style="margin:6px 0 10px">이 계산 결과를 바탕으로 <b>2026년 귀속으로 이어서 챙길 수 있는 것</b>만 모았어요.</p>';
+    cta += '<a class="link-card" href="https://savit.tistory.com/9" target="_blank" rel="noopener"><span class="lc-ico">🎁</span><span><b>고향사랑기부금 20만 원 → 44% 공제, 14만 4천 원 돌려받기</b><span>2026년 기부분 · 답례품 6만 원까지</span></span><span class="lc-arrow">›</span></a>';
     cta += '<a class="link-card" href="https://savit.tistory.com/5" target="_blank" rel="noopener"><span class="lc-ico">🏠</span><span><b>월세 세액공제 최대 170만 원 — 전입신고 안 하면 0원</b><span>집주인 동의 없이 받는 법 · 2026 연말정산</span></span><span class="lc-arrow">›</span></a>';
     cta += '<div class="mini-articles"><div class="mini-articles-title"><span>📚</span> 놓치면 아까운 공제 3가지</div>';
-    cta += '<a class="link-card compact" href="https://savit.tistory.com/13" target="_blank" rel="noopener"><span class="lc-ico">🔍</span><span><b>안경값·학원비, 간소화에 안 떠도 15% 돌려받는 숨은 공제</b><span>12월 31일 전에 챙겨야 하는 의료·교육비 공제</span></span><span class="lc-arrow">›</span></a>';
-    cta += '<a class="link-card compact" href="https://savit.tistory.com/14" target="_blank" rel="noopener"><span class="lc-ico">🚇</span><span><b>지하철 1,550원이 775원으로 — 12월 31일 끝나는 출퇴근 시차 환급</b><span>2026 모두의 카드 · 15회 못 채우면 환급 0원</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<a class="link-card compact" href="https://savit.tistory.com/13" target="_blank" rel="noopener"><span class="lc-ico">🔍</span><span><b>안경값·학원비, 간소화에 안 떠도 15% 돌려받는 숨은 공제</b><span>2026년에 쓴 의료·교육비 공제</span></span><span class="lc-arrow">›</span></a>';
+    cta += '<a class="link-card compact" href="https://savit.tistory.com/14" target="_blank" rel="noopener"><span class="lc-ico">🚇</span><span><b>지하철 1,550원이 775원으로 — 출퇴근 시차 환급</b><span>2026 모두의 카드 · 15회 못 채우면 환급 0원</span></span><span class="lc-arrow">›</span></a>';
     cta += '<a class="link-card compact" href="https://savit.tistory.com/15" target="_blank" rel="noopener"><span class="lc-ico">👨‍👩‍👧</span><span><b>부모님 인적공제, 월 44만 원이면 0원 — 1만 원 차이로 250만 원 날린다</b><span>2026 연말정산 인적공제 · 부양가족 기준</span></span><span class="lc-arrow">›</span></a>';
     cta += '</div>';
     cta += '<a class="btn btn-outline" style="margin-top:10px" href="https://savit.tistory.com/notice/3" target="_blank" rel="noopener">🔗 세이빗 링크 허브 — 인기 글·추천템 모아보기</a>';
