@@ -588,6 +588,11 @@
     .res-hero{border-radius:18px;padding:16px 18px 15px}
     .res-hero .res-amount{font-size:44px}
   }
+  /* 2027-01-01: keep the three-tool nav in one row on a 390px screen */
+  @media (max-width:420px){
+    .tool-nav-in{gap:4px;padding:8px 10px}
+    .tool-nav a{padding:0 8px;font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -606,6 +611,7 @@
   <div class="tool-nav-in">
     <a href="https://mercurygz1-source.github.io/savit/etsy-pricing-calculator/" class="on" aria-current="page">Pricing Calculator</a>
     <a href="https://mercurygz1-source.github.io/savit/etsy-fee-calculator/" data-ev="savit_etsy_pricing_to_fee">Fee &amp; Profit Calculator</a>
+    <a href="https://mercurygz1-source.github.io/savit/1099-tax-calculator/" data-ev="calc1099_from_pricing">1099 Tax Calculator</a>
     <span class="tn-note">Savit Studio · Your Money Cheat Code</span>
   </div>
 </nav>
@@ -927,7 +933,7 @@
     <p class="fine">
       <b>Rates checked December 2026</b> against Etsy's Help Center: <a href="https://help.etsy.com/hc/en-us/articles/115014483627" target="_blank" rel="noopener">Fees &amp; Taxes for Selling on Etsy</a> · <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Payment processing fees by country</a> · <a href="https://help.etsy.com/hc/en-us/articles/1500011073202" target="_blank" rel="noopener">Regulatory operating fee</a>. Estimates only: one item per order; results exclude VAT on seller fees, gift wrap, buyer sales tax, discounts, refunds, Etsy Ads (PPC) and currency conversion (2.5%). Non-US fixed fees are shown in USD approximately. Savit Studio is not affiliated with Etsy, Inc.
     </p>
-    <p>© 2026 Savit Studio · Your Money Cheat Code · Free tools for Etsy &amp; small-business sellers · <a href="https://mercurygz1-source.github.io/savit/etsy-fee-calculator/">Etsy Fee &amp; Profit Calculator</a> · <a href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">2-in-1 Bundle</a> · <a href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio on Etsy</a></p>
+    <p>© 2026 Savit Studio · Your Money Cheat Code · Free tools for Etsy &amp; small-business sellers · <a href="https://mercurygz1-source.github.io/savit/etsy-fee-calculator/">Etsy Fee &amp; Profit Calculator</a> · <a href="https://mercurygz1-source.github.io/savit/1099-tax-calculator/" data-ev="calc1099_from_pricing">1099 Tax Calculator</a> · <a href="https://savitstudio.gumroad.com/l/etsy-budget-bookkeeping-bundle" target="_blank" rel="noopener">2-in-1 Bundle</a> · <a href="https://www.etsy.com/shop/SavitStudio" target="_blank" rel="noopener">SavitStudio on Etsy</a></p>
   </footer>
 </main>
 
@@ -953,7 +959,16 @@
      · CTA clicks: every click (data-ev)
      ========================================================= */
   var TRACK_BASE = 'https://abacus.jasoncameron.dev/hit/mercurygz1-source.github.io/';
+  var TRACK_OFF = (function(){
+    try {
+      if (location.protocol === 'file:' || location.protocol === 'null') return true;
+      if (/[?&]notrack=1(?:&|$)/.test(location.search)) return true;
+      if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname)) return true;
+    } catch (e) {}
+    return false;
+  })();
   function trackPing(key){
+    if (TRACK_OFF) return;
     try {
       if (!key || typeof fetch !== 'function') return;
       var p = fetch(TRACK_BASE + key, { mode:'cors', cache:'no-store', keepalive:true });

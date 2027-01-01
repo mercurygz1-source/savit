@@ -103,6 +103,20 @@ COUNTERS = [
         ("kdp1_pricing", "KDP 1호기 책 카드 클릭 — Etsy Seller Profit & Tax Playbook ($7.99 · Kindle)"),
         ("kdp2_pricing", "KDP 2호기 보조 링크 클릭 — 1099 Freelancer Tax Playbook ($7.99 · Kindle)"),
     ]),
+    ("영문 1099 세금·분기납부 계산기 (/1099-tax-calculator/)", [
+        ("calc1099_views", "페이지뷰"),
+        ("calc1099_runs", "계산 실행 (세션당 1회)"),
+        ("kdp2_from_1099", "KDP 2호기 클릭 — 1099 Freelancer Tax Playbook ($7.99 · 주력 카드 + 하단 funnel)"),
+        ("kdp1_from_1099", "KDP 1호기 보조 링크 클릭 — Etsy Seller Profit & Tax Playbook ($7.99)"),
+        ("freebie_from_1099", "무료 세금 공제 치트시트 클릭 ($0+ · Gumroad fynnmu)"),
+        ("calc1099_to_fee", "Etsy 수수료 계산기로 이동 클릭 (상단 nav · 결과 아래 · cross-banner)"),
+        ("calc1099_to_pricing", "Etsy 가격 계산기로 이동 클릭 (상단 nav · 결과 아래)"),
+        ("calc1099_cta_tracker", "Gumroad 1099 Tax Tracker 2027 클릭 ($14.99 · SAVIT20 20% off)"),
+        ("calc1099_copy", "결과 요약 복사 클릭"),
+        ("calc1099_share", "결과 공유하기 클릭"),
+        ("calc1099_from_fee", "Etsy 수수료 계산기 → 1099 계산기 이동 클릭 (nav·footer)"),
+        ("calc1099_from_pricing", "Etsy 가격 계산기 → 1099 계산기 이동 클릭 (nav·footer)"),
+    ]),
 ]
 
 
