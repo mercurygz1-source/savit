@@ -117,6 +117,22 @@ COUNTERS = [
         ("calc1099_from_fee", "Etsy 수수료 계산기 → 1099 계산기 이동 클릭 (nav·footer)"),
         ("calc1099_from_pricing", "Etsy 가격 계산기 → 1099 계산기 이동 클릭 (nav·footer)"),
     ]),
+    ("무광고 링크 허브 (/links/)", [
+        ("links_view", "페이지뷰"),
+        ("links_to_calc1", "1호기 연말정산·전기세 10초 계산기 클릭 (?ref=links)"),
+        ("links_to_calc2", "2호기 내 지원금·월세환급 찾기 클릭 (?ref=links)"),
+        ("links_to_post32", "글 /32 클릭 — 간소화에 안 뜨는 누락 6개"),
+        ("links_to_post31", "글 /31 클릭 — 2027 내 돈 달력 12가지"),
+        ("links_to_post30", "글 /30 클릭 — 새해 첫 월급 3,556,606원"),
+        ("links_to_post29", "글 /29 클릭 — 꼬깔콘 1,800원 · 과자 8.9% 인상"),
+        ("links_to_kmong1", "크몽 1호기(#952374 · 연말정산 환급 엑셀+체크리스트 10,000원부터)"),
+        ("links_to_kmong2", "크몽 2호기(#969974 · 엑셀 매출관리 대시보드 39,000원부터)"),
+        ("links_to_kmong3", "크몽 3호기(#970512 · 원페이지 랜딩페이지 99,000원부터)"),
+        ("links_to_kmong4", "크몽 4호기(#972233 · 노션 가계부·구독·연말정산 19,000원부터)"),
+        ("links_to_blog", "티스토리 블로그 클릭"),
+        ("links_to_threads", "스레드 @savit.kr 클릭"),
+        ("links_to_insta", "인스타그램 @savit.kr 클릭"),
+    ]),
 ]
 
 
